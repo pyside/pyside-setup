@@ -10,6 +10,7 @@
 #include <sbkconverter.h>
 
 #include <QtQuick/QQuickPaintedItem>
+#include <QtQuick/QQuickTextDocument>
 
 #if QT_CONFIG(opengl) || QT_CONFIG(opengles2) || QT_CONFIG(opengles3)
 #  include <QtQuick/QQuickFramebufferObject>
@@ -72,6 +73,7 @@ void PySide::initQuickSupport(PyObject *module)
     qRegisterMetaType<QQuickFramebufferObject*>("QQuickFramebufferObject*");
 #endif
     qRegisterMetaType<QQuickItem*>("QQuickItem*");
+    qRegisterMetaType<QQuickTextDocument*>("QQuickTextDocument*");
 
     Qml::setQuickRegisterItemFunction(quickRegisterType);
 }
