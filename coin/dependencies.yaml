@@ -1,6 +1,6 @@
 product_dependency:
   ../../qt/tqtc-qt5.git:
-    ref: "7664e8b2de388faf353a239e70f233932bb6c1b2"
+    ref: "15fc4facc5073606ad1a39940a06a322c33e03b4"
 dependency_source: supermodule
 dependencies: [
       "../../qt/qt3d",
