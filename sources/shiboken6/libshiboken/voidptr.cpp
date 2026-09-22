@@ -321,8 +321,7 @@ void init()
 {
     if (PyType_Ready(SbkVoidPtr_TypeF()) < 0)
         Py_FatalError("libshiboken: Failed to initialize Shiboken.VoidPtr type.");
-    else
-        voidPointerInitialized = true;
+    voidPointerInitialized = true;
 }
 
 void addVoidPtrToModule(PyObject *module)

@@ -11,7 +11,7 @@
 // and remove PepType_GetSlot() usage from the public header.
 ShibokenContainer *ShibokenSequenceContainerPrivateBase::allocContainer(PyTypeObject *subtype)
 {
-    allocfunc allocFunc = reinterpret_cast<allocfunc>(PyType_GetSlot(subtype, Py_tp_alloc));
+    auto allocFunc = reinterpret_cast<allocfunc>(PyType_GetSlot(subtype, Py_tp_alloc));
     return reinterpret_cast<ShibokenContainer *>(allocFunc(subtype, 0));
 }
 
