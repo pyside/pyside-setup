@@ -181,7 +181,7 @@ static bool currentOpcode_Is_CallMethNoArgs()
     AutoDecRef dec_f_lasti(PyObject_GetAttr(reinterpret_cast<PyObject *>(frame), _f_lasti));
     Py_ssize_t f_lasti = PyLong_AsSsize_t(dec_f_lasti);
 #endif
-    Py_ssize_t code_len;
+    Py_ssize_t code_len{};
     char *co_code{};
     PyBytes_AsStringAndSize(dec_co_code, &co_code, &code_len);
     uint8_t opcode1 = co_code[f_lasti];
@@ -296,10 +296,10 @@ static PyObject *lookupUnqualifiedOrOldEnum(PyTypeObject *type, PyObject *name)
         auto *type_base = reinterpret_cast<PyTypeObject *>(base);
         if (!SbkObjectType_Check(type_base))
             continue;
-        auto sotp = PepType_SOTP(type_base);
+        auto *sotp = PepType_SOTP(type_base);
         // The EnumFlagInfo structure tells us if there are Enums at all.
         const char **enumFlagInfo = sotp->enumFlagInfo;
-        if (!(enumFlagInfo))
+        if (enumFlagInfo == nullptr)
             continue;
         if (!sotp->enumFlagsDict)
             initEnumFlagsDict(type_base);
@@ -439,7 +439,7 @@ PyObject *Sbk_TypeGet___dict__(PyObject *obType, void * /* context */)
 // Everything else is directly handled by cppgenerator that calls `Feature::Select`.
 PyObject *SbkObject_GenericGetAttr(PyObject *obj, PyObject *name)
 {
-    auto type = Py_TYPE(obj);
+    auto *type = Py_TYPE(obj);
     if (SelectFeatureSet != nullptr)
         SelectFeatureSet(type);
     return PyObject_GenericGetAttr(obj, name);

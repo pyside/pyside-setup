@@ -961,7 +961,7 @@ bool pythonTypeIsWrapperType(const SbkConverter *converter)
     \inmodule libshiboken
 */
 SpecificConverter::SpecificConverter(const char *typeName)
-    : m_converter(getConverter(typeName)), m_type(InvalidConversion)
+    : m_converter(getConverter(typeName))
 {
     if (!m_converter)
         return;

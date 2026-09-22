@@ -110,7 +110,7 @@ public:
     void toCpp(PyObject *pyIn, void *cppOut) const;
 private:
     SbkConverter *m_converter;
-    Type m_type;
+    Type m_type = InvalidConversion;
 };
 
 
