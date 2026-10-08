@@ -8,7 +8,8 @@ from pathlib import Path
 from ..log import log
 from ..config import config
 from ..options import OPTION
-from ..utils import (copydir, copyfile, copy_qt_metatypes, makefile, copy_cmake_config_dirs)
+from ..utils import (copydir, copyfile, copy_qt_metatypes, makefile, copy_cmake_config_dirs,
+                     copy_shiboken_generator_skill)
 from .. import PYSIDE, SHIBOKEN
 from .linux import prepare_standalone_package_linux
 from .macos import prepare_standalone_package_macos
@@ -106,6 +107,10 @@ def prepare_packages_posix(pyside_build, _vars, cross_build=False):
             "{install_dir}/bin/shiboken_tool.py",
             "{st_build_dir}/{st_package_name}/scripts/shiboken_tool.py",
             force=False, _vars=_vars)
+
+        # <setup>/.claude/skills/shiboken-binding-authoring ->
+        # {st_package_name}/.agents/skills/shiboken-binding-authoring
+        copy_shiboken_generator_skill(destination_dir, _vars["script_dir"])
 
     if config.is_internal_shiboken_module_build() or config.is_internal_pyside_build():
         # <install>/include/{cmake_package_name}/* ->

@@ -1141,6 +1141,17 @@ def parse_modules(modules: str) -> str:
     return module_sub_set
 
 
+def copy_shiboken_generator_skill(destination_dir, script_dir):
+    """
+    Copy the agent skill 'shiboken-binding-authoring' into
+    <destination_dir>/.agents/skills so that the shiboken6_generator wheel
+    ships it. Tools such as 'library-skills' find it there.
+    """
+    skill = "shiboken-binding-authoring"
+    copydir(Path(script_dir) / ".claude" / "skills" / skill,
+            Path(destination_dir) / ".agents" / "skills" / skill)
+
+
 def copy_cmake_config_dirs(install_dir, st_build_dir, st_package_name, cmake_package_name):
     """
     Copy all CMake config directories from <install_dir>/lib/cmake whose names start with

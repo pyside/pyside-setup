@@ -14,7 +14,7 @@ from ..config import config
 from ..options import OPTION
 from ..utils import (copydir, copyfile, copy_qt_metatypes,
                      download_and_extract_7z, filter_match, makefile, in_coin, coin_job_id,
-                     copy_cmake_config_dirs)
+                     copy_cmake_config_dirs, copy_shiboken_generator_skill)
 from .. import (PYSIDE, SHIBOKEN, PYSIDE_WINDOWS_BIN_TOOLS, PYSIDE_MULTIMEDIA_LIBS,
                 SHIBOKEN_GENERATOR)
 
@@ -79,6 +79,10 @@ def prepare_packages_win32(pyside_build, _vars):
             "{install_dir}/bin/shiboken_tool.py",
             f"{destination_dir}/scripts/shiboken_tool.py",
             force=False, _vars=_vars)
+
+        # <setup>/.claude/skills/shiboken-binding-authoring ->
+        # {st_package_name}/.agents/skills/shiboken-binding-authoring
+        copy_shiboken_generator_skill(destination_dir, _vars["script_dir"])
 
         # @TODO: Fix this .pdb file not to overwrite release
         # {shibokenmodule}.pdb file.
