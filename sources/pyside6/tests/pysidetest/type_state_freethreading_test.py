@@ -214,16 +214,6 @@ class TypeStateFreeThreadedTest(unittest.TestCase):
             self.assertIn("result ok", proc.stdout,
                           f"a conversion walk lost its list\n{child_tail(proc.stderr)}")
 
-    def testParallelModuleExecs(self):
-        '''Module execs at once while names are looked up (a guard).'''
-        proc = subprocess.run([sys.executable, __file__, "--execs"],
-                              capture_output=True, text=True, timeout=60)
-        self.assertEqual(proc.returncode, 0,
-                         f"the module tables broke: rc {proc.returncode}"
-                         f"\n{child_tail(proc.stderr)}")
-        self.assertIn("wrong 0", proc.stdout,
-                      f"the module tables broke\n{child_tail(proc.stderr)}")
-
     def testQEnumClassesFromThreads(self):
         '''QEnum classes in several threads each get exactly their own enum.'''
         for _ in range(6):      # one run may pass by luck
@@ -541,47 +531,6 @@ def _conversions():
     walker.join()
     ok = result == [QPointF(1, 2)]
     print(f"result {'ok' if ok else result}", flush=True)
-
-
-def _execs():
-    import importlib
-    from PySide6.QtCore import QAbstractEventDispatcher, QCoreApplication, QThread
-    app = QCoreApplication([])  # noqa: F841
-    # Each depends on QtCore only, which is complete, so their execs overlap
-    names = ["QtNetwork", "QtXml", "QtConcurrent", "QtDBus", "QtSerialPort", "QtTextToSpeech",
-             "QtPositioning", "QtBluetooth", "QtNfc", "QtSensors"]
-    barrier = threading.Barrier(len(names) + 1)
-    errors = []
-    stop = threading.Event()
-
-    def load(name):
-        barrier.wait()
-        try:
-            importlib.import_module(f"PySide6.{name}")
-        except ImportError:
-            pass
-        except BaseException as e:      # noqa: B036
-            errors.append(f"{name}: {e}")
-
-    def lookups():
-        # A new thread's dispatcher class is not exposed: an unknown converter name
-        barrier.wait()
-        while not stop.is_set():
-            t = QThread()
-            t.start()
-            QAbstractEventDispatcher.instance(t)
-            t.quit()
-            t.wait()
-
-    loaders = [threading.Thread(target=load, args=(n,)) for n in names]
-    looker = threading.Thread(target=lookups)
-    for t in loaders + [looker]:
-        t.start()
-    for t in loaders:
-        t.join()
-    stop.set()
-    looker.join()
-    print(f"wrong {len(errors)} {errors[:2]}", flush=True)
 
 
 def _qenums(threads=16, each=1000):
@@ -1061,9 +1010,6 @@ class SignalsOfNewInstanceTest(unittest.TestCase):
 if __name__ == '__main__':
     if "--qenums" in sys.argv:
         _qenums()
-        sys.exit(0)
-    if "--execs" in sys.argv:
-        _execs()
         sys.exit(0)
     if "--conversions" in sys.argv:
         _conversions()

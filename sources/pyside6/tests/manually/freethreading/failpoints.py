@@ -336,7 +336,8 @@ def test_conversion_list() -> str:
 
 def test_module_registry() -> str:
     """Module execs at once while names are looked up."""
-    return run_type_state("testParallelModuleExecs")
+    return run_unittest(TESTS_DIR / "pysidetest" / "type_state_freethreading_test_module_exec.py",
+                        "ModuleExecTest.testParallelModuleExecs")
 
 
 def test_qenum_classes() -> str:
