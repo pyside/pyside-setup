@@ -58,6 +58,14 @@ WHEEL_DEPENDENCIES: dict[str, list[str]] = {
     "shiboken6_generator": [],
 }
 
+LICENSE_PATTERN = re.compile(r'\nlicense = "[^"]+"\n')
+COMMERCIAL_LICENSE = "LicenseRef-Qt-Commercial"
+DEFAULT_LICENSES = ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"]
+
+WHEEL_LICENSES: dict[str, list[str]] = {
+    "PySide6_Examples": [COMMERCIAL_LICENSE, "BSD-3-Clause"]
+}
+
 # Maps a wheel to optional ('extras') dependencies, version-pinned to the
 # same release, that are not required for the wheel to work but unlock
 # additional functionality when installed, e.g.:
@@ -288,6 +296,18 @@ def python_language_versions(minor_versions: tuple[int, int]) -> str:
     return result
 
 
+def get_license(wheel_name: str) -> str:
+    """Return the license SPDX identifiers and files."""
+    licenses = WHEEL_LICENSES.get(wheel_name, DEFAULT_LICENSES)
+    result = 'license = "' + " OR ".join(licenses) + '"\n'
+
+    # Collect custom license files
+    license_files = [f"{lic}.txt" for lic in licenses if lic.startswith("LicenseRef-")]
+    if license_files:
+        result += 'license-files = ["' + '", "'.join(license_files) + '"]\n'
+    return result
+
+
 def generate_pyproject_toml(artifacts: Path, setup: SetupData, package_path: Path,
                             build_type: BuildType, packages: list[str]) -> str:
     _name = setup.name
@@ -327,6 +347,8 @@ def generate_pyproject_toml(artifacts: Path, setup: SetupData, package_path: Pat
     limited_api = f"cp3{minor_versions[0]}"
 
     with open(artifacts / "pyproject.toml.base", encoding="utf-8") as f:
+        # Note the TOML base file needs to be syntactically correct as it is
+        # read by the build scripts.
         content = (
             f.read()
             .replace('"PROJECT_NAME"', f'"{setup.name}"')
@@ -342,6 +364,9 @@ def generate_pyproject_toml(artifacts: Path, setup: SetupData, package_path: Pat
             .replace('PY_LIMITED_API', limited_api)
             .replace('"PROJECT_PACKAGES"', json.dumps(packages))
         )
+    if build_type == BuildType.FREE_THREADED:
+        content = content.replace(f'py_limited_api = "{limited_api}"\n', "")
+    content = LICENSE_PATTERN.sub('\n' + get_license(_name), content)
     return content
 
 
