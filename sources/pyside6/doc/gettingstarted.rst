@@ -86,6 +86,38 @@ constructs to print version information::
 .. note:: For more information about what's included in the ``pyside6``
    package, check :ref:`package_details`.
 
+Installing the AI agent skill
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The ``PySide6-Essentials`` wheel for PySide6 6.12 and later includes the
+``pyside`` skill. It guides AI coding agents to PySide6 documentation
+and modules, such as :mod:`PySide6.QtQmlFeatures`. More PySide6 guidance
+will be added to this skill over time.
+
+After installing the wheels in your project's virtual environment,
+install `uv <https://docs.astral.sh/uv/getting-started/installation/>`_
+if it is not already available. From your project directory, with that
+environment activated, run::
+
+  uvx library-skills
+
+`Library Skills <https://library-skills.io/>`_ scans the installed
+packages and prompts you to select skills and installation targets.
+Select ``pyside`` and a target supported by your coding agent.
+The default target is ``.agents/skills``. For Claude Code, select
+``.claude/skills``.
+
+By default, the tool creates symbolic links to the skill in the installed
+package, keeping it in sync with the PySide6 version. Run the command
+again after upgrading or recreating the environment to repair any changed
+links. If symbolic links are not practical, for example on Windows without
+the required permissions, use::
+
+  uvx library-skills --copy
+
+Copied skills must be refreshed by running the command again after
+upgrading the wheels.
+
 
 Create your first Qt Application
 --------------------------------
