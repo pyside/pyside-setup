@@ -114,6 +114,10 @@ static void effectTpDealloc(PyObject *self)
     PepExt_TypeCallFree(self);
 }
 
+static const char Effect_doc[] =
+    "Method decorator that runs the method as a side effect whenever any\n"
+    "of the named properties changes.";
+
 static PyTypeObject *createEffectType()
 {
     PyType_Slot PySideEffectType_slots[] = {
@@ -121,6 +125,7 @@ static PyTypeObject *createEffectType()
         {Py_tp_init, reinterpret_cast<void *>(effectTpInit)},
         {Py_tp_new, reinterpret_cast<void *>(PyType_GenericNew)},
         {Py_tp_dealloc, reinterpret_cast<void *>(effectTpDealloc)},
+        {Py_tp_doc, const_cast<char *>(Effect_doc)},
         {0, nullptr}
     };
 

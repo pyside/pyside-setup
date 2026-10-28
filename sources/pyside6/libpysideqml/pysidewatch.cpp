@@ -121,6 +121,10 @@ static void watchTpDealloc(PyObject *self)
     PepExt_TypeCallFree(self);
 }
 
+static const char Watch_doc[] =
+    "Method decorator that calls the method with a Change object when\n"
+    "the named property changes.";
+
 static PyTypeObject *createWatchType()
 {
     PyType_Slot PySideWatchType_slots[] = {
@@ -128,6 +132,7 @@ static PyTypeObject *createWatchType()
         {Py_tp_init, reinterpret_cast<void *>(watchTpInit)},
         {Py_tp_new, reinterpret_cast<void *>(PyType_GenericNew)},
         {Py_tp_dealloc, reinterpret_cast<void *>(watchTpDealloc)},
+        {Py_tp_doc, const_cast<char *>(Watch_doc)},
         {0, nullptr}
     };
 

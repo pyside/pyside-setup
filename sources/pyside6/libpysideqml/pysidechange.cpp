@@ -145,6 +145,11 @@ static PyGetSetDef PySideChangeGetSet[] = {
     {nullptr, nullptr, nullptr, nullptr, nullptr}
 };
 
+static const char Change_doc[] =
+    "Record of one property change, passed to @watch callbacks.\n"
+    "The arguments are available as the read-only attributes name,\n"
+    "old, new and owner.";
+
 static PyTypeObject *createChangeType()
 {
     PyType_Slot PySideChangeType_slots[] = {
@@ -153,6 +158,7 @@ static PyTypeObject *createChangeType()
         {Py_tp_dealloc, reinterpret_cast<void *>(changeTpDealloc)},
         {Py_tp_repr, reinterpret_cast<void *>(changeTpRepr)},
         {Py_tp_getset, reinterpret_cast<void *>(PySideChangeGetSet)},
+        {Py_tp_doc, const_cast<char *>(Change_doc)},
         {0, nullptr}
     };
 

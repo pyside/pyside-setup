@@ -84,11 +84,16 @@ static void qmlComponentTpDealloc(PyObject *self)
     PepExt_TypeCallFree(self);
 }
 
+static const char QmlComponent_doc[] =
+    "Load a QML component from a source file or from a registered QML\n"
+    "type, and return a Python backend object for it.";
+
 static PyTypeObject *createQmlComponentType()
 {
     PyType_Slot PySideQmlComponentType_slots[] = {
         {Py_tp_new, reinterpret_cast<void *>(qmlComponentTpNew)},
         {Py_tp_dealloc, reinterpret_cast<void *>(qmlComponentTpDealloc)},
+        {Py_tp_doc, const_cast<char *>(QmlComponent_doc)},
         {0, nullptr}
     };
 

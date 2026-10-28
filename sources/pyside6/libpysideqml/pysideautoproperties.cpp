@@ -157,11 +157,17 @@ static void autoPropertiesTpDealloc(PyObject *self)
     PepExt_TypeCallFree(self);
 }
 
+static const char AutoProperties_doc[] = R"(Class decorator for QObject subclasses.
+
+Generates Qt properties and notify signals for the class, and wires
+up the methods marked with @watch, @computed and @effect.)";
+
 static PyTypeObject *createAutoPropertiesType()
 {
     PyType_Slot PySideAutoPropertiesType_slots[] = {
         {Py_tp_new, reinterpret_cast<void *>(autoPropertiesTpNew)},
         {Py_tp_dealloc, reinterpret_cast<void *>(autoPropertiesTpDealloc)},
+        {Py_tp_doc, const_cast<char *>(AutoProperties_doc)},
         {0, nullptr}
     };
 

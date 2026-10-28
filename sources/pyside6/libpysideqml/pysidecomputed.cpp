@@ -98,6 +98,11 @@ static void computedTpDealloc(PyObject *self)
     PepExt_TypeCallFree(self);
 }
 
+static const char Computed_doc[] =
+    "Method decorator that turns a method into a derived, read-only\n"
+    "property. The value is recomputed when any of the properties named\n"
+    "in dep_names changes.";
+
 static PyTypeObject *createComputedType()
 {
     PyType_Slot PySideComputedType_slots[] = {
@@ -105,6 +110,7 @@ static PyTypeObject *createComputedType()
         {Py_tp_init, reinterpret_cast<void *>(computedTpInit)},
         {Py_tp_new, reinterpret_cast<void *>(PyType_GenericNew)},
         {Py_tp_dealloc, reinterpret_cast<void *>(computedTpDealloc)},
+        {Py_tp_doc, const_cast<char *>(Computed_doc)},
         {0, nullptr}
     };
 
