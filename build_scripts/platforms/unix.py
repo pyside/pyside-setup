@@ -9,7 +9,7 @@ from ..log import log
 from ..config import config
 from ..options import OPTION
 from ..utils import (copydir, copyfile, copy_qt_metatypes, makefile, copy_cmake_config_dirs,
-                     copy_shiboken_generator_skill)
+                     copy_agent_skill)
 from .. import PYSIDE, SHIBOKEN
 from .linux import prepare_standalone_package_linux
 from .macos import prepare_standalone_package_macos
@@ -110,7 +110,8 @@ def prepare_packages_posix(pyside_build, _vars, cross_build=False):
 
         # <setup>/.claude/skills/shiboken-binding-authoring ->
         # {st_package_name}/.agents/skills/shiboken-binding-authoring
-        copy_shiboken_generator_skill(destination_dir, _vars["script_dir"])
+        copy_agent_skill("shiboken-binding-authoring", destination_dir,
+                         _vars["script_dir"])
 
     if config.is_internal_shiboken_module_build() or config.is_internal_pyside_build():
         # <install>/include/{cmake_package_name}/* ->
@@ -125,6 +126,10 @@ def prepare_packages_posix(pyside_build, _vars, cross_build=False):
             makefile(
                 "{st_build_dir}/{st_package_name}/scripts/__init__.py",
                 _vars=_vars)
+
+            # <setup>/.claude/skills/pyside ->
+            # {st_package_name}/.agents/skills/pyside
+            copy_agent_skill("pyside", destination_dir, _vars["script_dir"])
 
             scripts = ["pyside_tool.py", "metaobjectdump.py", "project.py", "qml.py",
                        "qtpy2cpp.py", "deploy.py"]

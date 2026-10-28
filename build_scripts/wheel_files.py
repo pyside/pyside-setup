@@ -1157,4 +1157,5 @@ def module_QtWebViewQuick() -> ModuleData:
 
 def module_QtQmlFeatures() -> ModuleData:
     data = ModuleData("QmlFeatures")
+    data.extra_dirs.append(".agents/skills/pyside")
     return data

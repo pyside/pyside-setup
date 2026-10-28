@@ -14,7 +14,7 @@ from ..config import config
 from ..options import OPTION
 from ..utils import (copydir, copyfile, copy_qt_metatypes,
                      download_and_extract_7z, filter_match, makefile, in_coin, coin_job_id,
-                     copy_cmake_config_dirs, copy_shiboken_generator_skill)
+                     copy_cmake_config_dirs, copy_agent_skill)
 from .. import (PYSIDE, SHIBOKEN, PYSIDE_WINDOWS_BIN_TOOLS, PYSIDE_MULTIMEDIA_LIBS,
                 SHIBOKEN_GENERATOR)
 
@@ -82,7 +82,8 @@ def prepare_packages_win32(pyside_build, _vars):
 
         # <setup>/.claude/skills/shiboken-binding-authoring ->
         # {st_package_name}/.agents/skills/shiboken-binding-authoring
-        copy_shiboken_generator_skill(destination_dir, _vars["script_dir"])
+        copy_agent_skill("shiboken-binding-authoring", destination_dir,
+                         _vars["script_dir"])
 
         # @TODO: Fix this .pdb file not to overwrite release
         # {shibokenmodule}.pdb file.
@@ -109,6 +110,10 @@ def prepare_packages_win32(pyside_build, _vars):
             recursive=False, _vars=_vars)
 
         makefile(f"{destination_dir}/scripts/__init__.py", _vars=_vars)
+
+        # <setup>/.claude/skills/pyside ->
+        # {st_package_name}/.agents/skills/pyside
+        copy_agent_skill("pyside", destination_dir, _vars["script_dir"])
 
         # For setting up setuptools entry points
         for script in ("pyside_tool.py", "metaobjectdump.py", "project.py", "qml.py",
