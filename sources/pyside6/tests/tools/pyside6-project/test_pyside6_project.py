@@ -470,5 +470,75 @@ class TestPySide6ProjectMultiplePyProject(PySide6ProjectTestBase):
         self.assertFalse(diff, f"Generated pyproject.toml does not match:\n{diff}")
 
 
+class TestPySide6ProjectQmldir(PySide6ProjectTestBase):
+    def _create_qml_project(self, root: Path, qmldir_content: str | None = None):
+        module_dir = root / "TestModule"
+        module_dir.mkdir(parents=True)
+        model_py = root / "model.py"
+        model_py.write_text(
+            "from PySide6.QtCore import QObject\n"
+            "from PySide6.QtQml import QmlElement\n\n"
+            "QML_IMPORT_NAME = 'TestModule'\n"
+            "QML_IMPORT_MAJOR_VERSION = 1\n\n"
+            "@QmlElement\n"
+            "class MyModel(QObject):\n"
+            "    pass\n",
+            encoding="utf-8",
+        )
+        (root / "main.py").write_text("if __name__ == '__main__':\n    pass\n", encoding="utf-8")
+        (module_dir / "Main.qml").write_text("import QtQuick\nItem {}\n", encoding="utf-8")
+        (module_dir / "model.qmltypes").write_text(
+            "import QtQuick.tooling 1.2\nModule {}\n", encoding="utf-8"
+        )
+        if qmldir_content is not None:
+            (module_dir / "qmldir").write_text(qmldir_content, encoding="utf-8")
+        pyproject = root / "pyproject.toml"
+        pyproject.write_text(
+            '[project]\nname = "test"\n\n'
+            '[tool.pyside6-project]\n'
+            'files = ["main.py", "model.py", "TestModule/Main.qml", "TestModule/qmldir"]\n',
+            encoding="utf-8",
+        )
+        return pyproject, module_dir / "qmldir", model_py
+
+    def testRegenerateQmldirKeepsExistingEntries(self):
+        project_root = self.temp_dir / "qmldir_keep"
+        initial = (
+            "module TestModule\n\n"
+            "Main 1.0 Main.qml\n"
+            "singleton Colors 1.0 Colors.qml\n"
+            "typeinfo stale.qmltypes\n"
+        )
+        pyproject, qmldir, model_py = self._create_qml_project(project_root, initial)
+        # Ensure source is newer than qmldir so requires_rebuild triggers
+        os.utime(qmldir, (1000, 1000))
+        os.utime(model_py, (2000, 2000))
+
+        self.project_lib.ClOptions(dry_run=False, quiet=True, force=False, qml_module=False)
+        proj = self.project.Project(pyproject)
+        proj._regenerate_qmldir()
+
+        expected = (
+            "module TestModule\n\n"
+            "Main 1.0 Main.qml\n"
+            "singleton Colors 1.0 Colors.qml\n"
+            "typeinfo model.qmltypes\n"
+        )
+        self.assertEqual(qmldir.read_text(encoding="utf-8"), expected)
+
+    def testRegenerateQmldirCreatesNewFile(self):
+        project_root = self.temp_dir / "qmldir_new"
+        pyproject, qmldir, _ = self._create_qml_project(project_root, None)
+
+        self.project_lib.ClOptions(dry_run=False, quiet=True, force=False, qml_module=False)
+        proj = self.project.Project(pyproject)
+        proj._regenerate_qmldir()
+
+        self.assertEqual(
+            qmldir.read_text(encoding="utf-8"),
+            "module TestModule\ntypeinfo model.qmltypes\n",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
