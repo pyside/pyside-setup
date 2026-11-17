@@ -154,10 +154,15 @@ class Project:
         if self.cl_options.dry_run or not self._qml_dir_file:
             return
         if self.cl_options.force or requires_rebuild(self._qml_module_sources, self._qml_dir_file):
-            with self._qml_dir_file.open("w") as qf:
-                qf.write(f"module {self._qml_project_data.import_name}\n")
-                for f in self._qml_module_dir.glob("*.qmltypes"):
-                    qf.write(f"typeinfo {f.name}\n")
+            qmltypes = sorted(self._qml_module_dir.glob("*.qmltypes"))
+            if self._qml_dir_file.exists():
+                existing = self._qml_dir_file.read_text(encoding="utf-8").splitlines()
+                # Keep existing entries; qmltyperegistrar regenerates typeinfo.
+                lines = [line for line in existing if not line.startswith("typeinfo ")]
+            else:
+                lines = [f"module {self._qml_project_data.import_name}"]
+            lines.extend(f"typeinfo {f.name}" for f in qmltypes)
+            self._qml_dir_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     def _build_file(self, source: Path, output_path: Path | None = None):
         """Build an artifact if necessary."""
