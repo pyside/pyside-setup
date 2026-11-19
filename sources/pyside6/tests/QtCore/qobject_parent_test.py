@@ -12,8 +12,9 @@ import unittest
 from pathlib import Path
 sys.path.append(os.fspath(Path(__file__).resolve().parents[1]))
 from init_paths import init_test_paths
-init_test_paths(False)
+init_test_paths(True)
 
+import shiboken6
 from PySide6.QtCore import QObject, QRegularExpression, QTimer, Qt
 
 
@@ -99,13 +100,17 @@ class ParentCase(unittest.TestCase):
     def testFindChild(self):
         # QObject.findChild() with all QObject
         parent = QObject()
-        children = [QObject(parent) for i in range(20)]
+        intermediate = QObject(parent)
+        children = [QObject(intermediate) for i in range(20)]
 
         for i, child in enumerate(children):
             child.setObjectName(f'object{i}')
 
         for i, child in enumerate(children):
-            self.assertEqual(child, parent.findChild(QObject, f'object{i}'))
+            found = parent.findChild(QObject, f'object{i}')
+            self.assertEqual(child, found)
+            # PYSIDE-3525: Verify that findChild() does not change the parent.
+            self.assertEqual(shiboken6.getParent(child), intermediate)
 
     def testFindChildOptions(self):
         parent = QObject()
@@ -146,8 +151,9 @@ class ParentCase(unittest.TestCase):
         # QObject.findChildren() with all QObject
         parent = QObject()
         target_name = 'foo'
-        children = [QTimer(parent) for i in range(20)]
-        children.extend([QObject(parent) for i in range(20)])
+        intermediate = QObject(parent)
+        children = [QTimer(intermediate) for i in range(20)]
+        children.extend([QObject(intermediate) for i in range(20)])
 
         for i, child in enumerate(children):
             if i % 5 == 0:
@@ -158,7 +164,11 @@ class ParentCase(unittest.TestCase):
         # Emulates findChildren with the intended outcome
         target_children = [x for x in children if x.objectName() == target_name]
         test_children = parent.findChildren(QObject, target_name)
+        self.assertTrue(test_children)
         self.assertEqual(target_children, test_children)
+        # PYSIDE-3525: Verify that findChild() does not change the parent.
+        self.assertEqual(shiboken6.getParent(test_children[0]),
+                         intermediate)
 
         # test findChildren default value
         res = parent.findChildren(QTimer)
