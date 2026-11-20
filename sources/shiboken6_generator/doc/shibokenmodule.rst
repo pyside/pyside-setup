@@ -20,6 +20,8 @@
         *    :py:func:`createdByPython`
         *    :py:func:`dump`
         *    :py:func:`dumpTree`
+        *    :py:func:`getParent`
+        *    :py:func:`getChildren`
         *    :py:func:`disassembleFrame`
         *    :py:func:`dumpTypeGraph`
         *    :py:func:`dumpWrapperMap`
@@ -118,6 +120,18 @@
         object (like ``dump()``), recursing down its children.
 
         If the object is not a Shiboken based object, a message is printed.
+
+        :param obj: Python object.
+
+    .. py:function:: getParent(obj: object) -> object | None
+
+        Returns the parent object.
+
+        :param obj: Python object.
+
+    .. py:function:: getChildren(obj: object) -> list[object]
+
+        Returns a list of child objects.
 
         :param obj: Python object.
 

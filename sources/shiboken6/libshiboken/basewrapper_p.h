@@ -7,6 +7,7 @@
 
 #include "sbkpython.h"
 #include "shibokenclasshelpermacros.h"
+#include "shibokenmacros.h"
 #include "basewrapper.h"
 #ifdef Py_GIL_DISABLED
 #  include "sbkrelaxedflag.h"
@@ -231,6 +232,21 @@ std::vector<PyTypeObject *> getCppBaseClasses(PyTypeObject *baseType);
 
 namespace Object
 {
+
+/*!
+    \internal
+
+    Helper for shibokenmodule, can also be made public one day
+*/
+LIBSHIBOKEN_API PyObject *getParent(PyObject *o);
+
+/*!
+    \internal
+
+    Helper for shibokenmodule, can also be made public one day
+*/
+LIBSHIBOKEN_API std::vector<PyObject *> getChildren(PyObject *o);
+
 /*!
     \internal
 

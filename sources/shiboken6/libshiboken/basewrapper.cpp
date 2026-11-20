@@ -1937,14 +1937,45 @@ bool hasOwnership(SbkObject *pyObj)
     return pyObj->d->hasOwnership;
 }
 
-#ifndef Py_GIL_DISABLED // free-threaded twin: see the state-lock twins below
-static SbkObject *getSbkParent(SbkObject *sbkObj)
+static SbkObject *getSbkParent(SbkObject *sbkObj) // unlocked
 {
     if (sbkObj != nullptr && sbkObj->d != nullptr && sbkObj->d->parentInfo != nullptr)
         return sbkObj->d->parentInfo->parent;
     return nullptr;
 }
 
+PyObject *getParent(PyObject *o)
+{
+    if (o != nullptr && o != Py_None && checkType(o)) {
+#ifdef Py_GIL_DISABLED
+        StateLockGuard guard;
+#endif
+        if (auto *sbkParent = getSbkParent(reinterpret_cast<SbkObject *>(o)))
+            return reinterpret_cast<PyObject *>(sbkParent);
+    }
+    return nullptr;
+}
+
+static ChildrenList getSbkChildren(SbkObject *sbkObj) // unlocked
+{
+    return sbkObj->d != nullptr && sbkObj->d->parentInfo != nullptr
+               ? sbkObj->d->parentInfo->children : ChildrenList{};
+}
+
+std::vector<PyObject *> getChildren(PyObject *o)
+{
+    std::vector<PyObject *> result;
+    if (o != nullptr && o != Py_None && checkType(o)) {
+#ifdef Py_GIL_DISABLED
+        StateLockGuard guard;
+#endif
+        for (auto *sbkChild : getSbkChildren(reinterpret_cast<SbkObject *>(o)))
+            result.push_back(reinterpret_cast<PyObject *>(sbkChild));
+    }
+    return result;
+}
+
+#ifndef Py_GIL_DISABLED // free-threaded twin: see the state-lock twins below
 void getOwnership(SbkObject *sbkObj)
 {
     // skip if already have the ownership
@@ -2549,7 +2580,7 @@ void destroy(SbkObject *self, void *cppData)
     bool hasParent = false;
     {
         StateLockGuard guard;
-        hasParent = self->d->parentInfo && self->d->parentInfo->parent;
+        hasParent = getSbkParent(self) != nullptr;
     }
 
     // No precheck: the helpers read parentInfo under the state lock

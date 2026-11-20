@@ -4,6 +4,10 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
 -->
 <typesystem package="Shiboken">
+    <extra-includes>
+        <include file-name="basewrapper_p.h" location="global"/>
+    </extra-includes>
+
     <primitive-type name="bool" />
     <primitive-type name="unsigned long" />
     <primitive-type name="size_t" />
@@ -55,6 +59,14 @@
 
     <add-function signature="getAllValidWrappers(void)" return-type="PySequence*">
         <inject-code file="shibokenmodule.cpp" snippet="getallvalidwrappers"/>
+    </add-function>
+
+    <add-function signature="getParent(PyObject*)" return-type="PyObject">
+        <inject-code file="shibokenmodule.cpp" snippet="getparent"/>
+    </add-function>
+
+    <add-function signature="getChildren(PyObject*)" return-type="PySequence">
+        <inject-code file="shibokenmodule.cpp" snippet="getchildren"/>
     </add-function>
 
     <add-function signature="dumpTypeGraph(const char *@fileName@)" return-type="bool">

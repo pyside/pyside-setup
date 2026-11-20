@@ -94,6 +94,33 @@ if (!Shiboken::Object::checkType(%1)) {
 }
 // @snippet dump-tree
 
+// @snippet getchildren
+if (Shiboken::Object::checkType(%1)) {
+    const auto children = Shiboken::Object::getChildren(%1);
+    const auto size = Py_ssize_t(children.size());
+    %PYARG_0 = PyList_New(size);
+    for (Py_ssize_t i = 0; i < size; ++i) {
+        auto *child = children[i];
+        Py_INCREF(child);
+        PyList_SetItem(%PYARG_0, i, child);
+    }
+} else {
+    PyErr_SetString(PyExc_TypeError, "You need a shiboken-based type.");
+}
+// @snippet getchildren
+
+// @snippet getparent
+if (Shiboken::Object::checkType(%1)) {
+    auto *parent = Shiboken::Object::getParent(%1);
+    if (parent == nullptr)
+        parent = Py_None;
+    Py_INCREF(parent);
+    %PYARG_0 = parent;
+} else {
+    PyErr_SetString(PyExc_TypeError, "You need a shiboken-based type.");
+}
+// @snippet getparent
+
 // @snippet replacemoduledict
 const bool ok = Shiboken::Module::replaceModuleDict(%1, %2, %3);
 %PYARG_0 = %CONVERTTOPYTHON[bool](ok);
