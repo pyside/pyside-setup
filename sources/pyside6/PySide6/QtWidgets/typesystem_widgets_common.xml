@@ -272,6 +272,7 @@
         </modify-argument>
     </modify-function>
 
+    <!-- Suppress return value heuristics -->
     <modify-function signature="parentItem()const">
       <modify-argument index="return">
         <define-ownership owner="target"/>
@@ -287,6 +288,26 @@
         <modify-argument index="return">
           <define-ownership class="target" owner="default"/>
         </modify-argument>
+    </modify-function>
+    <modify-function signature="topLevelItem()const">
+      <modify-argument index="return">
+        <define-ownership owner="default"/>
+      </modify-argument>
+    </modify-function>
+    <modify-function signature="topLevelWidget()const">
+      <modify-argument index="return">
+        <define-ownership owner="default"/>
+      </modify-argument>
+    </modify-function>
+    <modify-function signature="group()const">
+      <modify-argument index="return">
+        <define-ownership owner="default"/>
+      </modify-argument>
+    </modify-function>
+    <modify-function signature="panel()const">
+      <modify-argument index="return">
+        <define-ownership owner="default"/>
+      </modify-argument>
     </modify-function>
     <modify-function signature="paint(QPainter*,const QStyleOptionGraphicsItem*,QWidget*)">
       <modify-argument index="1" invalidate-after-use="yes"/>

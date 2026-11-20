@@ -12,8 +12,9 @@ import unittest
 from pathlib import Path
 sys.path.append(os.fspath(Path(__file__).resolve().parents[1]))
 from init_paths import init_test_paths
-init_test_paths(False)
+init_test_paths(True)
 
+import shiboken6
 from PySide6.QtCore import QPointF
 from PySide6.QtGui import QPolygonF, QPixmap, QPainterPath, QTransform
 from PySide6.QtWidgets import QApplication, QPushButton
@@ -198,6 +199,10 @@ class TestGraphicsGroup(UsesQApplication):
         # PYSIDE-535: Need to collect garbage in PyPy to trigger deletion
         gc.collect()
         self.assertEqual(i2.scene(), scene)
+
+        returned_group = i4.group()
+        self.assertTrue(shiboken6.getParent(returned_group) is None)
+
         scene.destroyItemGroup(group)
         self.assertRaises(RuntimeError, group.type)
 
