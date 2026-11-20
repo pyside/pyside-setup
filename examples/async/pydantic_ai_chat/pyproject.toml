@@ -1,0 +1,5 @@
+[project]
+name = "pydantic_ai_chat"
+
+[tool.pyside6-project]
+files = ["main.py", "agent.py", "chatmodel.py", "main.qml"]
