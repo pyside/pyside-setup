@@ -2861,6 +2861,17 @@
     <modify-function signature="setParent(QWindow*)">
       <modify-argument index="1" pyi-type="Optional[QWindow]"/>
     </modify-function>
+    <!-- Suppress return value heuristics -->
+    <modify-function signature="parent(QWindow::AncestorMode)const">
+      <modify-argument index="return">
+        <define-ownership owner="default"/>
+      </modify-argument>
+    </modify-function>
+    <modify-function signature="transientParent()const">
+      <modify-argument index="return">
+        <define-ownership owner="default"/>
+      </modify-argument>
+    </modify-function>
     <modify-function signature="show()" allow-thread="yes"/>
     <modify-function signature="showFullScreen()" allow-thread="yes"/>
     <modify-function signature="showMaximized()" allow-thread="yes"/>
