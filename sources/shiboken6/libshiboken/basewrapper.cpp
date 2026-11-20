@@ -1517,6 +1517,31 @@ static SbkObject *getSbkParent(SbkObject *sbkObj)
     return nullptr;
 }
 
+PyObject *getParent(PyObject *o)
+{
+    if (o != nullptr && o != Py_None && checkType(o)) {
+        if (auto *sbkParent = getSbkParent(reinterpret_cast<SbkObject *>(o)))
+            return reinterpret_cast<PyObject *>(sbkParent);
+    }
+    return nullptr;
+}
+
+static ChildrenList getSbkChildren(SbkObject *sbkObj) // unlocked
+{
+    return sbkObj->d != nullptr && sbkObj->d->parentInfo != nullptr
+               ? sbkObj->d->parentInfo->children : ChildrenList{};
+}
+
+std::vector<PyObject *> getChildren(PyObject *o)
+{
+    std::vector<PyObject *> result;
+    if (o != nullptr && o != Py_None && checkType(o)) {
+        for (auto *sbkChild : getSbkChildren(reinterpret_cast<SbkObject *>(o)))
+            result.push_back(reinterpret_cast<PyObject *>(sbkChild));
+    }
+    return result;
+}
+
 void getOwnership(SbkObject *sbkObj)
 {
     // skip if already have the ownership

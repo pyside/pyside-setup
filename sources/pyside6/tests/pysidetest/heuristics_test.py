@@ -23,8 +23,7 @@ class HeuristicsTest(UsesQApplication):
         TestWidget(parent)
         child = parent.heuristicChildWidget()
         parent2 = child.heuristicParentWidget()
-        # dumpTree() crashes when encountering a cycle
-        self.assertTrue(shiboken6.dumpTree(parent2))
+        self.assertTrue(shiboken6.getParent(parent2) is None)
 
 
 if __name__ == '__main__':
