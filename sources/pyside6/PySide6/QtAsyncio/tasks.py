@@ -5,7 +5,6 @@ from __future__ import annotations
 
 from . import events
 from . import futures
-import traceback
 
 from typing import Any, Optional
 
@@ -50,9 +49,6 @@ class QAsyncioTask(futures.QAsyncioFuture):
         self._must_cancel = False  # PYSIDE-2644; see _step
         self._cancel_count = 0
         self._cancel_message: str | None = None
-        # Store traceback in case of Exception. Useful when exception happens in coroutine
-        self._tb: str | None = None
-
         # https://docs.python.org/3/library/asyncio-extending.html#task-lifetime-support
         asyncio._register_task(self)  # type: ignore[arg-type]
 
@@ -128,12 +124,13 @@ class QAsyncioTask(futures.QAsyncioFuture):
         except BaseException as e:
             self._state = futures.QAsyncioFuture.FutureState.DONE_WITH_EXCEPTION
             self._exception = e
-            self._tb = traceback.format_exc()
+            self._log_traceback = True
         else:
             if asyncio.futures.isfuture(result):
                 # If the coroutine yields a future, the task will await its
                 # completion, and at that point the step function will be
                 # called again.
+                result._asyncio_future_blocking = False
                 result.add_done_callback(
                     self._step, context=self._context)  # type: ignore[arg-type]
 
@@ -164,22 +161,6 @@ class QAsyncioTask(futures.QAsyncioFuture):
         finally:
             asyncio._leave_task(self._loop, self)  # type: ignore[arg-type]
 
-            if self._exception and not self.cancelled():
-                message = str(self._exception)
-                if message == "None":
-                    message = ""
-                else:
-                    message = "An exception occurred during task execution"
-                self._loop.call_exception_handler({
-                    "message": message,
-                    "exception": self._exception,
-                    "task": self,
-                    "future": (exception_or_future
-                               if asyncio.futures.isfuture(exception_or_future)
-                               else None),
-                    "traceback": self._tb
-                })
-
             if self.done():
                 self._schedule_callbacks()
 
@@ -204,6 +185,7 @@ class QAsyncioTask(futures.QAsyncioFuture):
         self._name = str(value)
 
     def cancel(self, msg: str | None = None) -> bool:
+        self._log_traceback = False
         if self.done():
             return False
         self._cancel_count += 1
