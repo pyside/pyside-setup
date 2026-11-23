@@ -3,15 +3,21 @@
 from __future__ import annotations
 
 import asyncio
+import os
 from collections.abc import AsyncIterator
 
 from pydantic_ai import Agent
 from pydantic_ai.messages import ModelMessage, ModelRequest, UserPromptPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
+from pydantic_ai.models.openai import OpenAIChatModel
+from pydantic_ai.providers.openai import OpenAIProvider
 
 # The backend of the chat
 
 WORD_DELAY = 0.05  # Seconds between two streamed words
+OLLAMA_BASE_URL = "http://localhost:11434/v1"
+OLLAMA_MODEL_ENV = "PYDANTIC_AI_CHAT_OLLAMA_MODEL"
+OLLAMA_BASE_URL_ENV = "PYDANTIC_AI_CHAT_OLLAMA_BASE_URL"
 
 
 def _last_prompt(messages: list[ModelMessage]) -> str:
@@ -36,4 +42,8 @@ async def _demo_stream(messages: list[ModelMessage], info: AgentInfo) -> AsyncIt
 
 
 def create_agent() -> Agent:
+    if model_name := os.environ.get(OLLAMA_MODEL_ENV):
+        provider = OpenAIProvider(
+            base_url=os.environ.get(OLLAMA_BASE_URL_ENV, OLLAMA_BASE_URL))
+        return Agent(OpenAIChatModel(model_name, provider=provider))
     return Agent(FunctionModel(stream_function=_demo_stream))
