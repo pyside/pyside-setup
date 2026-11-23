@@ -213,10 +213,8 @@ class QAsyncioEventLoop(asyncio.BaseEventLoop, QObject):
         self._default_executor = ThreadPoolExecutor()
 
         # The exception handler, if set with set_exception_handler(). The
-        # exception handler is currently called in two places: One, if an
-        # asynchonrous generator raises an exception when closed, and two, if
-        # an exception is raised during the execution of a task. Currently, the
-        # default exception handler just prints the exception to the console.
+        # QtAsyncio default handler delegates to asyncio's logger-based
+        # implementation.
         self._exception_handler: Callable | None = self.default_exception_handler
 
         # The task factory, if set with set_task_factory(). Otherwise, a new
@@ -610,11 +608,7 @@ class QAsyncioEventLoop(asyncio.BaseEventLoop, QObject):
         return self._exception_handler
 
     def default_exception_handler(self, context: dict[str, Any]) -> None:
-        # TODO
-        if context["message"]:
-            print(f"{context['message']} from task {context['task']._name},"
-                  "read the following traceback:")
-            print(context["traceback"])
+        asyncio.BaseEventLoop.default_exception_handler(self, context)
 
     def call_exception_handler(self, context: dict[str, Any]) -> None:
         if self._exception_handler is not None:
@@ -696,11 +690,21 @@ class QAsyncioHandle():
         callback, typically the step function of a task.
         """
         if self._state == QAsyncioHandle.HandleState.PENDING:
-            if self._context is not None:
-                self._context.run(self._callback, *self._cb_args)
-            else:
-                self._callback(*self._cb_args)
-            self._state = QAsyncioHandle.HandleState.DONE
+            try:
+                if self._context is not None:
+                    self._context.run(self._callback, *self._cb_args)
+                else:
+                    self._callback(*self._cb_args)
+            except (SystemExit, KeyboardInterrupt):
+                raise
+            except BaseException as exception:
+                self._loop.call_exception_handler({
+                    "message": f"Exception in callback {self._callback!r}",
+                    "exception": exception,
+                    "handle": self,
+                })
+            finally:
+                self._state = QAsyncioHandle.HandleState.DONE
 
     def cancel(self) -> None:
         if self._state == QAsyncioHandle.HandleState.PENDING:
@@ -711,6 +715,11 @@ class QAsyncioHandle():
 
     def cancelled(self) -> bool:
         return self._state == QAsyncioHandle.HandleState.CANCELLED
+
+    def __repr__(self) -> str:
+        state = self._state.name.lower()
+        return (f"<{self.__class__.__name__} "
+                f"{state} callback={self._callback!r}>")
 
 
 class QAsyncioTimerHandle(QAsyncioHandle, asyncio.TimerHandle):

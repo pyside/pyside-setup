@@ -38,6 +38,7 @@ class QAsyncioFuture():
         self._state = QAsyncioFuture.FutureState.PENDING
         self._result: Any = None
         self._exception: BaseException | None = None
+        self._log_traceback = False
 
         self._cancel_message: str | None = None
 
@@ -58,10 +59,12 @@ class QAsyncioFuture():
 
     def _schedule_callbacks(self):
         """ A future can optionally have callbacks that are called when the future is done. """
-        for cb, context in self._callbacks:
+        callbacks, self._callbacks = self._callbacks, []
+        for cb, context in callbacks:
             self._loop.call_soon(cb, self, context=context)
 
     def result(self) -> Any | Exception:
+        self._log_traceback = False
         if self._state == QAsyncioFuture.FutureState.DONE_WITH_RESULT:
             return self._result
         if self._state == QAsyncioFuture.FutureState.DONE_WITH_EXCEPTION and self._exception:
@@ -74,14 +77,28 @@ class QAsyncioFuture():
         raise asyncio.InvalidStateError
 
     def set_result(self, result: Any) -> None:
+        if self.done():
+            raise asyncio.InvalidStateError
         self._result = result
         self._state = QAsyncioFuture.FutureState.DONE_WITH_RESULT
         self._schedule_callbacks()
 
     def set_exception(self, exception: Exception) -> None:
+        if self.done():
+            raise asyncio.InvalidStateError
         self._exception = exception
         self._state = QAsyncioFuture.FutureState.DONE_WITH_EXCEPTION
         self._schedule_callbacks()
+        self._log_traceback = True
+
+    def __del__(self) -> None:
+        if not getattr(self, "_log_traceback", False):
+            return
+        self._loop.call_exception_handler({
+            "message": f"{self.__class__.__name__} exception was never retrieved",
+            "exception": self._exception,
+            "future": self,
+        })
 
     def done(self) -> bool:
         return self._state != QAsyncioFuture.FutureState.PENDING
@@ -105,6 +122,7 @@ class QAsyncioFuture():
         return original_len - len(self._callbacks)
 
     def cancel(self, msg: str | None = None) -> bool:
+        self._log_traceback = False
         if self.done():
             return False
         self._state = QAsyncioFuture.FutureState.CANCELLED
@@ -116,6 +134,7 @@ class QAsyncioFuture():
         if self._state == QAsyncioFuture.FutureState.CANCELLED:
             raise asyncio.CancelledError
         if self.done():
+            self._log_traceback = False
             return self._exception
         raise asyncio.InvalidStateError
 
