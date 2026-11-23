@@ -55,7 +55,17 @@ We consider that this API consists of two levels:
     protocols, network connections, servers, sockets, signals,
     subprocesses.
 
-**QtAsyncio** currently covers the first level. This includes the
+**QtAsyncio** covers the first level. It also supports client-side TCP
+connections from the second level. This includes:
+
+* `getaddrinfo() <https://docs.python.org/3/library/asyncio-eventloop.html#asyncio.loop.getaddrinfo>`_
+* `getnameinfo() <https://docs.python.org/3/library/asyncio-eventloop.html#asyncio.loop.getnameinfo>`_
+* `add_reader(), remove_reader(), add_writer(), and remove_writer() <https://docs.python.org/3/library/asyncio-eventloop.html#watch-file-descriptors>`_
+* TCP `socket operations <https://docs.python.org/3/library/asyncio-eventloop.html#low-level-socket-operations>`_
+* `create_connection() <https://docs.python.org/3/library/asyncio-eventloop.html#asyncio.loop.create_connection>`_
+* `open_connection() <https://docs.python.org/3/library/asyncio-stream.html#asyncio.open_connection>`_
+
+The first level includes the
 following functions, for which the API is identical with QtAsyncio as
 with asyncio:
 
@@ -80,6 +90,10 @@ with asyncio:
 Also included is the ability to
 `run synchronous code in an executor <https://docs.python.org/3/library/asyncio-eventloop.html#asyncio.loop.run_in_executor>`_
 (``ThreadPoolExecutor``).
+
+QtAsyncio does not yet support network servers, TLS configuration on the
+event loop, UDP sockets, Unix sockets, pipes, subprocesses, signal handlers,
+or ``sendfile``.
 
 Get started with QtAsyncio
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
