@@ -7,6 +7,7 @@ from PySide6.QtCore import (QCoreApplication, QDateTime, QDeadlineTimer,
                             QEventLoop, QObject, QTimer, QThread, Slot)
 
 from . import futures
+from . import selector
 from . import tasks
 
 from typing import Any, Callable, TypeVar
@@ -20,6 +21,7 @@ import os
 import signal
 import socket
 import subprocess
+import sys
 import warnings
 
 __all__ = [
@@ -143,7 +145,7 @@ class QAsyncioEventLoopPolicy(asyncio.AbstractEventLoopPolicy):
         raise DeprecationWarning("Child watchers are deprecated since Python 3.12")
 
 
-class QAsyncioEventLoop(asyncio.BaseEventLoop, QObject):
+class QAsyncioEventLoop(asyncio.selector_events.BaseSelectorEventLoop, QObject):
     """
     Implements the asyncio API:
     https://docs.python.org/3/library/asyncio-eventloop.html
@@ -178,8 +180,9 @@ class QAsyncioEventLoop(asyncio.BaseEventLoop, QObject):
 
     def __init__(self,
                  application: QCoreApplication, quit_qapp: bool = True) -> None:
-        asyncio.BaseEventLoop.__init__(self)
         QObject.__init__(self)
+        asyncio.selector_events.BaseSelectorEventLoop.__init__(
+            self, selector=selector.QAsyncioSelector())
 
         self._application: QCoreApplication = application
 
@@ -227,6 +230,12 @@ class QAsyncioEventLoop(asyncio.BaseEventLoop, QObject):
         self._debug = bool(os.getenv("PYTHONASYNCIODEBUG", False))
 
         self._application.aboutToQuit.connect(self._about_to_quit_cb)
+
+    def _make_self_pipe(self) -> None:
+        pass
+
+    def _close_self_pipe(self) -> None:
+        pass
 
     # Running and stopping the loop
 
@@ -314,6 +323,9 @@ class QAsyncioEventLoop(asyncio.BaseEventLoop, QObject):
             return
         if self._default_executor is not None:
             self._default_executor.shutdown(wait=False)
+        if self._selector is not None:
+            self._selector.close()
+            self._selector = None
         self._closed = True
 
     async def shutdown_asyncgens(self) -> None:
@@ -440,7 +452,26 @@ class QAsyncioEventLoop(asyncio.BaseEventLoop, QObject):
             ssl_handshake_timeout=None,
             ssl_shutdown_timeout=None,
             happy_eyeballs_delay=None, interleave=None):
-        raise NotImplementedError("QAsyncioEventLoop.create_connection() is not implemented yet")
+        if ssl:
+            raise NotImplementedError(
+                "QAsyncioEventLoop.create_connection() does not support TLS")
+        connection_args = {
+            "family": family,
+            "proto": proto,
+            "flags": flags,
+            "sock": sock,
+            "local_addr": local_addr,
+            "server_hostname": server_hostname,
+            "ssl_handshake_timeout": ssl_handshake_timeout,
+            "happy_eyeballs_delay": happy_eyeballs_delay,
+            "interleave": interleave,
+        }
+        if sys.version_info >= (3, 11):
+            connection_args["ssl_shutdown_timeout"] = ssl_shutdown_timeout
+        elif ssl_shutdown_timeout is not None:
+            raise ValueError("ssl_shutdown_timeout is only meaningful with ssl")
+        return await super().create_connection(
+            protocol_factory, host, port, **connection_args)
 
     async def create_datagram_endpoint(self, protocol_factory,
                                        local_addr=None, remote_addr=None, *,
@@ -502,27 +533,7 @@ class QAsyncioEventLoop(asyncio.BaseEventLoop, QObject):
                         ssl_shutdown_timeout=None):
         raise NotImplementedError("QAsyncioEventLoop.start_tls() is not implemented yet")
 
-    # Watching file descriptors
-
-    def add_reader(self, fd, callback, *args):
-        raise NotImplementedError("QAsyncioEventLoop.add_reader() is not implemented yet")
-
-    def remove_reader(self, fd):
-        raise NotImplementedError("QAsyncioEventLoop.remove_reader() is not implemented yet")
-
-    def add_writer(self, fd, callback, *args):
-        raise NotImplementedError("QAsyncioEventLoop.add_writer() is not implemented yet")
-
-    def remove_writer(self, fd):
-        raise NotImplementedError("QAsyncioEventLoop.remove_writer() is not implemented yet")
-
     # Working with socket objects directly
-
-    async def sock_recv(self, sock, nbytes):
-        raise NotImplementedError("QAsyncioEventLoop.sock_recv() is not implemented yet")
-
-    async def sock_recv_into(self, sock, buf):
-        raise NotImplementedError("QAsyncioEventLoop.sock_recv_into() is not implemented yet")
 
     async def sock_recvfrom(self, sock, bufsize):
         raise NotImplementedError("QAsyncioEventLoop.sock_recvfrom() is not implemented yet")
@@ -530,30 +541,12 @@ class QAsyncioEventLoop(asyncio.BaseEventLoop, QObject):
     async def sock_recvfrom_into(self, sock, buf, nbytes=0):
         raise NotImplementedError("QAsyncioEventLoop.sock_recvfrom_into() is not implemented yet")
 
-    async def sock_sendall(self, sock, data):
-        raise NotImplementedError("QAsyncioEventLoop.sock_sendall() is not implemented yet")
-
     async def sock_sendto(self, sock, data, address):
         raise NotImplementedError("QAsyncioEventLoop.sock_sendto() is not implemented yet")
-
-    async def sock_connect(self, sock, address):
-        raise NotImplementedError("QAsyncioEventLoop.sock_connect() is not implemented yet")
-
-    async def sock_accept(self, sock):
-        raise NotImplementedError("QAsyncioEventLoop.sock_accept() is not implemented yet")
 
     async def sock_sendfile(self, sock, file, offset=0, count=None, *,
                             fallback=None):
         raise NotImplementedError("QAsyncioEventLoop.sock_sendfile() is not implemented yet")
-
-    # DNS
-
-    async def getaddrinfo(self, host, port, *,
-                          family=0, type=0, proto=0, flags=0):
-        raise NotImplementedError("QAsyncioEventLoop.getaddrinfo() is not implemented yet")
-
-    async def getnameinfo(self, sockaddr, flags=0):
-        raise NotImplementedError("QAsyncioEventLoop.getnameinfo() is not implemented yet")
 
     # Working with pipes
 
