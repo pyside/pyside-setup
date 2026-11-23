@@ -26,9 +26,32 @@ expected behavior. It also helps to debug both QtAsyncio and asyncio
 step by step and compare the program flow to find where QtAsyncio might
 go wrong (as far as their code differences allow). Often, one will also
 be able to implement a unit test by asserting that QtAsyncio's output is
-identical to asyncio's. (Note that a limitation to this is the fact that
-Qt's event loop does not guarantee the order of execution of callbacks,
-while asyncio does.)
+identical to asyncio's. Note that Qt does not guarantee the order of
+execution for timers with a delay greater than 0 ms.
+
+Client-side networking
+----------------------
+
+QtAsyncio uses ``asyncio.selector_events.BaseSelectorEventLoop`` for
+client-side networking. ``QAsyncioSelector`` connects the selector API to
+Qt's ``QSocketNotifier``. A notifier exists for each watched file descriptor
+and direction. This lets asyncio provide its own transports and socket
+coroutines without replacing their implementation.
+
+The selector notifiers must be created in the thread that owns the Qt event
+loop. Like the regular asyncio selector APIs, ``add_reader()`` and
+``add_writer()`` are not thread-safe.
+
+QtAsyncio does not run asyncio's ``_run_once()``. When a notifier signals
+readiness, QtAsyncio therefore runs the stored asyncio handle immediately
+in that Qt callback. Removing a reader or writer disables the notifier
+before it is scheduled for deletion. This is important when the same file
+descriptor number is reused.
+
+The current network support is limited to client-side TCP connections and
+TCP socket coroutines. Network servers, TLS setup on the event loop, UDP,
+Unix sockets, pipes, subprocesses, signal handlers, and ``sendfile`` remain
+unsupported.
 
 The step function
 -----------------
