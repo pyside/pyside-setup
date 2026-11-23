@@ -5,10 +5,16 @@ A chat window in Qt Quick whose answers stream in word by word. The backend is
 an agent of `Pydantic AI <https://ai.pydantic.dev>`_. It runs in the event
 loop of ``QtAsyncio``, next to the Qt event loop, so no thread is needed.
 
-The example needs no network and no API key. The agent uses a ``FunctionModel``,
-a model of Pydantic AI that runs a Python function instead of a language model.
-The function streams a canned reply word by word, the same way a real model
-streams its answer.
+By default, the example needs no network and no API key. The agent uses a
+``FunctionModel``, a model of Pydantic AI that runs a Python function instead
+of a language model. The function streams a canned reply word by word, the
+same way a real model streams its answer.
+
+To use a local Ollama model instead, set ``PYDANTIC_AI_CHAT_OLLAMA_MODEL`` to
+its name. The agent then uses Pydantic AI's OpenAI-compatible provider at
+``http://localhost:11434/v1``. Set ``PYDANTIC_AI_CHAT_OLLAMA_BASE_URL`` to use a
+different OpenAI-compatible endpoint. No API key is required by this local
+setup.
 
 The example consists of three parts:
 
@@ -36,6 +42,8 @@ To run the example, install the requirements and start ``main.py``:
     pip install -r requirements.txt
     python main.py
 
-.. note:: Providers that talk to a server need network I/O in the event loop.
-          ``QtAsyncio`` does not implement socket-based networking yet, so use
-          a ``FunctionModel`` or a ``TestModel`` of Pydantic AI in this example.
+For example, run a model already installed in local Ollama with:
+
+.. code-block:: bash
+
+    PYDANTIC_AI_CHAT_OLLAMA_MODEL=llama3.2 python main.py
