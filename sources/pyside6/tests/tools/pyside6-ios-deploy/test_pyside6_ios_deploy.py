@@ -315,6 +315,45 @@ class TestPySide6IosDeployWidgets(DeployTestBase):
 
         self.assertIn("No Python entrypoint file found", str(context.exception))
 
+    def _init(self):
+        self.ios_deploy.main(main_file=self.main_file, name="iosApp",
+                             wheel_pyside=self.pyside_wheel, wheel_shiboken=self.shiboken_wheel,
+                             xcframework_path=self.xcframework_path, init=True)
+
+    def _set_spec_permissions(self, permissions: str):
+        spec = self.config_file.read_text()
+        self.config_file.write_text(spec.replace("\npermissions =",
+                                                 f"\npermissions = {permissions}"))
+
+    def test_permissions(self):
+        self._init()
+        config_obj = self.deploy_lib.BaseConfig(config_file=self.config_file)
+        self.assertEqual(config_obj.get_value("ios", "permissions"), "")
+
+        # A permission listed in the spec and one imported in the source are both kept
+        self._set_spec_permissions("Calendar")
+        get_ast = importlib.import_module("deploy_lib.dependency_util").get_ast
+        source = self.temp_example / "widgetgallery.py"
+        original = source.read_text()
+        source.write_text(original + "\nfrom PySide6.QtCore import QCameraPermission\n")
+        get_ast.cache_clear()
+        try:
+            self._init()
+        finally:
+            source.write_text(original)
+            get_ast.cache_clear()
+        config_obj = self.deploy_lib.BaseConfig(config_file=self.config_file)
+        self.assertEqual(config_obj.get_value("ios", "permissions"), "Calendar,Camera")
+
+    def test_unknown_permission(self):
+        self._init()
+        # typo - so tool does not recognize the permission
+        self._set_spec_permissions("Calender")
+        with patch("builtins.print") as mock_print:
+            self._init()
+        printed = " ".join(str(call) for call in mock_print.call_args_list)
+        self.assertIn("\"Calender\" in [ios] permissions is not a permission", printed)
+
 
 @patch("deploy_lib.config.run_qmlimportscanner")
 class TestPySide6IosDeployQml(DeployTestBase):
