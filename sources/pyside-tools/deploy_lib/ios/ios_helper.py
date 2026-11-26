@@ -7,6 +7,19 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
+# Permission (as in Q<Permission>Permission) -> its Info.plist usage description key and
+# what the default description says the app uses. Each one has a static Qt plugin at
+# plugins/permissions/libqdarwin<permission>permission.a.
+IOS_PERMISSIONS = {
+    "Bluetooth": ("NSBluetoothAlwaysUsageDescription", "Bluetooth"),
+    "Calendar": ("NSCalendarsUsageDescription", "the calendar"),
+    "Camera": ("NSCameraUsageDescription", "the camera"),
+    "Contacts": ("NSContactsUsageDescription", "contacts"),
+    "Location": ("NSLocationWhenInUseUsageDescription", "your location"),
+    "Microphone": ("NSMicrophoneUsageDescription", "the microphone"),
+}
+
+
 @dataclass
 class IOSData:
     """Dataclass to store all the iOS data obtained through cli."""

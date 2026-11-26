@@ -9,8 +9,9 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from .. import Config, safe_extractall
-from ..dependency_util import get_py_files, find_third_party_packages
-from .ios_helper import IOSData, get_wheel_ios_target, get_xcframework_python_version
+from ..dependency_util import get_py_files, find_third_party_packages, find_permission_categories
+from .ios_helper import (IOSData, IOS_PERMISSIONS, get_wheel_ios_target,
+                         get_xcframework_python_version)
 from .python_xcframework import download_python_support
 
 
@@ -177,6 +178,18 @@ class IOSConfig(Config):
                 raise RuntimeError(f"[DEPLOY] \"{package}\" is not a valid package requirement "
                                    "in [ios] packages, eg: \"requests\" or \"numpy==2.5.2\"")
         self.set_value("ios", "packages", ",".join(self.packages))
+
+        listed = self.get_value("ios", "permissions", ignore_fail=True)
+        listed_names = {p.strip() for p in listed.split(",") if p.strip()} if listed else set()
+        for permission in listed_names:
+            if permission not in IOS_PERMISSIONS:
+                raise RuntimeError(f"[DEPLOY] \"{permission}\" in [ios] permissions is not a "
+                                   f"permission. Possible values: {', '.join(IOS_PERMISSIONS)}")
+        scanned = find_permission_categories(self.project_dir,
+                                             extra_ignore_dirs=self.extra_ignore_dirs,
+                                             project_data=self.project_data)
+        self.permissions = sorted(listed_names | (scanned & IOS_PERMISSIONS.keys()))
+        self.set_value("ios", "permissions", ",".join(self.permissions))
 
         # Left empty in the spec, [ios] deployment_target follows whatever the Qt kit
         # in the wheel was built for. It is deliberately never written back, so that
