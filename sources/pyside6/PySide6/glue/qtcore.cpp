@@ -2183,7 +2183,7 @@ PyTuple_SetItem(%PYARG_0, 2, %CONVERTTOPYTHON[QString](appname));
 // @snippet qlockfile-getlockinfo
 
 // @snippet darwin_permission_plugin
-#ifdef Q_OS_DARWIN
+#ifdef Q_OS_MACOS
 #include<QtCore/qplugin.h>
 // register the static plugin and setup its metadata
 Q_IMPORT_PLUGIN(QDarwinCameraPermissionPlugin)
