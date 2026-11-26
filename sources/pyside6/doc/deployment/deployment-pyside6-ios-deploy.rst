@@ -192,7 +192,8 @@ Sharing one file across all platforms means a single project can be configured f
 and iOS at once.
 
 Several ``[ios]`` keys have no command line equivalent and can only be set by editing the file
-directly: ``deployment_target``, ``entitlements``, ``signing_style`` and ``header_search_paths``.
+directly: ``deployment_target``, ``entitlements``, ``signing_style``, ``header_search_paths`` and
+``permissions``.
 
 The relevant parameters for ``pyside6-ios-deploy`` are:
 
@@ -247,6 +248,10 @@ The relevant parameters for ``pyside6-ios-deploy`` are:
   * ``signing_style``: Either ``Automatic`` or ``Manual``. Defaults to ``Automatic``.
   * ``header_search_paths``: Comma-separated extra header search paths, relative to ``project_dir``,
     added to the generated Xcode target.
+  * ``permissions``: Comma-separated permissions the application requests, out of ``Bluetooth``,
+    ``Calendar``, ``Camera``, ``Contacts``, ``Location`` and ``Microphone``. The ones imported as
+    ``Q<Name>Permission`` classes in the application's Python files are added automatically. See
+    :ref:`ios_permissions`.
 
 Command Line Options
 ====================
@@ -317,22 +322,21 @@ Permissions
 ===========
 
 Qt's cross-platform permission API is described in :ref:`permission-considerations`. For iOS,
-``pyside6-ios-deploy`` writes the usage description strings into the generated ``Info.plist``.
+``pyside6-ios-deploy`` decides per application which permissions to include. For each one, it links
+the Darwin permission plugin, registers it in the generated ``main.mm`` and writes its usage
+description string into the generated ``Info.plist``. This matches what Qt's CMake does for a C++
+application.
 
-All six are always declared, whether or not your application uses them. PySide6 registers all six
-Darwin permission plugins (camera, microphone, Bluetooth, contacts, calendar and location) with
-``Q_IMPORT_PLUGIN`` when PySide6 itself is built, a consequence of the static linking described
-above, so they cannot be enabled or disabled per application. The generated ``Info.plist``
-therefore declares all six ``NS*UsageDescription`` keys with generic text of the form
-``<AppName> uses the camera.``, and there is no equivalent of ``pyside6-deploy``'s
-``macos.permissions`` key to customize them.
+The permissions are listed in the ``permissions`` key of the ``[ios]`` section of
+``pysidedeploy.spec``. Every ``Q<Name>Permission`` class imported in the application's Python files
+is added automatically. Possible values are ``Bluetooth``, ``Calendar``, ``Camera``, ``Contacts``,
+``Location`` and ``Microphone``. A permission that is not listed is not part of the application, and
+requesting it returns ``Qt.PermissionStatus.Denied`` without a prompt.
 
-At runtime this is harmless, since iOS only prompts when the application actually requests a
-permission. It matters for distribution: Apple displays the purpose string verbatim and expects it
-to explain why the capability is needed, and declaring capabilities an application does not use is a
-recognized App Review risk. Editing the generated ``Info.plist`` works, but it is regenerated on
-every run, so adjust the purpose strings and remove the unused keys as a release step, and keep a
-record of it outside the generated directory.
+The usage description strings are generic, of the form ``<AppName> uses the camera.`` Apple
+displays them verbatim and expects them to explain why the capability is needed. Adjust them in the
+generated ``Info.plist`` as a release step, and keep a record of the change outside the generated
+directory, since the file is regenerated on every run.
 
 .. _ios_third_party_packages:
 
