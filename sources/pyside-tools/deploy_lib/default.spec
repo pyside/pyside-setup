@@ -91,6 +91,12 @@ packages =
 # Extra header search paths, relative to project_dir. Comma separated
 header_search_paths =
 
+# Permissions the app requests. Each one links its Qt permission plugin and adds its
+# usage description to Info.plist. The ones found as Q<Name>Permission imports in the
+# app's Python files are always added. Comma separated
+# Possible values: [Bluetooth, Calendar, Camera, Contacts, Location, Microphone]
+permissions =
+
 [nuitka]
 
 # Usage description for permissions requested by the app as found in the Info.plist file

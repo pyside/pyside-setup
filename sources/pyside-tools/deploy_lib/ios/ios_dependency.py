@@ -11,11 +11,8 @@ from . import PYSIDE_ONLY_MODULES
 
 
 # Platform + image/icon plugins are always linked. tls/sqldrivers/
-# networkinformation are module-gated below instead.
-#
-# The six permissions/* plugins are unconditional too, but for a different
-# reason: PySide6/glue/qtcore.cpp and qtpositioning.cpp always
-# Q_IMPORT_PLUGIN them, so leaving one unlinked is a link error.
+# networkinformation are module-gated below instead, and permissions/* follow
+# [ios] permissions, like Qt's CMake links them by the app's Info.plist keys.
 _QT_PLUGINS = [
     "plugins/platforms/libqios.a",
     "plugins/imageformats/libqgif.a",
@@ -23,12 +20,6 @@ _QT_PLUGINS = [
     "plugins/imageformats/libqjpeg.a",
     "plugins/imageformats/libqsvg.a",
     "plugins/iconengines/libqsvgicon.a",
-    "plugins/permissions/libqdarwincamerapermission.a",
-    "plugins/permissions/libqdarwinmicrophonepermission.a",
-    "plugins/permissions/libqdarwinbluetoothpermission.a",
-    "plugins/permissions/libqdarwincontactspermission.a",
-    "plugins/permissions/libqdarwincalendarpermission.a",
-    "plugins/permissions/libqdarwinlocationpermission.a",
 ]
 
 
@@ -41,14 +32,14 @@ _QT_PLUGIN_MODULE_GATE: dict[str, tuple[str, ...]] = {
 
 def enabled_plugins(cfg: IOSConfig) -> list[str]:
     """Plugin archive paths to link: _QT_PLUGINS plus module-gated plugins
-    from _QT_PLUGIN_MODULE_GATE."""
+    from _QT_PLUGIN_MODULE_GATE and the plugins of cfg.permissions."""
     plugins = list(_QT_PLUGINS)
     for module in cfg.qt_modules:
         plugins.extend(_QT_PLUGIN_MODULE_GATE.get(module, ()))
+    for permission in cfg.permissions:
+        plugins.append(f"plugins/permissions/libqdarwin{permission.lower()}permission.a")
     return plugins
 
-
-_PERMISSION_PLUGIN_PREFIX = "plugins/permissions/"
 
 _PLUGIN_TARGETS_LOCATION_RE = re.compile(
     r'IMPORTED_LOCATION_RELEASE\s+"[^"]*?/(plugins/[^"]+)"'
@@ -73,13 +64,9 @@ def _plugin_class_name(cfg: IOSConfig, plugin_rel: str) -> str | None:
 
 
 def resolve_plugin_class_names(cfg: IOSConfig) -> list[str]:
-    """Class names for Q_IMPORT_PLUGIN, for every enabled_plugins() entry
-    except plugins/permissions/* (already registered by PySide6's glue
-    code -- see _QT_PLUGINS above)."""
+    """Class names for Q_IMPORT_PLUGIN, for every enabled_plugins() entry."""
     names = []
     for plugin_rel in enabled_plugins(cfg):
-        if plugin_rel.startswith(_PERMISSION_PLUGIN_PREFIX):
-            continue
         name = _plugin_class_name(cfg, plugin_rel)
         if name is not None:
             names.append(name)

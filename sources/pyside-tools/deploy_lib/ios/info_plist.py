@@ -5,6 +5,7 @@
 import plistlib
 
 from .ios_config import IOSConfig
+from .ios_helper import IOS_PERMISSIONS
 
 
 def generate(cfg: IOSConfig) -> bytes:
@@ -33,11 +34,8 @@ def generate(cfg: IOSConfig) -> bytes:
             "UIInterfaceOrientationLandscapeLeft",
             "UIInterfaceOrientationLandscapeRight",
         ],
-        "NSCameraUsageDescription": f"{cfg.name} uses the camera.",
-        "NSMicrophoneUsageDescription": f"{cfg.name} uses the microphone.",
-        "NSBluetoothAlwaysUsageDescription": f"{cfg.name} uses Bluetooth.",
-        "NSContactsUsageDescription": f"{cfg.name} uses contacts.",
-        "NSCalendarsUsageDescription": f"{cfg.name} uses the calendar.",
-        "NSLocationWhenInUseUsageDescription": f"{cfg.name} uses your location.",
     }
+    for permission in cfg.permissions:
+        key, used = IOS_PERMISSIONS[permission]
+        plist[key] = f"{cfg.name} uses {used}."
     return plistlib.dumps(plist)

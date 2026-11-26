@@ -582,6 +582,11 @@ def generate(cfg: IOSConfig, qml_plugins: list[QmlPlugin], qt_deps: QtDependenci
         ld_flags = list(qt_deps.linker_flags)
         if "QtNetwork" in qt_deps.frameworks and "-lresolv" not in ld_flags:
             ld_flags.append("-lresolv")
+        # The camera and microphone plugins keep their request code in a separate
+        # object, which is only linked when something references this symbol.
+        # Qt's CMake adds the same flag when the Info.plist has the usage key.
+        ld_flags += [f"-Wl,-u,_QDarwin{p}PermissionRequest" for p in cfg.permissions
+                     if p in ("Camera", "Microphone")]
         w(f'\t\t\t\tOTHER_LDFLAGS = "$(inherited) {" ".join(ld_flags)}";')
         # Set qt_main_wrapper as the binary entry point so Qt's iOS lifecycle
         # (UIApplicationMain + QIOSApplicationDelegate) runs before Python.
