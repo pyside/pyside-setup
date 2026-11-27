@@ -1952,8 +1952,6 @@ bool AbstractMetaBuilderPrivate::traverseAddedMemberFunction(const AddedFunction
         metaFunction->setFunctionType(AbstractMetaFunction::ConstructorFunction);
         if (fargs.size() == 1) {
             const auto te = fargs.constFirst().type().typeEntry();
-            if (te->isCustom())
-                metaFunction->setExplicit(true);
             if (te->name() == metaFunction->name())
                 metaFunction->setFunctionType(AbstractMetaFunction::CopyConstructorFunction);
         }

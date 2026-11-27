@@ -46,15 +46,19 @@ enum class Access : std::uint8_t
     Public
 };
 
-enum class FunctionAttribute : std::uint8_t {
-    Abstract   = 0x00000001,
-    Static     = 0x00000002,
-    Virtual    = 0x00000004,
-    Override   = 0x00000008,
-    Final      = 0x00000010,
-    Deprecated = 0x00000020, // Code annotation
-    Explicit   = 0x00000040, // Constructor
-    Defaulted  = 0x00000080
+enum class FunctionAttribute : std::uint16_t {
+    Abstract              = 0x00000001,
+    Static                = 0x00000002,
+    Virtual               = 0x00000004,
+    Override              = 0x00000008,
+    Final                 = 0x00000010,
+    Deprecated            = 0x00000020, // Code annotation
+    Explicit              = 0x00000040, // Constructor/conversion operators
+    // Converting constructor according to C++/Clang, including move constructor and
+    // multiple arguments.
+    ConvertingConstructor = 0x00000080,
+    DefaultConstructor    = 0x00000100,
+    Defaulted             = 0x00000200
 };
 
 Q_DECLARE_FLAGS(FunctionAttributes, FunctionAttribute)

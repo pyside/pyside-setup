@@ -788,9 +788,7 @@ bool AbstractMetaFunction::isConstructor() const
 
 bool AbstractMetaFunction::isDefaultConstructor() const
 {
-    return d->m_functionType == ConstructorFunction
-        && (d->m_arguments.isEmpty()
-            || d->m_arguments.constFirst().hasDefaultValueExpression());
+    return d->m_cppAttributes.testFlag(FunctionAttribute::DefaultConstructor);
 }
 
 bool AbstractMetaFunction::needsReturnType() const

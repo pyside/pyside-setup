@@ -1216,6 +1216,10 @@ void _FunctionModelItem::formatAttributes(QDebug &debug, FunctionAttributes attr
         debug << " [explicit]";
     if (attributes.testFlag(FunctionAttribute::Defaulted))
         debug << " [defaulted]";
+    if (attributes.testFlag(FunctionAttribute::DefaultConstructor))
+        debug << " [default CT]";
+    if (attributes.testFlag(FunctionAttribute::ConvertingConstructor))
+        debug << " [converting CT]";
     if (attributes.testFlag(FunctionAttribute::Deprecated))
         debug << " [deprecated]";
 }

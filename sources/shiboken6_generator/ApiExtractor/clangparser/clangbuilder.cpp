@@ -423,21 +423,20 @@ FunctionModelItem BuilderPrivate::createMemberFunction(const CXCursor &cursor,
     return result;
 }
 
+static inline void setExplicitAttribute(const CXCursor &cursor, const FunctionModelItem &func)
+{
+    func->setAttribute(FunctionAttribute::Explicit,
+                       clang_CXXMethod_isExplicit(cursor) != 0);
+}
+
 // For CXCursor_Constructor, on endToken().
 void BuilderPrivate::qualifyConstructor(const CXCursor &cursor)
 {
-    // Clang does not tell us whether a constructor is explicit, preventing it
-    // from being used for implicit conversions. Try to guess whether a
-    // constructor is explicit in the C++99 sense (1 parameter) by checking for
-    // isConvertingConstructor() == 0. Fixme: The notion of "isConvertingConstructor"
-    // should be used in the code model instead of "explicit"
-    if (clang_CXXConstructor_isDefaultConstructor(cursor) == 0
-        && m_currentFunction->arguments().size() == 1
-        && clang_CXXConstructor_isCopyConstructor(cursor) == 0
-        && clang_CXXConstructor_isMoveConstructor(cursor) == 0) {
-        m_currentFunction->setAttribute(FunctionAttribute::Explicit,
-                                        clang_CXXConstructor_isConvertingConstructor(cursor) == 0);
-    }
+    setExplicitAttribute(cursor, m_currentFunction);
+    if (clang_CXXConstructor_isDefaultConstructor(cursor) != 0)
+        m_currentFunction->setAttribute(FunctionAttribute::DefaultConstructor, true);
+    if (clang_CXXConstructor_isConvertingConstructor(cursor) != 0)
+        m_currentFunction->setAttribute(FunctionAttribute::ConvertingConstructor, true);
 }
 
 TemplateParameterModelItem BuilderPrivate::createTemplateParameter(const CXCursor &cursor)
@@ -1411,6 +1410,7 @@ bool Builder::endToken(const CXCursor &cursor)
     case CXCursor_ConversionFunction:
         if (d->m_currentFunction) {
             d->m_currentFunction->setFunctionType(CodeModel::ConversionOperator);
+            setExplicitAttribute(cursor, d->m_currentFunction);
             d->m_scopeStack.back()->addFunction(d->m_currentFunction);
             d->m_currentFunction.reset();
         }

@@ -212,14 +212,39 @@ AbstractMetaFunctionCList AbstractMetaClass::functionsInTargetLang() const
 // "QPolygon(QVector<QPoint> &&)".
 static bool conversionCheck(const AbstractMetaFunctionCPtr &f)
 {
-    return !f->isExplicit() && !f->usesRValueReferences() && !f->isModifiedRemoved()
+    // FIXME PYSIDE 7: Reconsider whether explicit operators should be excluded
+    return !f->usesRValueReferences() && !f->isModifiedRemoved()
            && f->wasPublic();
 }
 
 static bool useConvertingConstructor(const AbstractMetaFunctionCPtr &f)
 {
-    return conversionCheck(f)
-           && (f->actualMinimumArgumentCount() == 1 || f->arguments().size() == 1);
+    // FIXME PYSIDE 7: Reconsider whether explicit constructors should be excluded
+    if (!conversionCheck(f)
+        || f->functionType() != AbstractMetaFunction::FunctionType::ConstructorFunction) {
+        return false;
+    }
+
+    const auto argCount = f->arguments().size();
+    if (argCount != 1 && f->actualMinimumArgumentCount() != 1)
+        return false;
+
+    // Assume true for user-declared, which does not have C++ attributes
+    if (f->isUserDeclared())
+        return true;
+
+    // Avoid undesired implicit conversions for user-added functions
+    if (f->isUserAdded())
+        return !f->arguments().constFirst().type().typeEntry()->isCustom();
+
+    const auto attributes = f->cppAttributes();
+    // FIXME PYSIDE 7: Consider removing this check which is a bug-by-bug compatible
+    // port of legacy code. It would require admitting a few conversions with explicit
+    // constructors to get tests to pass, though (QKeyCombination affecting QKeySequence).
+    if (argCount > 1 || attributes.testFlag(FunctionAttribute::DefaultConstructor))
+        return true;
+
+    return attributes.testFlag(FunctionAttribute::ConvertingConstructor);
 }
 
 static bool useConversionOperator(const AbstractMetaFunctionCPtr &f)
