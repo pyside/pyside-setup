@@ -140,7 +140,7 @@ static bool prependToExceptionMessage(PyObject *exc, const char *context)
 
 struct ErrorStore
 {
-    operator bool() const { return exc != nullptr; }
+    explicit operator bool() const { return exc != nullptr; }
 
     PyObject *exc = nullptr;
 #ifdef PEP_OLD_ERR_API

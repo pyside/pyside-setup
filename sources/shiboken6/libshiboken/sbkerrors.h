@@ -46,7 +46,7 @@ public:
     LIBSHIBOKEN_API Stash();
     LIBSHIBOKEN_API ~Stash();
 
-    LIBSHIBOKEN_API operator bool() const { return getException() != nullptr; }
+    LIBSHIBOKEN_API explicit operator bool() const { return getException() != nullptr; }
     [[nodiscard]] LIBSHIBOKEN_API PyObject *getException() const;
 
     LIBSHIBOKEN_API void restore();

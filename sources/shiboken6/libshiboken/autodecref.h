@@ -63,7 +63,7 @@ public:
     */
     [[nodiscard]] PyObject *object() const { return m_pyObj; }
     [[nodiscard]] operator PyObject *() const { return m_pyObj; }
-    operator bool() const { return m_pyObj != nullptr; }
+    explicit operator bool() const { return m_pyObj != nullptr; }
     PyObject *operator->() { return m_pyObj; }
 
     template<typename T>

@@ -74,7 +74,7 @@ public:
     ~PyObjectHolder() { release(); }
 
     [[nodiscard]] bool isNull() const { return m_pyObj == nullptr; }
-    [[nodiscard]] operator bool() const { return m_pyObj != nullptr; }
+    [[nodiscard]] explicit operator bool() const { return m_pyObj != nullptr; }
 
     /*!
         Returns the pointer of the Python object being held.

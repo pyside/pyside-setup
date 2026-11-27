@@ -27,7 +27,7 @@ public:
 
     explicit Brush(const Color &c = {});
 
-    operator bool() const;
+    explicit operator bool() const;
 
     Style style() const;
     void setStyle(Style newStyle);

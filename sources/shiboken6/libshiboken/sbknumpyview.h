@@ -33,7 +33,7 @@ struct LIBSHIBOKEN_API View
 
     static View fromPyObject(PyObject *pyIn);
 
-    operator bool() const { return ndim > 0; }
+    explicit operator bool() const { return ndim > 0; }
 
     /*!
         Returns whether \a rhs is of the same type and dimensionality.

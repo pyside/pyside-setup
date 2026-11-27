@@ -102,7 +102,7 @@ public:
     operator SbkConverter *() const { return m_converter; }
 
     bool isValid() const { return m_type != InvalidConversion; }
-    operator bool() const { return m_type != InvalidConversion; }
+    explicit operator bool() const { return m_type != InvalidConversion; }
 
     Type conversionType() const { return m_type; }
 
@@ -249,7 +249,7 @@ struct PythonToCppConversion
 {
     enum Type : uint8_t {Invalid, Pointer, Value};
 
-    operator bool() const { return type != Invalid; }
+    explicit operator bool() const { return type != Invalid; }
 
     void operator()(PyObject *po,void *cpp) const { function(po, cpp); }
 
