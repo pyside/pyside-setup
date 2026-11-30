@@ -33,6 +33,7 @@ class BugTest(UsesQApplication):
             self.assertTrue(item is items[index])
             index += 1
             _iter += 1
+        del _iter
 
 
 if __name__ == '__main__':
