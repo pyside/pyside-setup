@@ -1842,7 +1842,8 @@ QByteArray codeCallbackName(PyObject *callback, const QByteArray &funcName)
         // Not retaining references inline with what PyMethod_GET_(SELF|FUNC) does.
         Shiboken::AutoDecRef self(PyObject_GetAttr(callback, PySide::PySideName::im_self()));
         Shiboken::AutoDecRef func(PyObject_GetAttr(callback, PySide::PySideName::im_func()));
-        return funcName + QByteArray::number(quint64(self), 16) + QByteArray::number(quint64(func), 16);
+        return funcName + QByteArray::number(quint64(self.object()), 16)
+               + QByteArray::number(quint64(func.object()), 16);
     }
     return funcName + QByteArray::number(quint64(callback), 16);
 }
