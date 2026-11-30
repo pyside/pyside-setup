@@ -1200,6 +1200,26 @@ void _FunctionModelItem::_determineType()
 }
 
 #ifndef QT_NO_DEBUG_STREAM
+void _FunctionModelItem::formatAttributes(QDebug &debug, FunctionAttributes attributes)
+{
+    if (attributes.testFlag(FunctionAttribute::Static))
+        debug << " [static]";
+    if (attributes.testFlag(FunctionAttribute::Abstract))
+        debug << " [abstract]";
+    if (attributes.testFlag(FunctionAttribute::Virtual))
+        debug << " [virtual]";
+    if (attributes.testFlag(FunctionAttribute::Override))
+        debug << " [override]";
+    if (attributes.testFlag(FunctionAttribute::Final))
+        debug << " [final]";
+    if (attributes.testFlag(FunctionAttribute::Explicit))
+        debug << " [explicit]";
+    if (attributes.testFlag(FunctionAttribute::Defaulted))
+        debug << " [defaulted]";
+    if (attributes.testFlag(FunctionAttribute::Deprecated))
+        debug << " [deprecated]";
+}
+
 void _FunctionModelItem::formatDebug(QDebug &d) const
 {
     _MemberModelItem::formatDebug(d);
@@ -1208,18 +1228,7 @@ void _FunctionModelItem::formatDebug(QDebug &d) const
         d << " [deleted!]";
     if (m_isInline)
         d << " [inline]";
-    if (m_attributes.testFlag(FunctionAttribute::Virtual))
-        d << " [virtual]";
-    if (m_attributes.testFlag(FunctionAttribute::Override))
-        d << " [override]";
-    if (m_attributes.testFlag(FunctionAttribute::Deprecated))
-        d << " [deprecated]";
-    if (m_attributes.testFlag(FunctionAttribute::Final))
-        d << " [final]";
-    if (m_attributes.testFlag(FunctionAttribute::Abstract))
-        d << " [abstract]";
-    if (m_attributes.testFlag(FunctionAttribute::Explicit))
-        d << " [explicit]";
+    formatAttributes(d, m_attributes);
     if (m_isInvokable)
         d << " [invokable]";
     if (m_scopeResolution)

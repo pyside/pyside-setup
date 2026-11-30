@@ -495,6 +495,8 @@ public:
     void _determineType();
 
 #ifndef QT_NO_DEBUG_STREAM
+    static void formatAttributes(QDebug &debug, FunctionAttributes attributes);
+
     void formatDebug(QDebug &d) const override;
 #endif
 
