@@ -1765,10 +1765,7 @@ void AbstractMetaFunction::formatDebugVerbose(QDebug &debug) const
         debug << " [userAdded]";
     if (isUserDeclared())
         debug << " [userDeclared]";
-    if (d->m_cppAttributes.testFlag(FunctionAttribute::Explicit))
-        debug << " [explicit]";
-    if (d->m_cppAttributes.testFlag(FunctionAttribute::Deprecated))
-        debug << " [deprecated]";
+    _FunctionModelItem::formatAttributes(debug, d->m_cppAttributes);
     if (d->m_pointerOperator)
         debug << " [operator->]";
     if (d->m_isCallOperator)
