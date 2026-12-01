@@ -6,47 +6,57 @@
  * INJECT CODE
  ********************************************************************/
 
-// Note: Lambdas need to be inline, QTBUG-104481
+// @snippet qhttpserver-functor-classes
+struct QHttpServerRouteHandler: public Shiboken::PyObjectHolder
+{
+    using Shiboken::PyObjectHolder::PyObjectHolder;
+
+    QString operator()(const QHttpServerRequest &request) const
+    {
+        Shiboken::GilState state;
+        auto *requestPtr = &request;
+        Shiboken::AutoDecRef arglist(PyTuple_New(1));
+        PyTuple_SetItem(arglist, 0,
+                        %CONVERTTOPYTHON[QHttpServerRequest *](requestPtr));
+        Shiboken::AutoDecRef ret(PyObject_CallObject(object(), arglist));
+        if (PyErr_Occurred())
+            PyErr_Print();
+        if (ret.isNull())
+            return QString{};
+        QString cppResult = %CONVERTTOCPP[QString](ret);
+        return cppResult;
+    }
+};
+
+struct QHttpServerAddAfterRequestHandler : public Shiboken::PyObjectHolder
+{
+    using Shiboken::PyObjectHolder::PyObjectHolder;
+
+    void operator()(const QHttpServerRequest &request, QHttpServerResponse &response)
+    {
+        Shiboken::GilState state;
+        Shiboken::AutoDecRef arglist(PyTuple_New(2));
+        auto *responsePtr = &response;
+        auto *requestPtr = &request;
+        PyTuple_SetItem(arglist, 0,
+                        %CONVERTTOPYTHON[QHttpServerRequest *](requestPtr));
+        PyTuple_SetItem(arglist, 1,
+                        %CONVERTTOPYTHON[QHttpServerResponse *](responsePtr));
+        Shiboken::AutoDecRef ret(PyObject_CallObject(object(), arglist));
+        if (PyErr_Occurred())
+            PyErr_Print();
+    }
+};
+// @snippet qhttpserver-functor-classes
+
 // @snippet qhttpserver-route
 QString rule = %CONVERTTOCPP[QString](%PYARG_1);
 auto *callable = %PYARG_2;
-
-bool cppResult = %CPPSELF.%FUNCTION_NAME(rule,
-                                         [callable](const QHttpServerRequest &request) -> QString {
-    Shiboken::GilState state;
-    auto *requestPtr = &request;
-    Shiboken::AutoDecRef arglist(PyTuple_New(1));
-    PyTuple_SetItem(arglist, 0,
-                     %CONVERTTOPYTHON[QHttpServerRequest *](requestPtr));
-    PyObject *ret = PyObject_CallObject(callable, arglist);
-    if (PyErr_Occurred())
-        PyErr_Print();
-    if (ret == nullptr)
-        return QString{};
-    QString cppResult = %CONVERTTOCPP[QString](ret);
-    return cppResult;
-});
-
+const bool cppResult = %CPPSELF.%FUNCTION_NAME(rule, QHttpServerRouteHandler(callable));
 %PYARG_0 = %CONVERTTOPYTHON[bool](cppResult);
 // @snippet qhttpserver-route
 
 // @snippet qhttpserver-addafterrequesthandler
 auto *callable = %PYARG_2;
-
-auto callback = [callable](const QHttpServerRequest &request,
-                           QHttpServerResponse &response) {
-    Shiboken::GilState state;
-    Shiboken::AutoDecRef arglist(PyTuple_New(2));
-    auto *responsePtr = &response;
-    auto *requestPtr = &request;
-    PyTuple_SetItem(arglist, 0,
-                     %CONVERTTOPYTHON[QHttpServerRequest *](requestPtr));
-    PyTuple_SetItem(arglist, 1,
-                     %CONVERTTOPYTHON[QHttpServerResponse *](responsePtr));
-    PyObject_CallObject(callable, arglist);
-    if (PyErr_Occurred())
-        PyErr_Print();
-};
-
-%CPPSELF.%FUNCTION_NAME(%1, callback);
+%CPPSELF.%FUNCTION_NAME(%1, QHttpServerAddAfterRequestHandler(callable));
 // @snippet qhttpserver-addafterrequesthandler

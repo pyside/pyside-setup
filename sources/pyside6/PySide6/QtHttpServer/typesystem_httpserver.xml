@@ -16,6 +16,8 @@
           <include file-name="QtHttpServer/QHttpServerRequest" location="global"/>
           <include file-name="QtHttpServer/QHttpServerRouterRule" location="global"/>
       </extra-includes>
+      <inject-code class="native" position="beginning" file="../glue/qhttpserver.cpp"
+                   snippet="qhttpserver-functor-classes"/>
       <add-function signature="route(const QString &amp;@rule@, PyCallable @callback@)"
                     return-type="bool">
         <inject-code class="target" position="beginning" file="../glue/qhttpserver.cpp"
