@@ -25,6 +25,8 @@ struct SignalClassList;
 // Struct associated with QObject's via Shiboken::Object::getTypeUserData()
 struct TypeUserData
 {
+    Q_DISABLE_COPY_MOVE(TypeUserData)
+
     explicit TypeUserData(PyTypeObject *type, const QMetaObject *metaobject, std::size_t size) :
         mo(type, metaobject), cppObjSize(size) {}
     // Plain wrapped Qt types

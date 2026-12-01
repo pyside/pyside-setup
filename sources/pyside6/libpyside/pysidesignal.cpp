@@ -132,8 +132,7 @@ static bool isSourceDeleted(const PySideSignalInstance *p)
 class SourceLease
 {
 public:
-    SourceLease(const SourceLease &) = delete;
-    SourceLease &operator=(const SourceLease &) = delete;
+    Q_DISABLE_COPY_MOVE(SourceLease)
 
     explicit SourceLease(const PySideSignalInstance *p) : m_signal(p)
     {
@@ -1203,6 +1202,9 @@ struct SignalClassList
         unsigned int generation;
     };
 
+    Q_DISABLE_COPY_MOVE(SignalClassList)
+
+    SignalClassList() = default;
     ~SignalClassList()
     {
         for (auto *object : namesAndSignals)
@@ -1226,8 +1228,8 @@ struct SignalClassList
     }
 
     std::vector<Base> bases; // One per class of the mro, the class first
-    int replaced;
-    const SignalClassList *older;
+    int replaced{};
+    const SignalClassList *older{};
     std::vector<PyObject *> namesAndSignals; // Owned, name and signal alternate
 };
 

@@ -336,6 +336,8 @@ public:
         }
     }
 
+    ~GenericEnumRegistryGuard() = default;
+
 private:
     std::optional<Shiboken::TrackedGuard<std::mutex, Shiboken::RawLock::GenericEnumRegistry>>
         m_guard;

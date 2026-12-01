@@ -394,6 +394,7 @@ public:
                 Shiboken::FreeThreading::Option::ConnectionHashLock))
             m_guard.emplace(connectionHashMutex());
     }
+    ~ConnectionHashLock() = default;
 
 private:
     std::optional<Shiboken::TrackedGuard<std::mutex, Shiboken::RawLock::ConnectionHash>> m_guard;
