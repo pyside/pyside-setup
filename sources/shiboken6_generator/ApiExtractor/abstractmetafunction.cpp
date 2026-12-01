@@ -435,10 +435,7 @@ AbstractMetaFunction *AbstractMetaFunction::copy() const
 {
     auto *cpy = new AbstractMetaFunction;
     cpy->setAttributes(attributes());
-    auto ca = cppAttributes();
-    // Historical bug: explicit was not copied! (causing nontypetemplate_test.py fail)
-    ca.setFlag(FunctionAttribute::Explicit, false);
-    cpy->setCppAttributes(ca);
+    cpy->setCppAttributes(cppAttributes());
     cpy->setFlags(flags());
     cpy->setAccess(access());
     cpy->setName(name());

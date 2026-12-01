@@ -26,9 +26,12 @@ from sample import IntArray2, IntArray3
 class NonTypeTemplateTest(unittest.TestCase):
 
     def testNonTypeTemplate(self):
-        array2 = IntArray2(3)
+        array2 = IntArray2()
+        array2.fill(3)
         self.assertEqual(array2.sum(), 6)
-        array3 = IntArray3(5)
+
+        array3 = IntArray3()
+        array3.fill(5)
         self.assertEqual(array3.sum(), 15)
 
     def testArrayInitializer(self):
