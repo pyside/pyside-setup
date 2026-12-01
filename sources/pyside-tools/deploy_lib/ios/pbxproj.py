@@ -63,6 +63,9 @@ def _stdlib_script(cfg: IOSConfig) -> str:
         f'set -e\n'
         f'source "$PROJECT_DIR"/{quote(xcframework_rel)}/build/utils.sh\n'
         f'install_python {quote(xcframework_rel)}{extra}\n'
+        'for d in test idlelib tkinter turtledemo ensurepip; do\n'
+        '    rm -rf "$CODESIGNING_FOLDER_PATH"/python/lib/python3.*/"$d"\n'
+        'done\n'
     )
 
 
@@ -79,7 +82,7 @@ def _pyside6_packages_script(cfg: IOSConfig) -> str:
         # PySide6 — exclude static libs, headers, pycache
         'rsync -a --delete \\',
         '    --exclude="*.a" --exclude="*.h" --exclude="include/" \\',
-        '    --exclude="__pycache__/" --exclude="*.pyc" \\',
+        '    --exclude="__pycache__/" --exclude="*.pyc" --exclude="/Qt/" \\',
         f'    {quote(str(cfg.pyside6_dir))}/ "$PKG/PySide6/"',
         # shiboken6 — same exclusions
         'rsync -a --delete \\',
