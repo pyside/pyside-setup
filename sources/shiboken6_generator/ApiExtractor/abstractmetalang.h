@@ -352,6 +352,7 @@ public:
     bool needsInheritanceSetup() const;
     void setInheritanceDone(bool b);
     bool inheritanceDone() const;
+    void setInheritedAttributes(const AbstractMetaClass *source);
 
     template <class Function>
     void invisibleNamespaceRecursion(Function f) const;
