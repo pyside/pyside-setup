@@ -3602,13 +3602,8 @@ void AbstractMetaBuilderPrivate::inheritTemplateFunctions(const AbstractMetaClas
 {
     auto templateClass = subclass->templateBaseClass();
 
-    if (subclass->isTypeDef()) {
-        subclass->setHashFunction(templateClass->hashFunction());
-        subclass->setHasNonPrivateConstructor(templateClass->hasNonPrivateConstructor());
-        subclass->setHasPrivateDestructor(templateClass->hasPrivateDestructor());
-        subclass->setHasProtectedDestructor(templateClass->hasProtectedDestructor());
-        subclass->setHasVirtualDestructor(templateClass->hasVirtualDestructor());
-    }
+    if (subclass->isTypeDef())
+        subclass->setInheritedAttributes(templateClass.get());
 
     const auto &templateTypes = subclass->templateBaseClassInstantiations();
     const AbstractMetaFunctionCList existingSubclassFuncs =

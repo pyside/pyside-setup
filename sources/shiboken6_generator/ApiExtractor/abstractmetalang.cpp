@@ -82,6 +82,8 @@ public:
     bool isImplicitlyDefaultConstructible() const;
     bool isImplicitlyCopyConstructible() const;
 
+    void setInheritedAttributes(const AbstractMetaClassPrivate *source);
+
     uint m_hasVirtuals : 1;
     uint m_isPolymorphic : 1;
     uint m_hasNonpublic : 1;
@@ -1111,6 +1113,36 @@ bool AbstractMetaClassPrivate::isImplicitlyCopyConstructible() const
                        [] (const AbstractMetaClassCPtr &c) {
                            return c->isCopyConstructible();
                        });
+}
+
+void AbstractMetaClassPrivate::setInheritedAttributes(const AbstractMetaClassPrivate *source)
+{
+    m_hashFunction = source->m_hashFunction;
+    m_hasVirtuals = source->m_hasVirtuals;
+    m_isPolymorphic = source->m_isPolymorphic;
+    m_hasNonpublic = source->m_hasNonpublic;
+    m_hasNonPrivateConstructor = source->m_hasNonPrivateConstructor;
+    m_hasPrivateConstructor = source->m_hasPrivateConstructor;
+    m_hasDeletedDefaultConstructor = source->m_hasDeletedDefaultConstructor;
+    m_hasDeletedCopyConstructor = source->m_hasDeletedCopyConstructor;
+    m_hasDeletedMoveConstructor = source->m_hasDeletedMoveConstructor;
+    m_hasDeletedAssigmentOperator = source->m_hasDeletedAssigmentOperator;
+    m_hasDeletedMoveAssigmentOperator = source->m_hasDeletedMoveAssigmentOperator;
+    m_hasDeletedDestructor = source->m_hasDeletedDestructor;
+    m_isDefaultConstructible = source->m_isDefaultConstructible;
+    m_isCopyConstructible = source->m_isCopyConstructible;
+    m_hasPrivateDestructor = source->m_hasPrivateDestructor;
+    m_hasProtectedDestructor = source->m_hasProtectedDestructor;
+    m_hasVirtualDestructor = source->m_hasVirtualDestructor;
+    m_hasToStringCapability = source->m_hasToStringCapability;
+    m_stream = source->m_stream;
+    m_toStringCapabilityIndirections = source->m_toStringCapabilityIndirections;
+    m_attributes = source->m_attributes;
+}
+
+void AbstractMetaClass::setInheritedAttributes(const AbstractMetaClass *source)
+{
+    d->setInheritedAttributes(source->d.get());
 }
 
 bool AbstractMetaClass::canAddDefaultCopyConstructor() const
