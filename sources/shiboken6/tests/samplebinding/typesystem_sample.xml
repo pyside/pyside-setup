@@ -1619,7 +1619,8 @@
 
     <value-type name="PointF">
         <add-function signature="__str__" return-type="str">
-                      file="samplesnippets.cpp" snippet="point-str"/>
+            <inject-code class="target" position="beginning"
+                         file="samplesnippets.cpp" snippet="point-str"/>
         </add-function>
         <add-function signature="__repr__" return-type="str">
             <inject-code class="target" position="beginning"
