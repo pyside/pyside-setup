@@ -298,6 +298,13 @@ class IOSConfig(Config):
         return self.generated_files_path
 
     @property
+    def app_icon(self) -> Path | None:
+        """The app icon, when the icon in the config file is a PNG. The default icon is a
+        macOS .icns file, which iOS cannot use."""
+        icon = Path(self.icon)
+        return icon if icon.suffix.lower() == ".png" else None
+
+    @property
     def scripts(self) -> list[str]:
         """
         All local .py files to bundle -- main.py (source_file) always

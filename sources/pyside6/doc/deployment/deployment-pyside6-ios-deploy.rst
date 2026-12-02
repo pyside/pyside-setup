@@ -209,6 +209,12 @@ The relevant parameters for ``pyside6-ios-deploy`` are:
   * ``project_file``: If it exists, this points to the path of a :ref:`python_project_file` or a
     :ref:`qt_creator_pyproject_file`. Such a file in the project directory ensures that deployment
     does not consider unnecessary files when bundling the application.
+  * ``icon``: Path to the application icon. For iOS it has to be a PNG image of 1024 x 1024
+    pixels. The tool adds it to an asset catalog in the generated project, and Xcode creates the
+    other sizes the device needs from it. The default icon is a macOS ``.icns`` file, which an iOS
+    app cannot use, so with the default no icon is added. A relative path is resolved from the
+    directory in which you run the tool. To add an icon, set the key in the ``[app]`` section of
+    ``pysidedeploy.spec``, for example ``icon = /path/to/icon.png``, and run the tool again.
 
 **qt**
   * ``modules``: Comma-separated list of all the Qt modules used by the application. This option is

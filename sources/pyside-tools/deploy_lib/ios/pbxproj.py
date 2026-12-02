@@ -298,6 +298,18 @@ def generate(cfg: IOSConfig, qml_plugins: list[QmlPlugin], qt_deps: QtDependenci
             "text.plist.xml", '"<group>"'
         ))
 
+    # -- App icon asset catalog (written by ios_deploy.py's main()), built into the app by the
+    #    Resources phase
+    assets_ref = None
+    assets_bid = None
+    if cfg.app_icon:
+        assets_ref = ids.next()
+        assets_bid = ids.next()
+        file_refs.append((
+            assets_ref, "Assets.xcassets", "Assets.xcassets", "folder.assetcatalog", '"<group>"'
+        ))
+        build_files.append((assets_bid, assets_ref, "Assets.xcassets", None))
+
     # -- App product reference
     product_name = cfg.name.replace(" ", "")
     product_ref = ids.next()
@@ -430,6 +442,8 @@ def generate(cfg: IOSConfig, qml_plugins: list[QmlPlugin], qt_deps: QtDependenci
     w(f"\t\t\t\t{info_ref} /* Info.plist */,")
     if entitlements_ref is not None:
         w(f"\t\t\t\t{entitlements_ref} /* {Path(cfg.entitlements).name} */,")
+    if assets_ref is not None:
+        w(f"\t\t\t\t{assets_ref} /* Assets.xcassets */,")
     w(f"\t\t\t\t{frameworks_group} /* Frameworks */,")
     w(f"\t\t\t\t{products_group} /* Products */,")
     w("\t\t\t);")
@@ -514,12 +528,14 @@ def generate(cfg: IOSConfig, qml_plugins: list[QmlPlugin], qt_deps: QtDependenci
     w("/* End PBXProject section */")
     w()
 
-    # PBXResourcesBuildPhase (empty — assets are handled via shell scripts)
+    # PBXResourcesBuildPhase (only the asset catalog — other assets are handled via shell scripts)
     w("/* Begin PBXResourcesBuildPhase section */")
     w(f"\t\t{resources_phase} /* Resources */ = {{")
     w("\t\t\tisa = PBXResourcesBuildPhase;")
     w("\t\t\tbuildActionMask = 2147483647;")
     w("\t\t\tfiles = (")
+    if assets_bid is not None:
+        w(f"\t\t\t\t{assets_bid} /* Assets.xcassets in Resources */,")
     w("\t\t\t);")
     w("\t\t\trunOnlyForDeploymentPostprocessing = 0;")
     w("\t\t};")
