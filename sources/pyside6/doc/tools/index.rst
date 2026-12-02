@@ -199,6 +199,13 @@ Deployment
         to deploy PySide6 application as an Android app targeting different
         Android platforms - aarch64, x86_64.
 
+    .. grid-item-card:: ``pyside6-ios-deploy``
+        :link: pyside6-ios-deploy
+        :link-type: ref
+
+        to generate an Xcode project that deploys a PySide6 application as an
+        iOS app, for the device and the simulator.
+
 Shader Tools
 ~~~~~~~~~~~~
 

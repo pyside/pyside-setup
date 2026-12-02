@@ -82,9 +82,10 @@ You can refer to the following pages for platform specific instructions:
 
             Linux
 
-.. important:: |project| does not yet support WebAssembly and the mobile operating systems (Android or iOS).
-               Most Linux-based embedded OS provide PySide with their official
-               package manager (for example, `Raspbian`_ and `ArchlinuxARM`_).
+.. important:: |project| does not yet support WebAssembly. Most Linux-based
+               embedded OS provide PySide with their official package manager
+               (for example, `Raspbian`_ and `ArchlinuxARM`_). For Android and
+               iOS, see :ref:`pyside6-android-deploy` and :ref:`pyside6-ios-deploy`.
 
 .. _Raspbian: https://www.raspbian.org/
 .. _ArchlinuxARM: https://archlinuxarm.org/

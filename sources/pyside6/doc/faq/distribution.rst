@@ -13,9 +13,8 @@ almost trivial, but for Python is a bit difficult.
 The deployment process for Python applications is called, "freezing", which is
 distributing your virtual environment content to other users.
 
-.. important:: As Python does not support WebAssembly and mobile platforms,
-   such as Android and iOS, you cannot deploy applications to these platforms
-   directly, and you require advanced processes to do so.
+.. important:: |project| does not yet support WebAssembly. For Android and iOS,
+   use :ref:`pyside6-android-deploy` and :ref:`pyside6-ios-deploy`.
 
 .. note:: For embedded systems, you currently need to build |project| for your
    target platform, and deploy the installation alongside your application.
