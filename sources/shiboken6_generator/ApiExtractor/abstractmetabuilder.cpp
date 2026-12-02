@@ -190,8 +190,9 @@ static void checkModification(const FunctionModification &modification,
 {
     const auto &functions = clazz->functions();
 
+    // Modifications for virtual functions can be made for derived classes
     auto modificationPredicate = [&clazz, &modification](const AbstractMetaFunctionCPtr &f) {
-        return f->implementingClass() == clazz
+        return (f->isVirtual() || f->implementingClass() == clazz)
             && modification.matches(f->modificationSignatures());
     };
 
