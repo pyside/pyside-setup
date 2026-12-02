@@ -2086,14 +2086,6 @@ static InvokeMetaMethodFuncWithReturn
                                       %3, %4, %5, %6, %7, %8, %9, %10, %11, %12, %13);
 // @snippet qmetaobject-invokemethod-return-arg
 
-// @snippet keycombination-from-keycombination
-cptr = new ::%TYPE(%1);
-// @snippet keycombination-from-keycombination
-
-// @snippet keycombination-from-modifier
-cptr = new ::%TYPE(%1, %2);
-// @snippet keycombination-from-modifier
-
 // @snippet qmetamethod-from-signal
 auto *signalInst = reinterpret_cast<PySideSignalInstance *>(%PYARG_1);
 const auto data = PySide::Signal::getEmitterData(signalInst);
