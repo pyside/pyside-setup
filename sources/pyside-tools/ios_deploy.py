@@ -126,6 +126,18 @@ def main(main_file: Path = None, name: str = None, wheel_pyside: Path = None,
                 shutil.copyfile(entitlements_src, entitlements_dest)
                 logging.info(f"[DEPLOY] Copied {entitlements_src} -> {entitlements_dest}")
 
+        if config.app_icon:
+            icon_set = out_dir / "Assets.xcassets" / "AppIcon.appiconset"
+            if dry_run:
+                print(f"write {icon_set}")
+            else:
+                icon_set.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(config.app_icon, icon_set / "AppIcon.png")
+                (icon_set / "Contents.json").write_text(
+                    '{"images": [{"filename": "AppIcon.png", "idiom": "universal", '
+                    '"platform": "ios", "size": "1024x1024"}]}')
+                logging.info(f"[DEPLOY] Wrote {icon_set}")
+
         if config.packages:
             # pip needs a PEP 730 tag, eg: ios_18_0_arm64_iphonesimulator. The deployment target
             # can be just "18", so the minor version is padded.
