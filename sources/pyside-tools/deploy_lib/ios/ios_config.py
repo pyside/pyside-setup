@@ -319,6 +319,15 @@ class IOSConfig(Config):
         return sorted(dirs)
 
     @property
+    def qml_root_files(self) -> list[str]:
+        """QML files directly in the project directory, which qml_dirs leaves out."""
+        names = []
+        for f in self.qml_files:
+            if f.parent == self.project_dir:
+                names.append(f.name)
+        return sorted(names)
+
+    @property
     def qml_qt_modules(self) -> list[str]:
         """QML import URIs used (eg "QtQuick.Controls"), for resolve_qml_plugins()."""
         self._find_qtquick_modules()

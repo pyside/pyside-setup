@@ -111,6 +111,10 @@ def _packages_script(cfg: IOSConfig) -> str:
             made_dirs.add(str(parent))
             lines.append(f'mkdir -p "$CODESIGNING_FOLDER_PATH"/{quote(str(parent))}')
         lines.append(f'cp -f {quote(str(src))} "$CODESIGNING_FOLDER_PATH"/{quote(script)}')
+    # QML files next to the entry script have no directory of their own to copy
+    for qml_file in cfg.qml_root_files:
+        lines.append(f'cp -f {quote(str(cfg.project_root / qml_file))} '
+                     f'"$CODESIGNING_FOLDER_PATH"/{quote(qml_file)}')
     # Copy app-local QML dirs next to the entry script, matching where
     # engine.addImportPath(Path(__file__).parent) expects them.
     for qml_dir in cfg.qml_dirs:
