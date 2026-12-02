@@ -52,7 +52,10 @@ public:
     bool operator!=(const Time &other) const;
 
     // This cast operator must become an implicit conversion of Str.
-    operator Str() const;
+    // FIXME: PYSIDE-7: "explicit" is currently ignored; nevertheless a type
+    // system modification forces implicit conversion on in case "explicit" handling
+    // is changed.
+    explicit operator Str() const;
 
 private:
     int m_hour = 0;

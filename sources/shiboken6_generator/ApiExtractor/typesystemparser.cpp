@@ -73,6 +73,7 @@ constexpr auto disableOverrideLookupInDestructorAttribute =
 constexpr auto disableWrapperAttribute = "disable-wrapper"_L1;
 constexpr auto docFileAttribute = "doc-file"_L1;
 constexpr auto exceptionHandlingAttribute = "exception-handling"_L1;
+constexpr auto implicitConversionAttribute = "implicit-conversion"_L1;
 constexpr auto extensibleAttribute = "extensible"_L1;
 constexpr auto fileNameAttribute = "file-name"_L1;
 constexpr auto fileAttribute = "file"_L1;
@@ -454,6 +455,18 @@ static std::optional<TypeSystem::ExceptionHandling> exceptionHandlingFromAttribu
         ExceptionHandlingLookup{u"yes", TypeSystem::ExceptionHandling::On},
         ExceptionHandlingLookup{u"true", TypeSystem::ExceptionHandling::On},
     };
+    return lookupEnum<Qt::CaseSensitive>(haystack, needle);
+}
+
+static std::optional<TypeSystem::ImplicitConversion> implicitConversionFromAttribute(QStringView needle)
+{
+    using ImplicitConversionLookup = EnumLookup<TypeSystem::ImplicitConversion>;
+    static const std::array haystack{
+        ImplicitConversionLookup{u"no", TypeSystem::ImplicitConversion::Off},
+        ImplicitConversionLookup{u"false", TypeSystem::ImplicitConversion::Off},
+        ImplicitConversionLookup{u"yes", TypeSystem::ImplicitConversion::On},
+        ImplicitConversionLookup{u"true", TypeSystem::ImplicitConversion::On},
+        };
     return lookupEnum<Qt::CaseSensitive>(haystack, needle);
 }
 
@@ -2994,6 +3007,14 @@ bool TypeSystemParser::parseBasicModifyFunctionAttributes(QXmlStreamAttributes *
                                disableOverrideLookupInDestructorAttribute, false)) {
                 mod->setModifierFlag(FunctionModification::NoOverrideLookupInDestructor);
             }
+        } else if (name == implicitConversionAttribute) {
+            const auto attribute = attributes->takeAt(i);
+            const auto  implicitConversionOpt = implicitConversionFromAttribute(attribute.value());
+            if (!implicitConversionOpt.has_value()) {
+                m_error = msgInvalidAttributeValue(attribute);
+                return false;
+            }
+            mod->setImplicitConversion(implicitConversionOpt.value());
         }
     }
     return true;

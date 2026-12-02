@@ -442,6 +442,7 @@ public:
     bool inherited = false;
     TypeSystem::AllowThread m_allowThread = TypeSystem::AllowThread::Unspecified;
     TypeSystem::ExceptionHandling m_exceptionHandling = TypeSystem::ExceptionHandling::Unspecified;
+    TypeSystem::ImplicitConversion m_implicitConversion = TypeSystem::ImplicitConversion::Unspecified;
     TypeSystem::SnakeCase snakeCase = TypeSystem::SnakeCase::Unspecified;
 };
 
@@ -459,6 +460,7 @@ bool FunctionModificationData::equals(const FunctionModificationData &rhs) const
         && inherited == rhs.inherited
         && m_allowThread == rhs.m_allowThread
         && m_exceptionHandling == rhs.m_exceptionHandling
+        && m_implicitConversion == rhs.m_implicitConversion
         && snakeCase == rhs.snakeCase;
 }
 
@@ -466,7 +468,8 @@ size_t FunctionModificationData::hash(size_t seed) const noexcept
 {
     return qHashMulti(seed, renamedToName, modifiers, m_snips, m_argument_mods, m_signature,
                       m_originalSignature, m_signaturePattern, m_overloadNumber, removed,
-                      inherited, m_allowThread, m_exceptionHandling, snakeCase);
+                      inherited, m_allowThread, m_exceptionHandling, m_implicitConversion,
+                      snakeCase);
 }
 
 FunctionModification::FunctionModification() : d(new FunctionModificationData)
@@ -678,6 +681,17 @@ void FunctionModification::setExceptionHandling(TypeSystem::ExceptionHandling e)
 {
     if (d->m_exceptionHandling != e)
         d->m_exceptionHandling = e;
+}
+
+TypeSystem::ImplicitConversion FunctionModification::implicitConversion() const
+{
+    return d->m_implicitConversion;
+}
+
+void FunctionModification::setImplicitConversion(TypeSystem::ImplicitConversion ic)
+{
+    if (d->m_implicitConversion != ic)
+        d->m_implicitConversion = ic;
 }
 
 int FunctionModification::overloadNumber() const

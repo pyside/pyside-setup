@@ -261,6 +261,9 @@ public:
     TypeSystem::ExceptionHandling exceptionHandling() const;
     void setExceptionHandling(TypeSystem::ExceptionHandling e);
 
+    TypeSystem::ImplicitConversion implicitConversion() const;
+    void setImplicitConversion(TypeSystem::ImplicitConversion ic);
+
     int overloadNumber() const;
     void setOverloadNumber(int overloadNumber);
 

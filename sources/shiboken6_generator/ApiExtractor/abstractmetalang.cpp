@@ -207,6 +207,15 @@ AbstractMetaFunctionCList AbstractMetaClass::functionsInTargetLang() const
     return returned;
 }
 
+static TypeSystem::ImplicitConversion implicitConversionModification(const AbstractMetaFunctionCPtr &func)
+{
+    for (const auto &mod : func->modifications()) {
+        if (auto ic = mod.implicitConversion(); ic != TypeSystem::ImplicitConversion::Unspecified)
+            return ic;
+    }
+    return TypeSystem::ImplicitConversion::Unspecified;
+}
+
 // Basic conversion check: Exclude anything that uses rvalue references, be it a move
 // constructor "QPolygon(QPolygon &&)" or something else like
 // "QPolygon(QVector<QPoint> &&)".
@@ -219,6 +228,15 @@ static bool conversionCheck(const AbstractMetaFunctionCPtr &f)
 
 static bool useConvertingConstructor(const AbstractMetaFunctionCPtr &f)
 {
+    switch (implicitConversionModification(f)) {
+    case TypeSystem::ImplicitConversion::Unspecified:
+        break;
+    case TypeSystem::ImplicitConversion::Off:
+        return false;
+    case TypeSystem::ImplicitConversion::On:
+        return true;
+    }
+
     // FIXME PYSIDE 7: Reconsider whether explicit constructors should be excluded
     if (!conversionCheck(f)
         || f->functionType() != AbstractMetaFunction::FunctionType::ConstructorFunction) {
@@ -249,6 +267,14 @@ static bool useConvertingConstructor(const AbstractMetaFunctionCPtr &f)
 
 static bool useConversionOperator(const AbstractMetaFunctionCPtr &f)
 {
+    switch (implicitConversionModification(f)) {
+    case TypeSystem::ImplicitConversion::Unspecified:
+        break;
+    case TypeSystem::ImplicitConversion::Off:
+        return false;
+    case TypeSystem::ImplicitConversion::On:
+        return true;
+    }
     return f->isConversionOperator() && conversionCheck(f);
 }
 

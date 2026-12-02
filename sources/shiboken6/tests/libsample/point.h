@@ -16,6 +16,7 @@ public:
 
     Point(int x = 0, int y = 0) noexcept;
     Point(double x, double y) noexcept;
+    Point(const char *s);
     ~Point() = default;
 
     inline double x() const { return m_x; }

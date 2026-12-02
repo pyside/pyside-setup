@@ -167,6 +167,7 @@ or return values.
                           allow-thread="true | auto | false"
                           blocking="true | false"
                           exception-handling="no | auto-off | auto-on | yes"
+                          implicit-conversion="no | false | yes | true"
                           final="true | false"
                           overload-number="number"
                           rename="..."
@@ -209,6 +210,10 @@ the following values:
 * auto-on: Generate exception handling code unless function
   declares ``noexcept``
 * yes, true: Always generate exception handling code
+
+The optional ``implicit-conversion`` attribute can be used for `converting
+constructors` or `conversion operators` and allows for overriding whether
+they take part in the generated implicit conversion code.
 
 The optional ``overload-number`` attribute specifies the position of the
 overload when checking arguments. Typically, when a number of overloads

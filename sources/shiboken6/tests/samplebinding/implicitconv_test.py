@@ -14,7 +14,7 @@ sys.path.append(os.fspath(Path(__file__).resolve().parents[1]))
 from shiboken_paths import init_paths
 init_paths()
 
-from sample import ImplicitConv, ObjectType
+from sample import ImplicitConv, ObjectType, PointF
 
 
 class ImplicitConvTest(unittest.TestCase):
@@ -41,6 +41,11 @@ class ImplicitConvTest(unittest.TestCase):
 
         ic = ImplicitConv(None)
         self.assertEqual(ic.ctorEnum(), ImplicitConv.CtorEnum.CtorPrimitiveType)
+
+    def testImplicitConversionSuppression(self):
+        """The implicit conversion from string to Point is suppressed in the type system.
+           This should prevent constructing a PointF from a string via Point."""
+        self.assertRaises(TypeError, PointF, "1,2")
 
 
 if __name__ == '__main__':

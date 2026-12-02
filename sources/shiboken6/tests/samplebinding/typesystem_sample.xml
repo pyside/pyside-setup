@@ -1571,6 +1571,7 @@
     </object-type>
 
     <value-type name="Point">
+        <modify-function signature="Point(const char*)" implicit-conversion="false"/>
         <add-function signature="__str__" return-type="str">
             <inject-code class="target" position="beginning"
                          file="samplesnippets.cpp" snippet="point-str"/>
@@ -1672,6 +1673,7 @@
         <extra-includes>
           <include file-name="datetime.h" location="global"/>
         </extra-includes>
+        <modify-function signature="operator Str()const" implicit-conversion="true"/>
         <inject-code class="native" position="beginning"
                      file="samplesnippets.cpp"  snippet="time-comparison"/>
         <enum-type name="NumArgs"/>

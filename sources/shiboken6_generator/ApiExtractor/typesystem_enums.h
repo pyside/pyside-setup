@@ -69,6 +69,13 @@ enum class ExceptionHandling : std::uint8_t {
     On
 };
 
+// For converting constructors/ conversion operators
+enum class ImplicitConversion : std::uint8_t {
+    Unspecified,
+    Off,
+    On
+};
+
 enum class SnakeCase : std::uint8_t {
     Unspecified,
     Disabled,

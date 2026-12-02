@@ -4,6 +4,8 @@
 #include "point.h"
 
 #include <iostream>
+#include <sstream>
+#include <string>
 
 Point::Point(int x, int y) noexcept : m_x(x), m_y(y)
 {
@@ -11,6 +13,15 @@ Point::Point(int x, int y) noexcept : m_x(x), m_y(y)
 
 Point::Point(double x, double y) noexcept : m_x(x), m_y(y)
 {
+}
+
+Point::Point(const char *s) : m_x(0), m_y(0)
+{
+    std::string v(s);
+    if (const auto commaPos = v.find(','); commaPos != std::string::npos) {
+        std::istringstream(v.substr(0, commaPos)) >> m_x;
+        std::istringstream(v.substr(commaPos + 1)) >> m_y;
+    }
 }
 
 void Point::midpoint(const Point &other, Point *midpoint) const

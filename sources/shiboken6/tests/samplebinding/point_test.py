@@ -30,6 +30,8 @@ class PointTest(unittest.TestCase):
         pt = Point(5.0, 2.3)
         self.assertEqual(pt.x(), 5.0)
         self.assertEqual(pt.y(), 2.3)
+        pt2 = Point("5,2.3")
+        self.assertEqual(pt, pt2)
 
     def testPlusOperator(self):
         '''Test Point class + operator.'''
