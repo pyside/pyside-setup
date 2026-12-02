@@ -1,0 +1,5 @@
+[project]
+name = "snake"
+
+[tool.pyside6-project]
+files = ["main.py", "snakegame.py", "SnakeGame/Main.qml", "SnakeGame/qmldir"]

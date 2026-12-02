@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2033"/>
+      <stop offset="1" stop-color="#12151f"/>
+    </linearGradient>
+    <linearGradient id="body" gradientUnits="userSpaceOnUse" x1="0" y1="860" x2="0" y2="180">
+      <stop offset="0" stop-color="#3f9d5a"/>
+      <stop offset="1" stop-color="#8fe08a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#background)"/>
+  <g transform="translate(-30 0)">
+    <path d="M270 780 H640 A130 130 0 0 0 640 520 H380 A130 130 0 0 1 380 260 H700"
+          fill="none" stroke="url(#body)" stroke-width="150" stroke-linecap="round"/>
+    <circle cx="735" cy="260" r="100" fill="#b6f2a4"/>
+    <g fill="#ffffff">
+      <circle cx="760" cy="222" r="30"/>
+      <circle cx="760" cy="298" r="30"/>
+    </g>
+    <g fill="#12151f">
+      <circle cx="772" cy="222" r="15"/>
+      <circle cx="772" cy="298" r="15"/>
+    </g>
+    <g stroke="#ff5c6c" stroke-width="12" stroke-linecap="round" fill="none">
+      <path d="M835 260 H890"/>
+      <path d="M890 260 L925 238"/>
+      <path d="M890 260 L925 282"/>
+    </g>
+    <circle cx="935" cy="480" r="58" fill="#ff5c6c"/>
+  </g>
+</svg>
