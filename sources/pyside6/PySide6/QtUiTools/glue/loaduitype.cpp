@@ -14,6 +14,7 @@
 #include <QtCore/qxmlstream.h>
 
 #include <autodecref.h>
+#include <pep384impl.h>
 #ifdef Py_GIL_DISABLED
 #  include <sbkheldlocks.h>
 #endif
@@ -195,6 +196,8 @@ PyObject *loadUiType(PyObject *obFileName, PyObject *obPathSearch)
     }
 
     Shiboken::AutoDecRef loc(PyDict_New());
+    Shiboken::AutoDecRef builtins(PepEval_GetFrameBuiltins());
+    PyDict_SetItemString(loc, "__builtins__", builtins.object());
     PyObject *uiObj = PyEval_EvalCode(codeUi, loc.object(), loc.object());
 
     if (uiObj == nullptr) {
