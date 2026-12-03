@@ -139,17 +139,22 @@ conversion code (see :ref:`converter_variables_and_functions`).
      {
          *valuePtr = %CONVERTTOCPP[double](pyValue);
 
-  Note however, that for variable definitions, the type must
-  be a space-delimited token:
+  A type in front of the variable makes it a definition. The variable is
+  then declared with the type in brackets, so the type written in front
+  may also be ``auto``. For a pointer variable, put the pointer type in
+  brackets and separate the ``*`` by spaces:
 
   .. code-block:: c++
 
-     double * valuePtr = %CONVERTTOCPP[double](pyValue);
+     Point * pointPtr = %CONVERTTOCPP[Point *](pyValue);
 
-  since it otherwise would be indistinguishable from the pointer assignment
-  above.
+  Without the spaces, ``double *valuePtr = %CONVERTTOCPP[double](pyValue);``
+  is read as the pointer assignment above: it declares a pointer that points
+  nowhere and writes through it.
 
-  It is possible to use "auto" as type.
+  Only an assignment with whitespace on both sides of ``=`` is replaced.
+  ``%CONVERTTOCPP`` in a ``return`` statement or in a function argument is
+  left as written and fails to compile.
 
 .. _converttopython:
 

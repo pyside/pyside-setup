@@ -158,9 +158,9 @@ Removing arguments and calling the method with your own hands
 
 If the argument is removed and no default value is provided, the generator will
 not write any call to the method and expect the ``modify-function - target/beginning``
-code injection to call the original C++ method on its own terms. If even this
-custom code is not provided the generator will put an ``#error`` clause to
-prevent compilation of erroneous binding code.
+code injection to call the original C++ method on its own terms. If neither this
+custom code nor a conversion rule for the argument is provided, the generator
+stops with the error "No way to generate a binding call".
 
 Calling the method with your own hands always!
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
