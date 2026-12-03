@@ -171,11 +171,12 @@ testing"). "Without it" below means with that measure switched off.
 
 ## Building and testing
 
+### Automated tests
+
 - Build with a free-threaded interpreter and without the limited API, which
   `Python.h` of 3.14t rejects: `python3.14t setup.py build --limited-api=no`.
 - Other bindings made with shiboken need `--module-uses-gil=auto`, or importing
-  them switches the GIL back on; see
-  [--module-uses-gil](../shiboken6/shibokengenerator.html#module-uses-gil).
+  them switches the GIL back on; see [--module-uses-gil].
   The option only declares the module free of the GIL: its C++ code and its
   callbacks into Python have to be thread-safe on their own.
 - The tests run with `testrunner.py` as usual. Most free-threading tests are
@@ -192,6 +193,35 @@ testing"). "Without it" below means with that measure switched off.
 - `sources/pyside6/tests/manually/freethreading/README.md` explains how to run
   the counter-proofs and the failpoint tests.
 
+### Manual Free-threading tests
+
+Deterministic tests for a free-threaded build (debug, without the limited
+API, since only those builds have failpoints) are located under
+`sources/pyside6/tests/manually/freethreading`
+Each test explains itself in its docstring in `failpoints.py`.
+
+- `failpoints.py [test ...]` runs the tests against the newest build in
+  `build_history`, or the one in `BUILD_DIR`. Exit 0 clean, 1 failed,
+  2 wrong setup (an unknown test, or the GIL not as `FAILPOINT_EXPECT_GIL`
+  asks), 77 nothing ran.
+- `failpoint_matrix.py` runs each test in its own process on three rows: a
+  GIL build (`GIL_PYTHON`, `GIL_BUILD_DIR`; skips there), and the
+  free-threaded build with `PYTHON_GIL=1` and `PYTHON_GIL=0`.
+- `check_bit_coverage.py` checks that every bit of
+  `Shiboken::FreeThreading::Option` has a counter-proof, or a stated reason
+  why none can exist.
+
+A failpoint (`Shiboken::failpoint("name")` in libshiboken or libpyside) parks the
+first thread that reaches it once a test has armed it. That fixes the order:
+a second thread reaches the same object while the first one waits at the
+point. A process has one armed point: arming another one forgets the point
+armed before, and which point a thread was parked at.
+
+A `proof-<name>` entry calls `counterproof(bit, test, expect)`: the test has
+to pass with every bit set, and fail on the defect `expect` names when `bit`
+is cleared through `PYSIDE6_OPTION_FT`; a set names the forms a defect may take.
+Any other failure does not count.
+
 ## Changing the code
 
 - Free-threaded code sits behind `#ifdef Py_GIL_DISABLED`, and the code of a
@@ -203,10 +233,30 @@ testing"). "Without it" below means with that measure switched off.
 
 ## Reference
 
-- [Free-threaded builds](../shiboken6/libshiboken/freethreading.html): all
-  option bits with their values
-- [The state lock](../shiboken6/libshiboken/freethreading-statelock.html)
-- [libpyside](../pyside6/libpyside/libpyside-module.html) and
-  [libpysideremoteobjects](../pyside6/libpysideremoteobjects/libpysideremoteobjects-module.html)
-- [PEP 703](https://peps.python.org/pep-0703/), which describes the
-  free-threaded interpreter
+## PySide reference documentation
+
+- [Free-threaded builds]: all option bits with their values
+- [The state lock]
+- [libpyside] and [libpysideremoteobjects]
+
+## Python documentation
+
+- [Python Free-Threading Guide]
+- [Python Free-Threading Porting Guide]
+- [PEP 703] *Making the Global Interpreter Lock Optional in CPython*, which describes
+  the free-threaded interpreter
+- [PEP 793] *PyModExport: A new entry point for C extension modules*
+- [PEP 803] *Stable API for free threaded*
+
+[--module-uses-gil]: https://doc-snapshots.qt.io/qtforpython-dev/shiboken6_generator/shibokengenerator.html#module-uses-gil
+[Free-threaded builds]: https://doc-snapshots.qt.io/qtforpython-dev/shiboken6/libshiboken/shiboken-freethreading.html
+[The state lock]: https://doc-snapshots.qt.io/qtforpython-dev/shiboken6/libshiboken/freethreading-statelock.html
+[libpyside]: https://doc-snapshots.qt.io/qtforpython-dev/pyside6/libpyside/libpyside-module.html
+[libpysideremoteobjects]: https://doc-snapshots.qt.io/qtforpython-dev/pyside6/libpysideremoteobjects/libpysideremoteobjects-module.html
+[Python Free-Threading Guide]:  https://py-free-threading.github.io/
+[Python Free-Threading Porting Guide]:  https://py-free-threading.github.io/porting/
+[C API Extension Support for Free Threading]:  https://docs.python.org/3/howto/free-threading-extensions.html
+[PEP 703]: https://peps.python.org/pep-0703/
+[PEP 793]: https://peps.python.org/pep-0793/
+[PEP 803]: https://peps.python.org/pep-0803/
+
