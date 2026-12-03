@@ -1,0 +1,5 @@
+[project]
+name = "widgetsnanobrowser"
+
+[tool.pyside6-project]
+files = ["widgetsnanobrowser.py"]

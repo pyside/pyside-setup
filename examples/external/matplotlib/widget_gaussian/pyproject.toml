@@ -1,0 +1,5 @@
+[project]
+name = "widget_gaussian"
+
+[tool.pyside6-project]
+files = ["widget_gaussian.py"]

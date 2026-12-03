@@ -1,0 +1,5 @@
+[project]
+name = "dragdroprobot"
+
+[tool.pyside6-project]
+files = ["dragdroprobot.py", "dragdroprobot.qrc"]

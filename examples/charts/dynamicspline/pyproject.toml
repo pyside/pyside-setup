@@ -1,0 +1,5 @@
+[project]
+name = "dynamicspline"
+
+[tool.pyside6-project]
+files = ["chart.py", "main.py"]

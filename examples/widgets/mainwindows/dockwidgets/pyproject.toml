@@ -1,0 +1,5 @@
+[project]
+name = "dockwidgets"
+
+[tool.pyside6-project]
+files = ["dockwidgets.py", "dockwidgets.qrc"]

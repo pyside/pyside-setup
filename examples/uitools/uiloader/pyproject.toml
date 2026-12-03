@@ -1,0 +1,5 @@
+[project]
+name = "uiloader"
+
+[tool.pyside6-project]
+files = ["uiloader.py"]

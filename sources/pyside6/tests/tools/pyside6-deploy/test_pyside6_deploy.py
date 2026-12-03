@@ -346,9 +346,9 @@ class TestPySide6DeployWidgets(DeployTestBase):
         ignore_file = ignore_dir / "test_ignore.py"
         ignore_file.write_text("from PySide6 import QtNetwork")
 
-        # rename the .pyproject file inside the example directory
-        project_file = self.temp_example_widgets / "tetrix.pyproject"
-        project_file.rename(self.temp_example_widgets / "tetrix.pyproject.bak")
+        # rename the pyproject.toml file inside the example directory
+        project_file = self.temp_example_widgets / "pyproject.toml"
+        project_file.rename(self.temp_example_widgets / "pyproject.toml.bak")
 
         mock_sitepackages.return_value = Path(_get_qt_lib_dir())
         mock_plugins.return_value = self.all_plugins
@@ -366,21 +366,24 @@ class TestPySide6DeployWidgets(DeployTestBase):
         self.config_file.unlink()
 
         #undo rename of project file
-        project_file = self.temp_example_widgets / "tetrix.pyproject.bak"
-        project_file.rename(self.temp_example_widgets / "tetrix.pyproject")
+        project_file = self.temp_example_widgets / "pyproject.toml.bak"
+        project_file.rename(self.temp_example_widgets / "pyproject.toml")
 
     def testPyprojectTomlOverrides(self, mock_plugins):
         mock_plugins.return_value = self.all_plugins
 
-        # Write a minimal pyproject.toml with deploy overrides in the project dir
+        # Add deploy overrides to the example's pyproject.toml and restore it afterwards
         pyproject = Path.cwd() / "pyproject.toml"
+        original_content = pyproject.read_text()
         pyproject.write_text(
-            "[tool.pyside6.deploy]\n"
+            original_content
+            + "\n[tool.pyside6.deploy]\n"
             "title = \"TomlTitle\"\n"
             "exec_directory = \"dist_toml\"\n"
             "mode = \"standalone\"\n"
             "extra_args = \"--quiet --noinclude-qt-translations --from-toml\"\n"
         )
+        self.addCleanup(pyproject.write_text, original_content)
 
         init_result = self.deploy.main(self.main_file, init=True, force=True)
         self.assertEqual(None, init_result)
@@ -394,7 +397,6 @@ class TestPySide6DeployWidgets(DeployTestBase):
 
         # Cleanup
         self.config_file.unlink()
-        pyproject.unlink()
 
     @patch("deploy_lib.python_helper.PythonExecutable.install")
     def testNuitkaVersionOption(self, mock_install, mock_plugins):

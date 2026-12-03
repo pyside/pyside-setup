@@ -1,0 +1,5 @@
+[project]
+name = "stylekitcustomdelegates"
+
+[tool.pyside6-project]
+files = ["StyleKitCustomExampleModule/CustomDelegatesStyle.qml", "StyleKitCustomExampleModule/Main.qml", "StyleKitCustomExampleModule/qmldir", "main.py", "shaders/noise.frag", "shaders/wave.frag", "stylekitcustomdelegates.qrc"]

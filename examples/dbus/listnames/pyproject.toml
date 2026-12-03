@@ -1,0 +1,5 @@
+[project]
+name = "listnames"
+
+[tool.pyside6-project]
+files = ["listnames.py"]

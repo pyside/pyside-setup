@@ -1,0 +1,5 @@
+[project]
+name = "anchorlayout"
+
+[tool.pyside6-project]
+files = ["anchorlayout.py"]

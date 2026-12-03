@@ -1,0 +1,5 @@
+[project]
+name = "simplerhiwidget"
+
+[tool.pyside6-project]
+files = ["examplewidget.py", "main.py", "shaders/color.frag", "shaders/color.vert", "simplerhiwidget.qrc"]

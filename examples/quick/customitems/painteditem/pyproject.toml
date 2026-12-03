@@ -1,0 +1,5 @@
+[project]
+name = "painteditem"
+
+[tool.pyside6-project]
+files = ["TextBalloon/textballoon.py", "main.py", "painteditemexample/Main.qml", "painteditemexample/qmldir"]

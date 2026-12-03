@@ -1,0 +1,5 @@
+[project]
+name = "textproperties"
+
+[tool.pyside6-project]
+files = ["TextProperties/Main.qml", "TextProperties/qmldir", "main.py"]

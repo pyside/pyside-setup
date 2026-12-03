@@ -1,0 +1,5 @@
+[project]
+name = "openglunderqml"
+
+[tool.pyside6-project]
+files = ["main.py", "main.qml", "squircle.py", "squirclerenderer.py"]

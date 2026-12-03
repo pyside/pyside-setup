@@ -1,0 +1,5 @@
+[project]
+name = "imageviewer"
+
+[tool.pyside6-project]
+files = ["imageviewer.py", "main.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "lineandbar"
+
+[tool.pyside6-project]
+files = ["lineandbar.py"]

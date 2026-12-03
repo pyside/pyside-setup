@@ -529,7 +529,7 @@ class TestPySide6AndroidDeployQml(DeployTestBase):
         self.config_file = self.temp_qml_example / "pysidedeploy.spec"
         self.buildozer_config_file = self.temp_qml_example / "buildozer.spec"
         (self.temp_qml_example / "stringlistmodel.py").rename(self.temp_qml_example / "main.py")
-        (self.temp_qml_example / "stringlistmodel.pyproject").unlink()
+        (self.temp_qml_example / "pyproject.toml").unlink()
 
     @patch("deploy_lib.android.android_config.AndroidConfig._find_local_libs")
     @patch("deploy_lib.android.buildozer.BuildozerConfig._BuildozerConfig__find_jars")

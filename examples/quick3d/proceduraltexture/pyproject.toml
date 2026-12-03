@@ -1,0 +1,5 @@
+[project]
+name = "proceduraltexture"
+
+[tool.pyside6-project]
+files = ["ProceduralTextureModule/Main.qml", "ProceduralTextureModule/app.qrc", "ProceduralTextureModule/qmldir", "gradienttexture.py", "main.py"]

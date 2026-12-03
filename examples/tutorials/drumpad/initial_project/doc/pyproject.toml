@@ -1,0 +1,5 @@
+[project]
+name = "drumpad_initial_project"
+
+[tool.pyside6-project]
+files = ["../Drumpad.qmlproject", "../Drumpad.qrc", "../Drumpad/AvailableSoundsComboBox.qml", "../Drumpad/CenteredFlow.qml", "../Drumpad/Constants.qml", "../Drumpad/PadButton.qml", "../Drumpad/SoundEffectPlayer.qml", "../Drumpad/StyledSpinBox.qml", "../Drumpad/VolumeSlider.qml", "../Drumpad/qmldir", "../DrumpadContent/App.qml", "../DrumpadContent/MainScreen.qml", "../DrumpadContent/qmldir", "../Mocks/Audio/AudioEngine.qml", "../Mocks/Audio/WaveformItem.qml", "../Mocks/Audio/qmldir", "../Mocks/Components/AudioFilesModel.qml", "../Mocks/Components/qmldir", "../qtquickcontrols2.conf"]

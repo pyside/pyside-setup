@@ -1,0 +1,5 @@
+[project]
+name = "graphsaudio"
+
+[tool.pyside6-project]
+files = ["GraphsAudio/Main.qml", "GraphsAudio/qmldir", "main.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "terminal"
+
+[tool.pyside6-project]
+files = ["console.py", "main.py", "mainwindow.py", "mainwindow.ui", "settingsdialog.py", "settingsdialog.ui", "terminal.qrc"]

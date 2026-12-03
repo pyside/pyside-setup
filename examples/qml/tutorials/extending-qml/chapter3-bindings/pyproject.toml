@@ -1,0 +1,5 @@
+[project]
+name = "chapter3-bindings"
+
+[tool.pyside6-project]
+files = ["Charts/App.qml", "Charts/qmldir", "bindings.py"]

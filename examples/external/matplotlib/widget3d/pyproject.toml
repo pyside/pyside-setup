@@ -1,0 +1,5 @@
+[project]
+name = "widget3d"
+
+[tool.pyside6-project]
+files = ["widget3d.py"]

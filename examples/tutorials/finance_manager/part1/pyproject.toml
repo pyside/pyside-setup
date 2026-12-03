@@ -1,0 +1,5 @@
+[project]
+name = "part1"
+
+[tool.pyside6-project]
+files = ["Finance/AddDialog.qml", "Finance/FinanceDelegate.qml", "Finance/FinancePieChart.qml", "Finance/FinanceView.qml", "Finance/Main.qml", "Finance/qmldir", "financemodel.py", "main.py"]

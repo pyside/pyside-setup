@@ -1,0 +1,5 @@
+[project]
+name = "heartrate_game"
+
+[tool.pyside6-project]
+files = ["HeartRateGame/App.qml", "HeartRateGame/BluetoothAlarmDialog.qml", "HeartRateGame/BottomLine.qml", "HeartRateGame/Connect.qml", "HeartRateGame/GameButton.qml", "HeartRateGame/GamePage.qml", "HeartRateGame/GameSettings.qml", "HeartRateGame/Main.qml", "HeartRateGame/Measure.qml", "HeartRateGame/SplashScreen.qml", "HeartRateGame/Stats.qml", "HeartRateGame/StatsLabel.qml", "HeartRateGame/TitleBar.qml", "HeartRateGame/qmldir", "bluetoothbaseclass.py", "connectionhandler.py", "devicefinder.py", "devicehandler.py", "deviceinfo.py", "heartrate_global.py", "main.py"]

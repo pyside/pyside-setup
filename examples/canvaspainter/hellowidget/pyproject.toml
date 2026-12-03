@@ -1,0 +1,5 @@
+[project]
+name = "hellowidget"
+
+[tool.pyside6-project]
+files = ["canvaswidget.py", "hellowidget.qrc", "main.py"]

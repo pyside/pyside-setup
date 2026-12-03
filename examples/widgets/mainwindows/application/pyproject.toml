@@ -1,0 +1,5 @@
+[project]
+name = "application"
+
+[tool.pyside6-project]
+files = ["application.py", "application.qrc"]

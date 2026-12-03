@@ -1,0 +1,5 @@
+[project]
+name = "audiopanning"
+
+[tool.pyside6-project]
+files = ["main.py"]

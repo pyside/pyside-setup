@@ -1,4 +1,0 @@
-{
-    "files": ["main.py", "mainwindow.py", "zoomselector.py", "searchresultdelegate.py",
-              "mainwindow.ui","resources.qrc"]
-}

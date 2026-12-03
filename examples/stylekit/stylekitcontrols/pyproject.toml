@@ -1,0 +1,5 @@
+[project]
+name = "stylekitcontrols"
+
+[tool.pyside6-project]
+files = ["StyleKitControlsExample/Main.qml", "StyleKitControlsExample/styles/Haze.qml", "StyleKitControlsExample/styles/Plain.qml", "StyleKitControlsExample/styles/Vitrum.qml", "main.py"]

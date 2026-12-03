@@ -1,0 +1,5 @@
+[project]
+name = "tetrix"
+
+[tool.pyside6-project]
+files = ["tetrix.py"]

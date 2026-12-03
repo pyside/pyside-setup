@@ -1,0 +1,5 @@
+[project]
+name = "eratosthenes"
+
+[tool.pyside6-project]
+files = ["eratosthenes_asyncio.py", "eratosthenes_trio.py"]

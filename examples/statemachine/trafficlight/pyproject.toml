@@ -1,0 +1,5 @@
+[project]
+name = "trafficlight"
+
+[tool.pyside6-project]
+files = ["trafficlight.py"]

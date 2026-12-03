@@ -1,0 +1,5 @@
+[project]
+name = "scriptableapplication"
+
+[tool.pyside6-project]
+files = ["../../utils/pyside_config.py", "../CMakeLists.txt", "../main.cpp", "../mainwindow.cpp", "../mainwindow.h", "../pythonutils.cpp", "../pythonutils.h", "../scriptableapplication.xml", "../wrappedclasses.h"]

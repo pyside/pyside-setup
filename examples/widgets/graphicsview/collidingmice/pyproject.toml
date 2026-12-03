@@ -1,0 +1,5 @@
+[project]
+name = "collidingmice"
+
+[tool.pyside6-project]
+files = ["collidingmice.py"]

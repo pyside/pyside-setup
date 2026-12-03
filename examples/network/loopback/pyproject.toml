@@ -1,0 +1,5 @@
+[project]
+name = "loopback"
+
+[tool.pyside6-project]
+files = ["dialog.py", "main.py"]

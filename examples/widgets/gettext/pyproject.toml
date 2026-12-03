@@ -1,0 +1,5 @@
+[project]
+name = "gettext"
+
+[tool.pyside6-project]
+files = ["locales/de_DE/LC_MESSAGES/example.pot", "locales/example.pot", "main.py"]

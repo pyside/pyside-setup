@@ -1,0 +1,5 @@
+[project]
+name = "charactermap"
+
+[tool.pyside6-project]
+files = ["characterwidget.py", "fontinfodialog.py", "main.py", "mainwindow.py"]

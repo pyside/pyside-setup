@@ -1,0 +1,5 @@
+[project]
+name = "textobject"
+
+[tool.pyside6-project]
+files = ["textobject.py"]

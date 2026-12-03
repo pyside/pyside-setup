@@ -1,0 +1,5 @@
+[project]
+name = "sharedmemory"
+
+[tool.pyside6-project]
+files = ["dialog.py", "dialog.ui", "image.png", "main.py", "qt.png"]

@@ -1,0 +1,5 @@
+[project]
+name = "areachart"
+
+[tool.pyside6-project]
+files = ["areachart.py"]

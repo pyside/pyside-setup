@@ -1,0 +1,5 @@
+[project]
+name = "textedit"
+
+[tool.pyside6-project]
+files = ["example.html", "main.py", "textedit.py", "textedit.qrc"]

@@ -1,0 +1,5 @@
+[project]
+name = "objectlistmodel"
+
+[tool.pyside6-project]
+files = ["ObjectListModel/Main.qml", "ObjectListModel/qmldir", "main.py"]

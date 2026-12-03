@@ -1,0 +1,5 @@
+[project]
+name = "pointconfiguration"
+
+[tool.pyside6-project]
+files = ["chartwindow.py", "pointconfiguration.py"]

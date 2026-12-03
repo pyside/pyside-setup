@@ -1,0 +1,5 @@
+[project]
+name = "callout"
+
+[tool.pyside6-project]
+files = ["callout.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "stringlistmodel"
+
+[tool.pyside6-project]
+files = ["stringlistmodel.py", "view.qml"]

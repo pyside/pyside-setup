@@ -1,0 +1,5 @@
+[project]
+name = "qmlsurfacegallery"
+
+[tool.pyside6-project]
+files = ["datasource.py", "main.py", "qml/qmlsurfacegallery/SpectrogramData.qml", "qml/qmlsurfacegallery/SurfaceHeightMap.qml", "qml/qmlsurfacegallery/SurfaceOscilloscope.qml", "qml/qmlsurfacegallery/SurfaceSpectrogram.qml", "qml/qmlsurfacegallery/main.qml", "qmlsurfacegallery.qrc"]

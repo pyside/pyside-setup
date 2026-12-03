@@ -1,0 +1,5 @@
+[project]
+name = "taskmenuextension"
+
+[tool.pyside6-project]
+files = ["main.py", "registertictactoe.py", "tictactoe.py", "tictactoeplugin.py", "tictactoetaskmenu.py"]

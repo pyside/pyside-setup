@@ -1,0 +1,5 @@
+[project]
+name = "basicdrawing"
+
+[tool.pyside6-project]
+files = ["basicdrawing.py", "basicdrawing.qrc"]

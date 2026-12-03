@@ -1,0 +1,5 @@
+[project]
+name = "screencapture"
+
+[tool.pyside6-project]
+files = ["main.py", "screencapturepreview.py", "screenlistmodel.py", "windowlistmodel.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "player"
+
+[tool.pyside6-project]
+files = ["audiolevelmeter.py", "main.py", "player.py", "playercontrols.py", "videowidget.py"]

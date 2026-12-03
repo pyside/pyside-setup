@@ -1,0 +1,5 @@
+[project]
+name = "textures"
+
+[tool.pyside6-project]
+files = ["textures.py", "textures.qrc"]

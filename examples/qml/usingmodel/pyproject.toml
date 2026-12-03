@@ -1,0 +1,5 @@
+[project]
+name = "usingmodel"
+
+[tool.pyside6-project]
+files = ["UsingModel/Main.qml", "UsingModel/qmldir", "main.py"]

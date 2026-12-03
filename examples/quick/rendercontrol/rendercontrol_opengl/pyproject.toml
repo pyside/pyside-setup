@@ -1,0 +1,5 @@
+[project]
+name = "rendercontrol_opengl"
+
+[tool.pyside6-project]
+files = ["cuberenderer.py", "demo.qml", "main.py", "window_singlethreaded.py"]

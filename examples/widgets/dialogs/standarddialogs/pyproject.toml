@@ -1,0 +1,5 @@
+[project]
+name = "standarddialogs"
+
+[tool.pyside6-project]
+files = ["standarddialogs.py"]

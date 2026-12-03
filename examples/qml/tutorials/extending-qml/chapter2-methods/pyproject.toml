@@ -1,0 +1,5 @@
+[project]
+name = "chapter2-methods"
+
+[tool.pyside6-project]
+files = ["Charts/App.qml", "Charts/qmldir", "methods.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "widgetgraphgallery"
+
+[tool.pyside6-project]
+files = ["bargraph.py", "data/layer_1.png", "data/layer_2.png", "data/layer_3.png", "data/license.txt", "data/maptexture.jpg", "data/narrowarrow.mesh", "data/oilrig.mesh", "data/pipe.mesh", "data/raindata.txt", "data/refinery.mesh", "data/topography.png", "graphmodifier.py", "highlightseries.py", "main.py", "rainfalldata.py", "scatterdatamodifier.py", "scattergraph.py", "surfacegraph.py", "surfacegraphmodifier.py", "topographicseries.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "mdi"
+
+[tool.pyside6-project]
+files = ["mdi.py"]

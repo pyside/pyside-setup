@@ -1,0 +1,5 @@
+[project]
+name = "flowlayout"
+
+[tool.pyside6-project]
+files = ["flowlayout.py"]

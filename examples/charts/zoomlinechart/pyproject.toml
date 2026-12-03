@@ -1,0 +1,5 @@
+[project]
+name = "zoomlinechart"
+
+[tool.pyside6-project]
+files = ["chart.py", "chartview.py", "main.py"]

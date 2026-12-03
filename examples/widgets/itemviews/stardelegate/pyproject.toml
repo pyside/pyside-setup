@@ -1,0 +1,5 @@
+[project]
+name = "stardelegate"
+
+[tool.pyside6-project]
+files = ["stardelegate.py", "stareditor.py", "starrating.py"]

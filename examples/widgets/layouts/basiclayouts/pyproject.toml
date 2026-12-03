@@ -1,0 +1,5 @@
+[project]
+name = "basiclayouts"
+
+[tool.pyside6-project]
+files = ["basiclayouts.py"]

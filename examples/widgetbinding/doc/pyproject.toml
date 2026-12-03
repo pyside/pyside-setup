@@ -1,0 +1,5 @@
+[project]
+name = "widgetbinding"
+
+[tool.pyside6-project]
+files = ["../CMakeLists.txt", "../bindings.h", "../bindings.xml", "../dialog.py", "../macros.h", "../main.py", "../registerwigglywidget.py", "../wigglywidget.cpp", "../wigglywidget.h", "../wigglywidget.py"]

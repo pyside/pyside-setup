@@ -1,0 +1,5 @@
+[project]
+name = "donutbreakdown"
+
+[tool.pyside6-project]
+files = ["donutbreakdown.py"]

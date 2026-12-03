@@ -1,0 +1,5 @@
+[project]
+name = "modeldata"
+
+[tool.pyside6-project]
+files = ["modeldata.py"]

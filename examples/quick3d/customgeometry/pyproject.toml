@@ -1,0 +1,5 @@
+[project]
+name = "customgeometry"
+
+[tool.pyside6-project]
+files = ["CustomGeometryExample/Main.qml", "CustomGeometryExample/TorusMesh.qml", "CustomGeometryExample/qmldir", "CustomGeometryExample/qt_logo_rect.png", "examplepoint.py", "exampletriangle.py", "main.py"]

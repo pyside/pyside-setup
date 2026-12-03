@@ -1,4 +1,0 @@
-{
-    "files": ["main.py", "SinglePageModule/Viewer.qml", "SinglePageModule/qmldir",
-              "viewer.qrc", "resources/test.pdf"]
-}

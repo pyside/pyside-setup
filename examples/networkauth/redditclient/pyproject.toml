@@ -1,0 +1,5 @@
+[project]
+name = "redditclient"
+
+[tool.pyside6-project]
+files = ["main.py", "redditmodel.py", "redditwrapper.py"]

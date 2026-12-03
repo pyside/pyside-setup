@@ -1,0 +1,5 @@
+[project]
+name = "advanced2-Inheritance-and-coercion"
+
+[tool.pyside6-project]
+files = ["People/Main.qml", "People/qmldir", "birthdayparty.py", "main.py", "person.py"]

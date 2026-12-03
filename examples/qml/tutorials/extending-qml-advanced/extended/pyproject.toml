@@ -1,0 +1,5 @@
+[project]
+name = "extended"
+
+[tool.pyside6-project]
+files = ["example.qml", "main.py"]
