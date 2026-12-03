@@ -1,0 +1,5 @@
+[project]
+name = "concentriccircles"
+
+[tool.pyside6-project]
+files = ["concentriccircles.py"]

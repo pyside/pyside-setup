@@ -1,0 +1,5 @@
+[project]
+name = "temperaturerecords"
+
+[tool.pyside6-project]
+files = ["temperaturerecords.py"]

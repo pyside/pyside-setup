@@ -1,0 +1,5 @@
+[project]
+name = "audiooutput"
+
+[tool.pyside6-project]
+files = ["audiooutput.py"]

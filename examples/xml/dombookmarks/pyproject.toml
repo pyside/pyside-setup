@@ -1,0 +1,5 @@
+[project]
+name = "dombookmarks"
+
+[tool.pyside6-project]
+files = ["dombookmarks.py", "jennifer.xbel"]

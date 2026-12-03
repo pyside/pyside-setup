@@ -1,0 +1,5 @@
+[project]
+name = "syntaxhighlighter"
+
+[tool.pyside6-project]
+files = ["syntaxhighlighter.py"]

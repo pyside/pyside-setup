@@ -1,0 +1,5 @@
+[project]
+name = "pointselectionandmarkers"
+
+[tool.pyside6-project]
+files = ["markers.qrc", "pointselectionandmarkers.py", "utilities.py"]

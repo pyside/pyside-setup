@@ -57,7 +57,7 @@ should **not** be passed.
 
 The ``lupdate`` mode of ``pyside6-project`` can also be used for this. It
 collects all source files and runs ``pyside6-lupdate`` when ``.ts`` file(s)
-are given in the ``.pyproject`` file:
+are given in the ``pyproject.toml`` file:
 
 .. code-block:: bash
 
@@ -71,7 +71,7 @@ the files are converted to a binary form (``.qm`` files):
     pyside6-lrelease example_de.ts -qm example_de.qm
 
 ``pyside6-project`` will build the ``.qm`` file automatically when
-``.ts`` file(s) are given in the ``.pyproject`` file:
+``.ts`` file(s) are given in the ``pyproject.toml`` file:
 
 .. code-block:: bash
 

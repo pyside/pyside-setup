@@ -1,0 +1,5 @@
+[project]
+name = "bars3d"
+
+[tool.pyside6-project]
+files = ["bars3d.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "draggabletext"
+
+[tool.pyside6-project]
+files = ["draggabletext.py", "draggabletext.qrc", "words.txt"]

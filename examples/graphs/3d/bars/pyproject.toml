@@ -1,0 +1,5 @@
+[project]
+name = "bars"
+
+[tool.pyside6-project]
+files = ["Bars/Axes.qml", "Bars/Data.qml", "Bars/Main.qml", "Bars/qmldir", "main.py"]

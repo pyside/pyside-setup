@@ -1,0 +1,5 @@
+[project]
+name = "qmltopy3"
+
+[tool.pyside6-project]
+files = ["main.py", "view.qml"]

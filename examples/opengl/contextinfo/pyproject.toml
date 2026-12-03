@@ -1,0 +1,5 @@
+[project]
+name = "contextinfo"
+
+[tool.pyside6-project]
+files = ["contextinfo.py"]

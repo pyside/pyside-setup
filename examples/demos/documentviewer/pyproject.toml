@@ -1,0 +1,5 @@
+[project]
+name = "documentviewer"
+
+[tool.pyside6-project]
+files = ["abstractviewer.py", "documentviewer.qrc", "documentviewer_de.ts", "documentviewer_en.ts", "imageviewer/imageviewer.py", "jsonviewer/jsonviewer.py", "main.py", "mainwindow.py", "mainwindow.ui", "pdfviewer/pdfviewer.py", "pdfviewer/zoomselector.py", "recentfilemenu.py", "recentfiles.py", "translator.py", "txtviewer/txtviewer.py", "viewerfactory.py"]

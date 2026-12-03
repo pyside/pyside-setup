@@ -1,0 +1,5 @@
+[project]
+name = "books"
+
+[tool.pyside6-project]
+files = ["bookdelegate.py", "books.qrc", "bookwindow.py", "bookwindow.ui", "createdb.py", "images/star.png", "main.py"]

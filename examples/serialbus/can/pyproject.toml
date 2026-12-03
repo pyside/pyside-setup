@@ -1,0 +1,5 @@
+[project]
+name = "can"
+
+[tool.pyside6-project]
+files = ["bitratebox.py", "can.qrc", "canbusdeviceinfobox.py", "canbusdeviceinfobox.ui", "canbusdeviceinfodialog.py", "canbusdeviceinfodialog.ui", "connectdialog.py", "connectdialog.ui", "main.py", "mainwindow.py", "mainwindow.ui", "receivedframesmodel.py", "receivedframesview.py", "sendframebox.py", "sendframebox.ui"]

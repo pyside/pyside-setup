@@ -1,0 +1,5 @@
+[project]
+name = "dynamiclayouts"
+
+[tool.pyside6-project]
+files = ["dynamiclayouts.py"]

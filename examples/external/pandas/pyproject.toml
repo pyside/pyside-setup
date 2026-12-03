@@ -1,0 +1,5 @@
+[project]
+name = "pandas"
+
+[tool.pyside6-project]
+files = ["dataframe_model.py"]

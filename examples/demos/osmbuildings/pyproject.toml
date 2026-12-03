@@ -1,0 +1,5 @@
+[project]
+name = "osmbuildings"
+
+[tool.pyside6-project]
+files = ["OSMBuildings/Main.qml", "OSMBuildings/OSMCameraController.qml", "OSMBuildings/customshaderbuildings.frag", "OSMBuildings/customshaderbuildings.vert", "OSMBuildings/customshadertiles.frag", "OSMBuildings/qmldir", "geometry.py", "main.py", "manager.py", "request.py"]

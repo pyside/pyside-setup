@@ -1,0 +1,5 @@
+[project]
+name = "webviewbrowser"
+
+[tool.pyside6-project]
+files = ["browserwindow.py", "main.py", "webviewbrowser.qrc"]

@@ -1,0 +1,5 @@
+[project]
+name = "analogclock"
+
+[tool.pyside6-project]
+files = ["main.py"]

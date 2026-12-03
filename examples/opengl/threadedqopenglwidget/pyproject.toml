@@ -1,0 +1,5 @@
+[project]
+name = "threadedqopenglwidget"
+
+[tool.pyside6-project]
+files = ["glwidget.py", "main.py", "mainwindow.py", "renderer.py"]

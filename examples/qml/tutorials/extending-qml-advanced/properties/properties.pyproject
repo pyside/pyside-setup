@@ -1,4 +1,0 @@
-{
-    "files": ["main.py", "person.py", "birthdayparty.py",
-              "People/Main.qml", "People/qmldir"]
-}

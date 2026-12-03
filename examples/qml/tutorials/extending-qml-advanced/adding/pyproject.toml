@@ -1,0 +1,5 @@
+[project]
+name = "adding"
+
+[tool.pyside6-project]
+files = ["People/Main.qml", "People/qmldir", "main.py", "person.py"]

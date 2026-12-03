@@ -1,0 +1,5 @@
+[project]
+name = "thread_signals"
+
+[tool.pyside6-project]
+files = ["thread_signals.py"]

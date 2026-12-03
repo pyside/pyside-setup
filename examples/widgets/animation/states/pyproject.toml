@@ -1,0 +1,5 @@
+[project]
+name = "states"
+
+[tool.pyside6-project]
+files = ["states.py"]

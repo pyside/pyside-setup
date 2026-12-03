@@ -1,0 +1,5 @@
+[project]
+name = "standalone"
+
+[tool.pyside6-project]
+files = ["core.py", "dialog.py", "dialog.ui", "index.html", "main.py", "websocketclientwrapper.py", "websockettransport.py"]

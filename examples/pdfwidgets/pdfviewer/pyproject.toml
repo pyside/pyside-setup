@@ -1,0 +1,5 @@
+[project]
+name = "pdfviewer"
+
+[tool.pyside6-project]
+files = ["main.py", "mainwindow.py", "mainwindow.ui", "resources.qrc", "searchresultdelegate.py", "zoomselector.py"]

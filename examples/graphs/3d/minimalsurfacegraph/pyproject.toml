@@ -1,0 +1,5 @@
+[project]
+name = "minimalsurfacegraph"
+
+[tool.pyside6-project]
+files = ["main.py"]

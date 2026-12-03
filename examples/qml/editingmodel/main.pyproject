@@ -1,4 +1,0 @@
-{
-    "files": ["main.py", "model.py", "EditingModel/Main.qml",
-              "EditingModel/MovingRectangle.qml", "EditingModel/qmldir"]
-}

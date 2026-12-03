@@ -1,0 +1,5 @@
+[project]
+name = "chapter6-plugins"
+
+[tool.pyside6-project]
+files = ["App.qml", "Charts/piechart.py", "Charts/pieslice.py"]

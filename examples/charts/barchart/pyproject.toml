@@ -1,0 +1,5 @@
+[project]
+name = "barchart"
+
+[tool.pyside6-project]
+files = ["barchart.py"]

@@ -41,14 +41,15 @@ Add a new example
 - Check if the topic your example covers is not in an existing example already.
 - Create a new directory inside the ``examples/<module>`` you think
   is more relevant.
-- Inside, place the code of the example, and also a ``.pyproject``
-  file listing the files the example needs.
+- Inside, place the code of the example, and also a ``pyproject.toml``
+  file listing the files the example needs in the
+  ``[tool.pyside6-project]`` ``files`` list.
 - If you want the example to be automatically displayed on the
   example gallery, include a ``doc`` directory that contains a ``rst``
   file and a screenshot. Check other examples for formatting questions.
 - When writing the ``rst`` file, you can include code snippets using
   the ``literalinclude`` directive specifying the relative path
-  as listed in the ``.pyproject`` file. The `example_gallery` tool will
+  as listed in the ``pyproject.toml`` file. The `example_gallery` tool will
   expand this (see the `pointconfiguration` example).
 - For the code displayed in the tabs, you can create ``rstinc`` files
   in the ``doc`` directory containing some description explaining them
@@ -74,7 +75,7 @@ Port a Qt example
       export PYSIDE6_OPTION_PYTHON_ENUM=0x71
       export QT_LOGGING_RULES=qt.pyside.libpyside.warning=true
 
-- Add a ``.pyproject`` file (verify later on that docs build).
+- Add a ``pyproject.toml`` file (verify later on that docs build).
 - Add a ``doc`` directory and descriptive ``.md`` or ``.rst`` file,
   and a screenshot if suitable.
 - Add the ``"""Port of the ... example from Qt 6"""`` doc string.

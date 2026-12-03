@@ -1,0 +1,5 @@
+[project]
+name = "blockingfortuneclient"
+
+[tool.pyside6-project]
+files = ["blockingfortuneclient.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "classwizard"
+
+[tool.pyside6-project]
+files = ["classwizard.py", "classwizard.qrc", "listchooser.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "diagramscene"
+
+[tool.pyside6-project]
+files = ["diagramscene.py", "diagramscene.qrc"]

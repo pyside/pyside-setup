@@ -1,0 +1,5 @@
+[project]
+name = "modelview"
+
+[tool.pyside6-project]
+files = ["modelviewclient.py", "modelviewserver.py"]

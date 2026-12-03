@@ -1,0 +1,5 @@
+[project]
+name = "audio"
+
+[tool.pyside6-project]
+files = ["audio.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "jsonmodel"
+
+[tool.pyside6-project]
+files = ["example.json", "jsonmodel.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "heartrate_server"
+
+[tool.pyside6-project]
+files = ["heartrate_server.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "ping_pong"
+
+[tool.pyside6-project]
+files = ["ping_pong.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "basicsortfiltermodel"
+
+[tool.pyside6-project]
+files = ["basicsortfiltermodel.py"]

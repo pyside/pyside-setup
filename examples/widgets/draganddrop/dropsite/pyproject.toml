@@ -1,0 +1,5 @@
+[project]
+name = "dropsite"
+
+[tool.pyside6-project]
+files = ["droparea.py", "dropsitewindow.py", "main.py"]

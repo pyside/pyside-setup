@@ -1,0 +1,5 @@
+[project]
+name = "scikit"
+
+[tool.pyside6-project]
+files = ["staining_colors_separation.py"]

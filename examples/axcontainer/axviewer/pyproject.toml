@@ -1,0 +1,5 @@
+[project]
+name = "axviewer"
+
+[tool.pyside6-project]
+files = ["axviewer.py"]

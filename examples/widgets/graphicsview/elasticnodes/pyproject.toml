@@ -1,0 +1,5 @@
+[project]
+name = "elasticnodes"
+
+[tool.pyside6-project]
+files = ["elasticnodes.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "screenshot"
+
+[tool.pyside6-project]
+files = ["screenshot.py"]

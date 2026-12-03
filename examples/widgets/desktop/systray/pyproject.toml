@@ -1,0 +1,5 @@
+[project]
+name = "systray"
+
+[tool.pyside6-project]
+files = ["main.py", "systray.qrc", "window.py"]

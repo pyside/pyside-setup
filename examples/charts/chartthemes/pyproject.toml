@@ -1,0 +1,5 @@
+[project]
+name = "chartthemes"
+
+[tool.pyside6-project]
+files = ["README.md", "main.py", "themewidget.ui"]

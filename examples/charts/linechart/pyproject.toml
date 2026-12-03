@@ -1,0 +1,5 @@
+[project]
+name = "linechart"
+
+[tool.pyside6-project]
+files = ["linechart.py"]

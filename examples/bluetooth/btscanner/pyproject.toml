@@ -1,0 +1,5 @@
+[project]
+name = "btscanner"
+
+[tool.pyside6-project]
+files = ["device.py", "device.ui", "main.py", "service.py", "service.ui"]

@@ -1,0 +1,5 @@
+[project]
+name = "cannon"
+
+[tool.pyside6-project]
+files = ["t1.py", "t10.py", "t11.py", "t12.py", "t13.py", "t14.py", "t2.py", "t3.py", "t4.py", "t5.py", "t6.py", "t7.py", "t8.py", "t9.py"]

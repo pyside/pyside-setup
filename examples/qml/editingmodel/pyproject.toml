@@ -1,0 +1,5 @@
+[project]
+name = "main"
+
+[tool.pyside6-project]
+files = ["EditingModel/Main.qml", "EditingModel/MovingRectangle.qml", "EditingModel/qmldir", "main.py", "model.py"]

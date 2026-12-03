@@ -1,0 +1,5 @@
+[project]
+name = "moveblocks"
+
+[tool.pyside6-project]
+files = ["moveblocks.py"]

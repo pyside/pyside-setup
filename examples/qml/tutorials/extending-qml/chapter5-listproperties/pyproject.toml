@@ -1,0 +1,5 @@
+[project]
+name = "chapter5-listproperties"
+
+[tool.pyside6-project]
+files = ["Charts/App.qml", "Charts/qmldir", "listproperties.py"]

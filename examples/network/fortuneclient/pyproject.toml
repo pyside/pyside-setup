@@ -1,0 +1,5 @@
+[project]
+name = "fortuneclient"
+
+[tool.pyside6-project]
+files = ["fortuneclient.py"]

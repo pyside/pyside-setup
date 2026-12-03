@@ -1,0 +1,5 @@
+[project]
+name = "rogue"
+
+[tool.pyside6-project]
+files = ["rogue.py"]

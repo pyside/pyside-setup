@@ -1,0 +1,5 @@
+[project]
+name = "lighting"
+
+[tool.pyside6-project]
+files = ["lighting.py"]

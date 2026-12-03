@@ -1,0 +1,5 @@
+[project]
+name = "animatedtiles"
+
+[tool.pyside6-project]
+files = ["animatedtiles.py", "animatedtiles.qrc"]

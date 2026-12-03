@@ -1,0 +1,5 @@
+[project]
+name = "camera"
+
+[tool.pyside6-project]
+files = ["camera.py", "camera.qrc", "camera.ui", "camera_mobile.ui", "imagesettings.py", "imagesettings.ui", "main.py", "metadatadialog.py", "videosettings.py", "videosettings.ui", "videosettings_mobile.ui"]

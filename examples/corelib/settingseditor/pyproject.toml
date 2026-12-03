@@ -1,0 +1,5 @@
+[project]
+name = "settingseditor"
+
+[tool.pyside6-project]
+files = ["settingseditor.py"]

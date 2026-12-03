@@ -1,0 +1,5 @@
+[project]
+name = "linguist"
+
+[tool.pyside6-project]
+files = ["example_de.ts", "linguist.qrc", "main.py"]

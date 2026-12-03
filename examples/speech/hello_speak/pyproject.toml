@@ -1,0 +1,5 @@
+[project]
+name = "hello_speak"
+
+[tool.pyside6-project]
+files = ["main.py", "mainwindow.py", "mainwindow.ui"]

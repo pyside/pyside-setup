@@ -1,0 +1,5 @@
+[project]
+name = "hellographs"
+
+[tool.pyside6-project]
+files = ["HelloGraphs/Main.qml", "HelloGraphs/qmldir", "main.py"]

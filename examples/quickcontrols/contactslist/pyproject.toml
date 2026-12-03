@@ -1,0 +1,5 @@
+[project]
+name = "contactlist"
+
+[tool.pyside6-project]
+files = ["Contact/ContactDelegate.ui.qml", "Contact/ContactDialog.qml", "Contact/ContactForm.ui.qml", "Contact/ContactList.qml", "Contact/ContactView.ui.qml", "Contact/SectionDelegate.ui.qml", "contactmodel.py", "main.py"]

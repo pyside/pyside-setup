@@ -1,0 +1,5 @@
+[project]
+name = "hellogl2"
+
+[tool.pyside6-project]
+files = ["glwidget.py", "logo.py", "main.py", "mainwindow.py", "window.py"]

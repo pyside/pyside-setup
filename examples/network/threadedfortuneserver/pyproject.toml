@@ -1,0 +1,5 @@
+[project]
+name = "threadedfortuneserver"
+
+[tool.pyside6-project]
+files = ["threadedfortuneserver.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "quickpdfviewer"
+
+[tool.pyside6-project]
+files = ["SinglePageModule/Viewer.qml", "SinglePageModule/qmldir", "main.py", "resources/test.pdf", "viewer.qrc"]

@@ -1,0 +1,5 @@
+[project]
+name = "address_book"
+
+[tool.pyside6-project]
+files = ["adddialogwidget.py", "addresswidget.py", "main.py", "newaddresstab.py", "tablemodel.py"]

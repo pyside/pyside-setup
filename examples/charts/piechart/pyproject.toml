@@ -1,0 +1,5 @@
+[project]
+name = "piechart"
+
+[tool.pyside6-project]
+files = ["piechart.py"]

@@ -1,0 +1,5 @@
+[project]
+name = "googlesuggest"
+
+[tool.pyside6-project]
+files = ["googlesuggest.py", "main.py"]

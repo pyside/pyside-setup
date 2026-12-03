@@ -1,0 +1,5 @@
+[project]
+name = "memoryusage"
+
+[tool.pyside6-project]
+files = ["memoryusage.py"]

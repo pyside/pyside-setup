@@ -1,0 +1,5 @@
+[project]
+name = "binding"
+
+[tool.pyside6-project]
+files = ["People/Main.qml", "People/qmldir", "birthdayparty.py", "happybirthdaysong.py", "main.py", "person.py"]

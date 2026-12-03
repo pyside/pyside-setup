@@ -1,0 +1,5 @@
+[project]
+name = "legend"
+
+[tool.pyside6-project]
+files = ["legend.py"]

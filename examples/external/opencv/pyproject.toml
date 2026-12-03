@@ -1,0 +1,5 @@
+[project]
+name = "opencv"
+
+[tool.pyside6-project]
+files = ["webcam_pattern_detection.py"]

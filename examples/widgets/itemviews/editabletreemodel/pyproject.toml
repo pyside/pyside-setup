@@ -1,0 +1,5 @@
+[project]
+name = "editabletreemodel"
+
+[tool.pyside6-project]
+files = ["default.txt", "main.py", "mainwindow.py", "treeitem.py", "treemodel.py"]

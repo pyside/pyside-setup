@@ -1,0 +1,5 @@
+[project]
+name = "quickcontrolsfrompython"
+
+[tool.pyside6-project]
+files = ["Main.qml", "main.py"]

@@ -1,7 +1,0 @@
-{
-    "files": ["main.py",
-              "StyleKitControlsExample/Main.qml",
-              "StyleKitControlsExample/styles/Haze.qml",
-              "StyleKitControlsExample/styles/Plain.qml",
-              "StyleKitControlsExample/styles/Vitrum.qml"]
-}

@@ -1,0 +1,5 @@
+[project]
+name = "downloader"
+
+[tool.pyside6-project]
+files = ["downloader.py"]

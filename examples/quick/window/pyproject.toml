@@ -1,0 +1,5 @@
+[project]
+name = "window"
+
+[tool.pyside6-project]
+files = ["AllScreens.qml", "CurrentScreen.qml", "Splash.qml", "main.py", "window.qml", "window.qrc"]

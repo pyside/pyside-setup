@@ -1,0 +1,5 @@
+[project]
+name = "dirview"
+
+[tool.pyside6-project]
+files = ["dirview.py"]

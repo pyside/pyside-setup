@@ -1,0 +1,5 @@
+[project]
+name = "samplebinding"
+
+[tool.pyside6-project]
+files = ["../CMakeLists.txt", "../bindings.h", "../bindings.xml", "../icecream.cpp", "../icecream.h", "../macros.h", "../main.py", "../truck.cpp", "../truck.h"]
