@@ -6,6 +6,14 @@ Security Considerations
 This page lists some topics relevant in context of the upcoming
 `CRA`_ regulation in the EU.
 
+For the source revisions, build records and SBOMs of the official wheels, see
+:ref:`Build-Provenance-And-SBOM`.
+
+.. toctree::
+    :hidden:
+
+    provenance.rst
+
 Deployment
 ----------
 
