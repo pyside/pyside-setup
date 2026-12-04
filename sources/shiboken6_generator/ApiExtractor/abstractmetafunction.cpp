@@ -1052,6 +1052,10 @@ QString AbstractMetaFunctionPrivate::signatureComment(const AbstractMetaFunction
 {
     QString result;
     QTextStream str(&result);
+    if (m_cppAttributes.testFlag(FunctionAttribute::Explicit))
+        str << "explicit ";
+    if (m_cppAttributes.testFlag(FunctionAttribute::Virtual))
+        str << "virtual ";
     if (q->isStatic())
         str << "static ";
     if (m_declaringClass)
@@ -1079,6 +1083,8 @@ QString AbstractMetaFunctionPrivate::signatureComment(const AbstractMetaFunction
         if (QString opDescr = msgSynthesizedOperatorDescription(q); !opDescr.isEmpty())
             str << ' ' << opDescr;
     }
+    if (m_cppAttributes.testFlag(FunctionAttribute::Defaulted))
+        str << " =default";
     return result;
 }
 
