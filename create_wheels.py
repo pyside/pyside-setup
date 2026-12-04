@@ -1033,12 +1033,16 @@ if __name__ == "__main__":
 
         # 6. call the build module to create the wheel
         log.info("-- Creating wheels")
-        if verbose < 2:
-            _runner = pyproject_hooks.quiet_subprocess_runner
-        else:
-            _runner = pyproject_hooks.default_subprocess_runner
-        builder = build.ProjectBuilder(package_path, runner=_runner)
-        builder.build("wheel", "dist")
+        try:
+            if verbose < 2:
+                _runner = pyproject_hooks.quiet_subprocess_runner
+            else:
+                _runner = pyproject_hooks.default_subprocess_runner
+            builder = build.ProjectBuilder(package_path, runner=_runner)
+            builder.build("wheel", "dist")
+        except Exception as e:
+            print("Creating wheels failed: ", e, "\nwith TOML:\n", pyproject_toml_content)
+            raise
 
         # 7. Copy wheels back
         log.info("-- Copying wheels to dist/")
