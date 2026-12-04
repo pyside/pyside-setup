@@ -468,16 +468,18 @@ void runCleanupFunctions()
     }
 }
 
-#ifdef Py_GIL_DISABLED
 static bool inOtherRunningThread(const QObject *qobject)
 {
+#ifdef Py_GIL_DISABLED
     if (!Shiboken::FreeThreading::optionEnabled(
             Shiboken::FreeThreading::Option::OwnerThreadDeletion))
         return false;
+#endif
     QThread *owner = qobject->thread();
     return owner != nullptr && owner != QThread::currentThread() && owner->isRunning();
 }
 
+#ifdef Py_GIL_DISABLED
 // QObjects handed to their owner thread for deletion; the pointer tells a
 // destroyed one from a new object at its address.
 using PendingDeletions = QHash<const QObject *, QPointer<QObject>>;
@@ -1425,19 +1427,16 @@ void deferredDeleteQObject(void *cppSelf)
     if (cppSelf == nullptr)
         return;
     auto *qobject = reinterpret_cast<QObject *>(cppSelf);
-    auto *ownerThread = qobject->thread();
-    const auto *currentThread = QThread::currentThread();
-    // Directly delete when called from ownerThread
-    if (ownerThread == nullptr || ownerThread == currentThread
-        || QCoreApplication::closingDown()) {
+    if (!PySide::inOtherRunningThread(qobject) || QCoreApplication::closingDown()) {
         delete qobject;
         return;
     }
 
+    auto *ownerThread = qobject->thread();
     qCWarning(lcPySide).noquote().nospace()
         << "libpyside: Deferred deletion of " << PySide::debugQObject(qobject)
         << "(owner thread: " << PySide::debugQObject(ownerThread)
-        << "), GC thread: " << PySide::debugQObject(currentThread);
+        << "), GC thread: " << PySide::debugQObject(QThread::currentThread());
 
     // Owner thread has event loop: Schedule deleteLater()
     if (QAbstractEventDispatcher::instance(ownerThread) != nullptr) {
