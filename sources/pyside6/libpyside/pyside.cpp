@@ -576,19 +576,6 @@ bool isDeletionPending(const QObject *qobject)
     return it != pending.cend() && !it.value().isNull();
 }
 
-// Hook of setDeleteInOwnerThread(): a running owner thread deletes its QObject itself.
-static void deleteInOwnerThread(SbkObject *sbkObj, Shiboken::DestructorEntry &entry)
-{
-    PyTypeObject *qObjType = PySide::qObjectType();
-    if (!PyType_IsSubtype(Py_TYPE(sbkObj), qObjType)
-        || Shiboken::Object::cppPointer(sbkObj, qObjType) != entry.cppInstance) {
-        return;
-    }
-    void *qobject = Shiboken::Conversions::cppPointer(qObjType, sbkObj);
-    if (inOtherRunningThread(static_cast<QObject *>(qobject)))
-        entry = {deleteLaterEntry, qobject};
-}
-
 // Hook of setDeletionQueued(): a QObject queued for the main thread waits there.
 static void deletionQueued(SbkObject *sbkObj, const Shiboken::DestructorEntry &entry)
 {
@@ -811,7 +798,6 @@ void initQApp()
     // PYSIDE-1470: Register a function to destroy an application from shiboken.
     setDestroyQApplication(destroyQCoreApplication);
 #ifdef Py_GIL_DISABLED
-    Shiboken::setDeleteInOwnerThread(deleteInOwnerThread);
     Shiboken::setDeletionQueued(deletionQueued);
 #endif
 }
@@ -1432,6 +1418,9 @@ void deferredDeleteQObject(void *cppSelf)
         return;
     }
 
+#ifdef Py_GIL_DISABLED
+    PySide::deleteLaterEntry(qobject);
+#else
     auto *ownerThread = qobject->thread();
     qCWarning(lcPySide).noquote().nospace()
         << "libpyside: Deferred deletion of " << PySide::debugQObject(qobject)
@@ -1453,4 +1442,5 @@ void deferredDeleteQObject(void *cppSelf)
     auto &bm = Shiboken::BindingManager::instance();
     bm.addToDeletionInMainThread({Shiboken::callCppDestructor<QObject>, cppSelf});
     bm.runDeletionInMainThread();
+#endif // !Py_GIL_DISABLED
 }
