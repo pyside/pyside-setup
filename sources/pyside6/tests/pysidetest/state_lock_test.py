@@ -191,10 +191,6 @@ class WrapperLifetimeTest(unittest.TestCase):
         '''A list changed during appendRows(): C++ and the transfer see the same items.'''
         self.child("--container-argument", "a list argument changed during the call")
 
-    def testContainerKeywordArgumentChanged(self):
-        '''A keyword list changed during QJSValue.call() is refused or taken whole.'''
-        self.child("--container-keyword", "a keyword list argument changed during the call")
-
     @unittest.skipUnless(HAS_HOOKS, "needs the failpoint hooks of a debug build")
     def testInvalidateListChanged(self):
         '''An object dropped from a list during invalidate() is not walked freed.'''
@@ -346,40 +342,6 @@ def _container_argument(seconds=3.0):
     print(f"result {'ok' if wrong == 0 else f'wrong {wrong}'}", flush=True)
 
 
-def _container_keyword(seconds=3.0):
-    from PySide6.QtCore import QCoreApplication
-    from PySide6.QtQml import QJSEngine, QJSValue
-    app = QCoreApplication([])  # noqa: F841
-    engine = QJSEngine()
-    func = engine.evaluate("(function() { var s = 0;"
-                           " for (var i = 0; i < arguments.length; ++i) s += arguments[i];"
-                           " return s; })")
-    good = [QJSValue(1) for _ in range(20)]
-    items = list(good)
-    stop = threading.Event()
-
-    def swap():
-        bad = object()
-        while not stop.is_set():
-            items[:] = [bad] * len(good)
-            items[:] = good
-
-    swapper = threading.Thread(target=swap)
-    swapper.start()
-    wrong = 0
-    end = time.monotonic() + seconds
-    while time.monotonic() < end:
-        try:
-            result = func.call(args=items)
-        except (TypeError, ValueError):
-            continue
-        if result.toInt() != len(good):
-            wrong += 1
-    stop.set()
-    swapper.join()
-    print(f"result {'ok' if wrong == 0 else f'wrong {wrong}'}", flush=True)
-
-
 def _second_init(obj, *args):
     '''Whether obj.__init__(*args) was refused as a second __init__.'''
     try:
@@ -512,9 +474,6 @@ if __name__ == '__main__':
         sys.exit(0)
     if "--container-argument" in sys.argv:
         _container_argument()
-        sys.exit(0)
-    if "--container-keyword" in sys.argv:
-        _container_keyword()
         sys.exit(0)
     if "--init-child-event" in sys.argv:
         _init_child_event()

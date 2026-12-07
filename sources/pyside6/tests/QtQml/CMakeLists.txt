@@ -40,4 +40,5 @@ PYSIDE_TEST(signal_types.py)
 # Free-threaded builds only
 if(SHIBOKEN_PYTHON_FREE_THREADED)
     PYSIDE_TEST(qml_freethreading_test.py)
+    PYSIDE_TEST(qml_freethreading_statelock.py)
 endif()
