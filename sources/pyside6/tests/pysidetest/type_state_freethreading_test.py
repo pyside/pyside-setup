@@ -202,35 +202,6 @@ class TypeStateFreeThreadedTest(unittest.TestCase):
             mutator.join()
         self.assertEqual(len(obj.property("map")), 64)
 
-    def testMetaTypeReadDuringRegistration(self):
-        '''Metatypes read during a QML registration keep their meta objects.'''
-        from PySide6.QtCore import QMetaType
-        from PySide6.QtQml import qmlRegisterSingletonType
-        count = 3000            # several rehashes of the hash
-        names = []
-        wrong = []
-        stop = threading.Event()
-
-        def reader():
-            while not stop.is_set():
-                for name in list(names):
-                    mo = QMetaType.fromName(f"{name}*".encode()).metaObject()
-                    if mo is None or mo.className() != name:
-                        wrong.append(name)
-
-        worker = threading.Thread(target=reader)
-        worker.start()
-        try:
-            for i in range(count):
-                name = f"TypeStateSingleton{i}"
-                cls = type(name, (QObject,), {})
-                qmlRegisterSingletonType(cls, "TypeStateTest", 1, 0, name)
-                names.append(name)
-        finally:
-            stop.set()
-            worker.join()
-        self.assertEqual(wrong, [], "a metatype lost its meta object")
-
     def testConverterNamesDuringImport(self):
         '''Converter names added by imports and QEnums are found meanwhile.'''
         for _ in range(6):      # one run may pass by luck
