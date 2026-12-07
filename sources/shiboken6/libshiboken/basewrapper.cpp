@@ -1329,6 +1329,7 @@ void initShibokenSupport(PyObject *module)
     auto *obType = reinterpret_cast<PyObject *>(type);
     Py_INCREF(obType);
     PepModule_AddType(module, type);
+    PepModule_AddType(module, SbkObjectType_TypeF());
 
     // PYSIDE-1735: When the initialization was moved into Shiboken import, this
     //              Py_INCREF became necessary. No idea why.

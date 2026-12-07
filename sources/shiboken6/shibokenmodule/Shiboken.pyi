@@ -13,7 +13,10 @@ Shiboken, except for defaults which are replaced by "...".
 from shiboken6 import Shiboken
 
 
-class Object:
+class ObjectType(type): ...
+
+
+class Object(metaclass=ObjectType):
 
     def __init__(self) -> None: ...
 
