@@ -153,13 +153,14 @@ Rectangle {
                             visible: false
 
                             function getCurrentUserImage() {
-                                if (!root.loginService.loggedIn)
-                                    return root.iconPath("user");
-                                let users = root.colorViewUsers
-                                for (let i = 0; i < users.data.length; i++) {
-                                    if (users.data[i].email === root.loginService.user)
-                                        return users.data[i].avatar;
+                                if (root.loginService.loggedIn) {
+                                    let users = root.colorViewUsers
+                                    for (let i = 0; i < users.data.length; i++) {
+                                        if (users.data[i].email === root.loginService.user)
+                                            return users.data[i].avatar;
+                                    }
                                 }
+                                return root.iconPath("user");
                             }
                         }
 
