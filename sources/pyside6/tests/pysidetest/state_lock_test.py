@@ -200,7 +200,7 @@ class WrapperLifetimeTest(unittest.TestCase):
     def testMainThreadQueueGrowsWhileItRuns(self):
         '''Widgets queued for the main thread during its run are deleted once each.'''
         self.child("--main-queue", "the main-thread queue changed while it ran",
-                   dict(os.environ, MallocScribble="1", QT_QPA_PLATFORM="offscreen"))
+                   dict(os.environ, MallocScribble="1"))
 
 
 def _main_queue():
@@ -310,7 +310,6 @@ def _invalidate_list():
 
 
 def _container_argument(seconds=3.0):
-    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from PySide6.QtGui import QGuiApplication, QStandardItem
     app = QGuiApplication([])  # noqa: F841
     current = [[]]
