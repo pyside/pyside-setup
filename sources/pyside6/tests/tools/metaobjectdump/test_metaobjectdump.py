@@ -2,9 +2,11 @@
 # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 from __future__ import annotations
 
+import json
 import os
-import sys
 import subprocess
+import sys
+import tempfile
 import unittest
 
 from pathlib import Path
@@ -80,6 +82,39 @@ class TestMetaObjectDump(unittest.TestCase):
             actual = popen.communicate()[0].decode("UTF-8")
             self.assertEqual(popen.returncode, 0)
             self.assertEqual(baseline_data, actual)
+
+    def testImportedQObjectBase(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            source_dir = Path(temp_dir)
+            (source_dir / "base.py").write_text(
+                "from PySide6.QtCore import QObject\n\n"
+                "class Base(QObject):\n"
+                "    pass\n",
+                encoding="utf-8",
+            )
+            child = source_dir / "child.py"
+            child.write_text(
+                "from base import Base\n"
+                "from PySide6.QtQml import QmlElement\n\n"
+                "from PySide6.QtQmlFeatures import auto_properties, computed\n\n"
+                "@QmlElement\n"
+                "@auto_properties\n"
+                "class Child(Base):\n"
+                "    def __init__(self):\n"
+                "        super().__init__()\n"
+                "        self.count = 0\n\n"
+                "    @computed('count')\n"
+                "    def doubled(self) -> int:\n"
+                "        return self.count * 2\n",
+                encoding="utf-8",
+            )
+            cmd = [sys.executable, os.fspath(self._metaobjectdump_tool),
+                   "-c", "-s", os.fspath(child)]
+            stdout = subprocess.check_output(cmd, text=True)
+            classes = json.loads(stdout)[0]["classes"]
+            self.assertTrue(classes[0]["object"])
+            self.assertEqual([prop["name"] for prop in classes[0]["properties"]],
+                             ["count", "doubled"])
 
 
 if __name__ == '__main__':
