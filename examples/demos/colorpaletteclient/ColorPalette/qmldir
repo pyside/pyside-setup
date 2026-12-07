@@ -4,3 +4,7 @@ ColorDialogDelete 1.0 ColorDialogDelete.qml
 ColorDialogEditor 1.0 ColorDialogEditor.qml
 ColorView 1.0 ColorView.qml
 UserMenu 1.0 UserMenu.qml
+typeinfo restservice.qmltypes
+typeinfo abstractresource.qmltypes
+typeinfo paginatedresource.qmltypes
+typeinfo basiclogin.qmltypes
