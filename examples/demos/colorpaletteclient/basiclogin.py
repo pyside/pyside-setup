@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
 from __future__ import annotations
 
-import sys
+import logging
 from functools import partial
 from dataclasses import dataclass
 
@@ -54,12 +54,13 @@ class BasicLogin(AbstractResource):
     @Slot("QVariantMap")
     def login(self, data):
         request = self.m_api.createRequest(self.loginPath)
+        logging.info(f"POST {request.url().toDisplayString()}")
         self.m_manager.post(request, data, self, partial(self.loginReply, data))
 
     def loginReply(self, data, reply):
         record = None
         if not reply.isSuccess():
-            print("login: ", reply.errorString(), file=sys.stderr)
+            logging.error("login: " + reply.errorString())
         (json, error) = reply.readJson()
         if json and json.isObject():
             json_object = json.object()
@@ -77,6 +78,7 @@ class BasicLogin(AbstractResource):
     @Slot()
     def logout(self):
         request = self.m_api.createRequest(self.logoutPath)
+        logging.info(f"POST {request.url().toDisplayString()}")
         self.m_manager.post(request, b"", self, self.logoutReply)
 
     def logoutReply(self, reply):
@@ -84,4 +86,4 @@ class BasicLogin(AbstractResource):
             self.userRecord = None
             self.m_api.clearCommonHeaders()  # clears 'token' header
         else:
-            print("logout: ", reply.errorString(), file=sys.stderr)
+            logging.error("logout: " + reply.errorString())
