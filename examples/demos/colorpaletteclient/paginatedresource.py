@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
 from __future__ import annotations
 
-import sys
+import logging
 from PySide6.QtCore import (QUrlQuery, Property, Signal, Slot)
 from PySide6.QtNetwork import QNetworkReply
 from PySide6.QtQml import QmlElement
@@ -66,6 +66,7 @@ class PaginatedResource(AbstractResource):
         query = QUrlQuery()
         query.addQueryItem("page", str(self.m_currentPage))
         request = self.m_api.createRequest(self.m_path, query)
+        logging.info(f"GET {request.url().toDisplayString()}")
         self.m_manager.get(request, self, self.refreshCurrentPageReply)
 
     def refreshCurrentPageReply(self, reply):
@@ -81,7 +82,7 @@ class PaginatedResource(AbstractResource):
                      else f"HTTP status: {reply.httpStatus()}")
         if error:
             url = reply.networkReply().url().toString()
-            print(f'PaginatedResource: request "{url}" failed: "{error}"', file=sys.stderr)
+            logging.error(f'PaginatedResource: request "{url}" failed: "{error}"')
             self.errorOccurred.emit(error)
             self.refreshRequestFailed()
 
@@ -93,6 +94,8 @@ class PaginatedResource(AbstractResource):
         self._data = data if data else []
         self.m_pages = int(totalPages) if totalPages else 1
         self.m_currentPage = int(currentPage) if currentPage else 1
+        logging.info((f"Received {len(self._data)} items for page {self.m_currentPage} of"
+                      f" {self.m_pages}"))
         self.pageUpdated.emit()
         self.pagesUpdated.emit()
         self.dataUpdated.emit()
@@ -112,6 +115,7 @@ class PaginatedResource(AbstractResource):
     @Slot("QVariantMap", int)
     def update(self, data, id):
         request = self.m_api.createRequest(f"{self.m_path}/{id}")
+        logging.info(f"PUT {request.url().toDisplayString()}")
         self.m_manager.put(request, data, self, self.updateReply)
 
     def updateReply(self, reply):
@@ -121,11 +125,13 @@ class PaginatedResource(AbstractResource):
     @Slot("QVariantMap")
     def add(self, data):
         request = self.m_api.createRequest(self.m_path)
+        logging.info(f"POST {request.url().toDisplayString()}")
         self.m_manager.post(request, data, self, self.updateReply)
 
     @Slot(int)
     def remove(self, id):
         request = self.m_api.createRequest(f"{self.m_path}/{id}")
+        logging.info(f"DELETE {request.url().toDisplayString()}")
         self.m_manager.deleteResource(request, self, self.updateReply)
 
     @Property("QList<QJsonObject>", notify=dataUpdated, final=True)

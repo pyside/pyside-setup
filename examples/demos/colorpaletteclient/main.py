@@ -4,6 +4,7 @@ from __future__ import annotations
 
 """PySide6 port of the Qt RESTful API client demo from Qt v6.x"""
 
+import logging
 import os
 import sys
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
@@ -22,8 +23,12 @@ import rc_colorpaletteclient  # noqa: F401
 if __name__ == "__main__":
     parser = ArgumentParser(formatter_class=RawDescriptionHelpFormatter)
     parser.add_argument("--url", type=str, help="The URL to open")
+    parser.add_argument("-v", "--verbose", help="run in verbose mode", action="store_const",
+                        dest="loglevel", const=logging.INFO)
+
     args = parser.parse_args()
     url = args.url if args.url else "http://127.0.0.1:49425/api"
+    logging.basicConfig(level=args.loglevel)
 
     app = QGuiApplication(sys.argv)
     QIcon.setThemeName("colorpaletteclient")

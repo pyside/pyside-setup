@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
 from __future__ import annotations
 
+import logging
 from PySide6.QtCore import Property, Signal, ClassInfo
 from PySide6.QtNetwork import (QNetworkAccessManager, QRestAccessManager,
                                QNetworkRequestFactory, QSslSocket)
@@ -33,6 +34,7 @@ class RestService(QPyQmlParserStatus):
     @url.setter
     def url(self, url):
         if self.m_serviceApi.baseUrl() != url:
+            logging.info(f"Using REST service at {url}")
             self.m_serviceApi.setBaseUrl(url)
             self.urlChanged.emit()
 
