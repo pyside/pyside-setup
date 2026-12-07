@@ -190,8 +190,6 @@ testing"). "Without it" below means with that measure switched off.
   Every bit has one except `ModuleRegistryLock`, and `SignalClassList`, which
   only makes creating a QObject faster. Debug builds have failpoints, which stop
   a thread at a known place so that a second thread meets it there.
-- `sources/pyside6/tests/manually/freethreading/README.md` explains how to run
-  the counter-proofs and the failpoint tests.
 
 ### Manual Free-threading tests
 
