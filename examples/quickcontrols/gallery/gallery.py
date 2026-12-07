@@ -14,7 +14,7 @@ import sys
 import platform
 
 from PySide6.QtGui import QGuiApplication, QIcon
-from PySide6.QtCore import QSettings, QUrl
+from PySide6.QtCore import QSettings, QUrl, qVersion
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuickControls2 import QQuickStyle
 
@@ -22,6 +22,7 @@ import rc_gallery  # noqa: F401
 
 if __name__ == "__main__":
     QGuiApplication.setApplicationName("Gallery")
+    QGuiApplication.setApplicationVersion(qVersion())
     QGuiApplication.setOrganizationName("QtProject")
 
     app = QGuiApplication()
