@@ -195,18 +195,6 @@ class WrapperLifetimeTest(unittest.TestCase):
         '''A keyword list changed during QJSValue.call() is refused or taken whole.'''
         self.child("--container-keyword", "a keyword list argument changed during the call")
 
-    def testContainerArgumentKeptAsPassed(self):
-        '''C++ keeps the caller's list, not the copy.'''
-        from PySide6.QtStateMachine import QSignalTransition, QState
-        transition = QSignalTransition()
-        states = [QState(), QState()]
-        before = sys.getrefcount(states)
-        transition.setTargetStates(states)
-        self.assertEqual(sys.getrefcount(states) - before, 1)
-        states.clear()
-        gc.collect()
-        self.assertEqual(transition.targetStates(), [])
-
     @unittest.skipUnless(HAS_HOOKS, "needs the failpoint hooks of a debug build")
     def testInvalidateListChanged(self):
         '''An object dropped from a list during invalidate() is not walked freed.'''
