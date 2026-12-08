@@ -24,7 +24,7 @@ struct TypeDatabaseParserContext
     using SmartPointerInstantiations = QHash<SmartPointerTypeEntryPtr, SmartPointerEntry>;
     using OpaqueContainerHash = QHash<QString, OpaqueContainers>;
 
-    TypeDatabase *db;
+    TypeDatabase *db{};
     SmartPointerInstantiations smartPointerInstantiations;
     OpaqueContainerHash opaqueContainerHash;
 };

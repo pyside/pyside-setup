@@ -36,7 +36,7 @@ public:
 
 private:
     QString m_name;
-    bool m_isDone;
+    bool m_isDone = false;
     static bool m_dryRun;
     static bool m_diff;
 };

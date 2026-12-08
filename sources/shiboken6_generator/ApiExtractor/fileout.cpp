@@ -32,8 +32,7 @@ static const char colorReset[] = "";
 
 FileOut::FileOut(QString n) :
     stream(&m_buffer),
-    m_name(std::move(n)),
-    m_isDone(false)
+    m_name(std::move(n))
 {
 }
 

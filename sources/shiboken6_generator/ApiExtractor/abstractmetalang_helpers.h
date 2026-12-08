@@ -22,11 +22,11 @@ std::shared_ptr<MetaClass> findByName(const QList<std::shared_ptr<MetaClass> > &
 // Returns the class for which the predicate is true.
 template <class Predicate>
 AbstractMetaClassCPtr recurseClassHierarchy(const AbstractMetaClassCPtr &klass,
-                                            Predicate pred)
+                                            const Predicate &pred)
 {
     if (pred(klass))
         return klass;
-    for (auto base : klass->baseClasses()) {
+    for (const auto &base : klass->baseClasses()) {
         if (auto r = recurseClassHierarchy(base, pred))
             return r;
     }
