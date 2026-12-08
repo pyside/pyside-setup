@@ -348,8 +348,7 @@ static QString findClangBuiltInIncludesDir()
                   __FUNCTION__, qPrintable(clangDirNames.constFirst()));
     }
 
-    const QString resourceIncludeDir = queryClangResourceIncludesDir();
-    if (!resourceIncludeDir.isEmpty())
+    if (QString resourceIncludeDir = queryClangResourceIncludesDir(); !resourceIncludeDir.isEmpty())
         return resourceIncludeDir;
 
     // This is LLVM's include directory rather than the resource directory; use it

@@ -331,13 +331,12 @@ int shibokenMain(const QStringList &argV)
         return EXIT_FAILURE;
     }
 
-    if (!QDir(commonOptions.outputDirectory).exists()) {
-        if (!QDir().mkpath(commonOptions.outputDirectory)) {
-            qCWarning(lcShiboken).noquote().nospace()
-                << "Can't create output directory: "
-                << QDir::toNativeSeparators(commonOptions.outputDirectory);
-            return EXIT_FAILURE;
-        }
+    if (!QDir(commonOptions.outputDirectory).exists()
+        && !QDir().mkpath(commonOptions.outputDirectory)) {
+        qCWarning(lcShiboken).noquote().nospace()
+            << "Can't create output directory: "
+            << QDir::toNativeSeparators(commonOptions.outputDirectory);
+        return EXIT_FAILURE;
     }
 
     // Create and set-up API Extractor

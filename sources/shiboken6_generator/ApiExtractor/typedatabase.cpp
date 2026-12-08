@@ -214,11 +214,9 @@ bool TypeDatabaseOptionsParser::handleOption(const QString &key, const QString &
         return true;
     }
 
-    if (source == OptionSource::ProjectFile) {
-        if (key == u"typesystem-path") {
-            m_options->m_typesystemPaths += value;
-            return true;
-        }
+    if (source == OptionSource::ProjectFile && key == u"typesystem-path") {
+        m_options->m_typesystemPaths += value;
+        return true;
     }
 
     return false;

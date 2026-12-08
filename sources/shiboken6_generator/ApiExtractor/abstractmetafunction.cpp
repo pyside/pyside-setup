@@ -682,10 +682,8 @@ bool AbstractMetaFunction::argumentRemoved(int key) const
 {
     for (const auto &modification : modifications(declaringClass())) {
         for (const ArgumentModification &argumentModification : modification.argument_mods()) {
-            if (argumentModification.index() == key) {
-                if (argumentModification.isRemoved())
-                    return true;
-            }
+            if (argumentModification.index() == key && argumentModification.isRemoved())
+                return true;
         }
     }
 
@@ -1116,7 +1114,7 @@ QString AbstractMetaFunction::debugSignature() const
     const auto attributes = cppAttributes();
     const bool isOverride = attributes.testFlag(FunctionAttribute::Override);
     const bool isFinal = attributes.testFlag(FunctionAttribute::Final);
-    if (!isOverride && !isFinal && (attributes.testFlag(FunctionAttribute::Virtual)))
+    if (!isOverride && !isFinal && attributes.testFlag(FunctionAttribute::Virtual))
         result += u"virtual "_s;
     if (d->m_implementingClass)
         result += d->m_implementingClass->qualifiedCppName() + u"::"_s;

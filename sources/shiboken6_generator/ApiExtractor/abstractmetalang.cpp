@@ -1345,10 +1345,10 @@ bool AbstractMetaClass::queryFunction(const AbstractMetaFunction *f, FunctionQue
     if (query.testFlag(FunctionQueryOption::StaticFunctions) && (!f->isStatic() || f->isSignal()))
         return false;
 
-    if (query.testFlag(FunctionQueryOption::NonStaticFunctions) && (f->isStatic()))
+    if (query.testFlag(FunctionQueryOption::NonStaticFunctions) && f->isStatic())
         return false;
 
-    if (query.testFlag(FunctionQueryOption::NormalFunctions) && (f->isSignal()))
+    if (query.testFlag(FunctionQueryOption::NormalFunctions) && f->isSignal())
         return false;
 
     if (query.testFlag(FunctionQueryOption::OperatorOverloads) && !f->isOperatorOverload())

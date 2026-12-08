@@ -275,13 +275,11 @@ void AbstractMetaBuilderPrivate::registerToStringCapability(const FunctionModelI
                                                             const AbstractMetaClassPtr &currentClass)
 {
     ArgumentList arguments = functionItem->arguments();
-    if (arguments.size() == 2) {
-        if (arguments.at(0)->type().toString() == u"QDebug") {
-            const ArgumentModelItem &arg = arguments.at(1);
-            if (AbstractMetaClassPtr cls = argumentToClass(arg, currentClass)) {
-                if (arg->type().indirections() < 2)
-                    cls->setToStringCapability(true, arg->type().indirections());
-            }
+    if (arguments.size() == 2 && arguments.at(0)->type().toString() == u"QDebug") {
+        const ArgumentModelItem &arg = arguments.at(1);
+        if (AbstractMetaClassPtr cls = argumentToClass(arg, currentClass)) {
+            if (arg->type().indirections() < 2)
+                cls->setToStringCapability(true, arg->type().indirections());
         }
     }
 }
@@ -588,10 +586,8 @@ void AbstractMetaBuilderPrivate::traverseDom(const FileModelItem &dom,
                                  + QByteArray::number(enums.size()) + ").");
     for (const EnumModelItem &item : enums) {
         auto metaEnum = traverseEnum(item, nullptr);
-        if (metaEnum.has_value()) {
-            if (metaEnum->typeEntry()->generateCode())
-                m_globalEnums << metaEnum.value();
-        }
+        if (metaEnum.has_value() && metaEnum->typeEntry()->generateCode())
+            m_globalEnums << metaEnum.value();
     }
 
     const auto &globalTypeDefs = dom->typeDefs();

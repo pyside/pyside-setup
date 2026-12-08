@@ -3994,11 +3994,9 @@ CppGenerator::argumentClassFromIndex(const ApiExtractorResult &api,
         type = func->arguments().at(realIndex).type();
     }
 
-    if (type.typeEntry()->isContainer()) {
-        // only support containers with 1 type
-        if (type.instantiations().size() == 1)
-            type = type.instantiations().constFirst();
-    }
+    // only support containers with 1 type
+    if (type.typeEntry()->isContainer() && type.instantiations().size() == 1)
+        type = type.instantiations().constFirst();
 
     auto te = type.typeEntry();
     if (type.isVoid() || !te->isComplex())
@@ -4275,18 +4273,17 @@ void CppGenerator::writeMethodCall(TextStream &s, const AbstractMetaFunctionCPtr
                     mc << func->originalName();
                 }
                 mc << '(' << userArgs.join(u", "_s) << ')';
-                if (!func->isAbstract() && func->isVirtual()) {
-                    if (!avoidProtectedHack() || !func->isProtected()) {
-                        QString virtualCall = mc;
-                        QString normalCall = virtualCall;
-                        virtualCall.replace(u"%CLASS_NAME"_s,
-                                            methodCallClassName);
-                        normalCall.remove(u"::%CLASS_NAME::"_s);
-                        mc.clear();
-                        mc << "Shiboken::Object::hasCppWrapper(reinterpret_cast<SbkObject *>(self))\n"
-                            << "    ? " << virtualCall << '\n'
-                            << "    : " <<  normalCall;
-                    }
+                if (!func->isAbstract() && func->isVirtual()
+                    && (!avoidProtectedHack() || !func->isProtected())) {
+                    QString virtualCall = mc;
+                    QString normalCall = virtualCall;
+                    virtualCall.replace(u"%CLASS_NAME"_s,
+                                        methodCallClassName);
+                    normalCall.remove(u"::%CLASS_NAME::"_s);
+                    mc.clear();
+                    mc << "Shiboken::Object::hasCppWrapper(reinterpret_cast<SbkObject *>(self))\n"
+                        << "    ? " << virtualCall << '\n'
+                        << "    : " <<  normalCall;
                 }
             }
         }
@@ -7349,12 +7346,11 @@ void CppGenerator::writeReturnValueHeuristics(TextStream &s, const AbstractMetaF
     }
 
     ArgumentOwner argOwner = getArgumentOwner(func, ArgumentOwner::ReturnIndex);
-    if (argOwner.action == ArgumentOwner::Invalid || argOwner.index != ArgumentOwner::ThisIndex) {
-        if (type.isPointerToWrapperType()) {
-            s << "// Ownership transferences (return value heuristics).\n"
-                << "Shiboken::Object::setParentReturnValueHeuristics(self, "
-                << PYTHON_RETURN_VAR << ");\n";
-        }
+    if ((argOwner.action == ArgumentOwner::Invalid || argOwner.index != ArgumentOwner::ThisIndex)
+        && type.isPointerToWrapperType()) {
+        s << "// Ownership transferences (return value heuristics).\n"
+            << "Shiboken::Object::setParentReturnValueHeuristics(self, "
+            << PYTHON_RETURN_VAR << ");\n";
     }
 }
 
