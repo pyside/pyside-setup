@@ -44,8 +44,8 @@ public:
         short colSpan = 0;
         QString data;
 
-        TableCell(const QString& text = QString()) : data(text) {}
-        TableCell(const char* text) : data(QString::fromLatin1(text)) {}
+        explicit TableCell(QString text = {}) : data(std::move(text)) {}
+        explicit TableCell(const char* text) : data(QString::fromLatin1(text)) {}
     };
 
     using TableRow = QList<TableCell>;

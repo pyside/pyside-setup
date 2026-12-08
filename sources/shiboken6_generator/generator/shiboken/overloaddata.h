@@ -60,7 +60,7 @@ public:
                                           const AbstractMetaArgument &arg);
 
 protected:
-    OverloadDataRootNode(const AbstractMetaFunctionCList &o= {});
+    explicit OverloadDataRootNode(AbstractMetaFunctionCList o = {});
 
     void dumpRootGraph(QTextStream &s, int minArgs, int maxArgs) const;
     void sortNextOverloads(const ApiExtractorResult &api);

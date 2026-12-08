@@ -181,7 +181,7 @@ QDebug operator<<(QDebug d, const CodeSnip &s)
 class ArgumentModificationData : public QSharedData
 {
 public:
-    ArgumentModificationData(int idx = -1) :  index(idx),
+    explicit ArgumentModificationData(int idx = -1) : index(idx),
         removedDefaultExpression(false), removed(false),
         noNullPointers(false), resetAfterUse(false), array(false)
     {}

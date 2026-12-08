@@ -119,7 +119,7 @@ private:
 class StringStream : public TextStream
 {
 public:
-    StringStream(Language l = Language::None);
+    explicit StringStream(Language l = Language::None);
 
     qsizetype size() const { return m_buffer.size(); }
     void clear();
@@ -217,7 +217,7 @@ class Indentation
 public:
     Q_DISABLE_COPY_MOVE(Indentation)
 
-    Indentation(TextStream &s, int n = 1) : m_s(s), m_n(n) { m_s.indent(m_n); }
+    explicit Indentation(TextStream &s, int n = 1) : m_s(s), m_n(n) { m_s.indent(m_n); }
     ~Indentation() { m_s.outdent(m_n); }
 
 private:

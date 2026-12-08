@@ -64,7 +64,7 @@ public:
     void formatDebug(QDebug &d) const override;
 #endif
 protected:
-    SmartPointerTypeEntry(SmartPointerTypeEntryPrivate *d);
+    explicit SmartPointerTypeEntry(SmartPointerTypeEntryPrivate *d);
 };
 
 #endif // SMARTPOINTERTYPEENTRY_H
