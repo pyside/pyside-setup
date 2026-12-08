@@ -1312,10 +1312,9 @@ static bool shouldDropTypeEntry(const TypeDatabase *db,
 {
     for (auto i = stack.size() - 1; i >= 0; --i) {
         if (auto entry = stack.at(i)->entry) {
-            if (entry->type() == TypeEntry::TypeSystemType) {
-                if (db->shouldDropTypeEntry(name)) // Unqualified
-                    return true;
-            }
+            // Unqualified?
+            if (entry->type() == TypeEntry::TypeSystemType && db->shouldDropTypeEntry(name))
+                return true;
             name.prepend(u'.');
             name.prepend(entry->name());
         }
@@ -3520,19 +3519,17 @@ bool TypeSystemParser::startElement(const ConditionalStreamReader &reader, Stack
                               m_defaultPackage, &versionRange.since, &m_error)) {
                 return false;
             }
-        } else if (name == untilAttribute) {
-            if (!parseVersion(attributes.takeAt(i).value().toString(),
-                              m_defaultPackage, &versionRange.until, &m_error)) {
-                return false;
-            }
+        } else if (name == untilAttribute
+                   && !parseVersion(attributes.takeAt(i).value().toString(), m_defaultPackage,
+                                    &versionRange.until, &m_error)) {
+            return false;
         }
     }
 
-    if (!m_defaultPackage.isEmpty() && !versionRange.isNull()) {
-        if (!TypeDatabase::checkApiVersion(m_defaultPackage, versionRange)) {
-            ++m_ignoreDepth;
-            return true;
-        }
+    if (!m_defaultPackage.isEmpty() && !versionRange.isNull()
+        && !TypeDatabase::checkApiVersion(m_defaultPackage, versionRange)) {
+        ++m_ignoreDepth;
+        return true;
     }
 
     if (element == StackElement::ImportFile)
