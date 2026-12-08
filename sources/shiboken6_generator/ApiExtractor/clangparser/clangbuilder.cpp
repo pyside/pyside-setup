@@ -1279,9 +1279,8 @@ BaseVisitor::StartTokenResult Builder::startToken(const CXCursor &cursor)
             if (type.kind > CXType_Unexposed)
                 d->addTypeDef(cursor, type);
             return Skip;
-        } else {
-            d->endTemplateTypeAlias(cursor);
         }
+        d->endTemplateTypeAlias(cursor);
         break;
     case CXCursor_TypedefDecl: {
         auto underlyingType = clang_getTypedefDeclUnderlyingType(cursor);

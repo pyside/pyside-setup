@@ -26,7 +26,7 @@ TextStream::~TextStream() = default;
 QChar TextStream::lastChar() const
 {
     const auto *s = m_str.string();
-    return s != nullptr && !s->isEmpty() ? *(s->crbegin()) : QChar();
+    return s != nullptr && !s->isEmpty() ? *s->crbegin() : QChar();
 }
 
 void TextStream::setIndentation(int i)
