@@ -565,8 +565,8 @@ bool OverloadData::hasStaticAndInstanceFunctions() const
     return OverloadData::hasStaticFunction() && OverloadData::hasInstanceFunction();
 }
 
-OverloadDataRootNode::OverloadDataRootNode(const AbstractMetaFunctionCList &o) :
-    m_overloads(o)
+OverloadDataRootNode::OverloadDataRootNode(AbstractMetaFunctionCList o) :
+    m_overloads(std::move(o))
 {
 }
 

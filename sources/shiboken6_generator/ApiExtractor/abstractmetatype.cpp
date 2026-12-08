@@ -24,6 +24,7 @@
 #include <QtCore/qstack.h>
 
 #include <memory>
+#include <utility>
 
 using namespace Qt::StringLiterals;
 
@@ -110,7 +111,7 @@ const QSet<QString> &AbstractMetaType::cppPrimitiveTypes()
 class AbstractMetaTypeData : public QSharedData
 {
 public:
-    AbstractMetaTypeData(const TypeEntryCPtr &t);
+    explicit AbstractMetaTypeData(TypeEntryCPtr t);
 
     int actualIndirections() const;
     bool passByRef() const;
@@ -149,8 +150,8 @@ public:
     AbstractMetaTypeList m_children;
 };
 
-AbstractMetaTypeData::AbstractMetaTypeData(const TypeEntryCPtr &t) :
-    m_typeEntry(t),
+AbstractMetaTypeData::AbstractMetaTypeData(TypeEntryCPtr t) :
+    m_typeEntry(std::move(t)),
     m_constant(false),
     m_volatile(false),
     m_signaturesDirty(true),

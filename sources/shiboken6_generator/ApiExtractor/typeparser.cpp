@@ -33,7 +33,7 @@ public:
         InvalidToken
     };
 
-    Scanner(const QString &s) :
+    explicit Scanner(const QString &s) :
         m_length(s.length()), m_chars(s.constData())
     {
     }

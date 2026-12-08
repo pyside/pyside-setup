@@ -180,7 +180,7 @@ public:
 
     struct FindEnumByValueReturn
     {
-        operator bool() const { return bool(item); }
+        explicit operator bool() const { return bool(item); }
 
         EnumModelItem item;
         QString qualifiedName;
