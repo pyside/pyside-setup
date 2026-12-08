@@ -15,6 +15,7 @@
 #include <QtCore/qtextstream.h>
 
 #include <algorithm>
+#include <type_traits>
 
 /// Result of topologically sorting of a graph (list of nodes in order
 /// or list of nodes that have cyclic dependencies).
@@ -39,6 +40,9 @@ class Graph
 
 public:
     using NodeList = QList<Node>;
+    /// Parameter type for passing nodes: by value for scalar types
+    /// (integers, enumerations, pointers), else by const-ref.
+    using NodeParameter = std::conditional_t<std::is_scalar_v<Node>, Node, const Node &>;
 
     Graph() = default;
 
@@ -65,25 +69,25 @@ public:
             addNode(*i1);
     }
 
-    bool addNode(Node n);
+    bool addNode(NodeParameter n);
 
     /// Returns whether node was registered
-    bool hasNode(Node node) { return m_nodes.contains(node); }
+    bool hasNode(NodeParameter node) const { return m_nodes.contains(node); }
 
     /// Returns the numbed of nodes in this graph.
     qsizetype nodeCount() const { return m_nodeEntries.size(); }
 
     /// Returns true if the graph contains the edge from -> to
-    bool containsEdge(Node from, Node to) const;
+    bool containsEdge(NodeParameter from, NodeParameter to) const;
     bool containsEdgeByIndexes(qsizetype fromIndex, qsizetype toIndex) const;
     /// Returns true if the graph has any edges
     bool hasEdges() const;
 
     /// Adds an edge to this graph.
-    bool addEdge(Node from, Node to);
+    bool addEdge(NodeParameter from, NodeParameter to);
     bool addEdgeByIndexes(qsizetype fromIndex, qsizetype toIndex);
     /// Removes an edge from this graph.
-    bool removeEdge(Node from, Node to);
+    bool removeEdge(NodeParameter from, NodeParameter to);
     bool removeEdgeByIndexes(qsizetype fromIndex, qsizetype toIndex);
     /// Clears the graph
     void clear()
@@ -128,7 +132,7 @@ private:
 };
 
 template <class Node>
-bool Graph<Node>::addNode(Node n)
+bool Graph<Node>::addNode(NodeParameter n)
 {
     if (hasNode(n))
         return false;
@@ -193,7 +197,7 @@ GraphSortResult<Node> Graph<Node>::topologicalSort() const
 }
 
 template <class Node>
-bool Graph<Node>::containsEdge(Node from, Node to) const
+bool Graph<Node>::containsEdge(NodeParameter from, NodeParameter to) const
 {
     return containsEdgeByIndexes(m_nodes.indexOf(from), m_nodes.indexOf(to));
 }
@@ -213,7 +217,7 @@ bool Graph<Node>::hasEdges() const
 }
 
 template <class Node>
-bool Graph<Node>::addEdge(Node from, Node to)
+bool Graph<Node>::addEdge(NodeParameter from, NodeParameter to)
 {
     return addEdgeByIndexes(m_nodes.indexOf(from), m_nodes.indexOf(to));
 }
@@ -231,7 +235,7 @@ bool Graph<Node>::addEdgeByIndexes(qsizetype fromIndex, qsizetype toIndex)
 }
 
 template <class Node>
-bool Graph<Node>::removeEdge(Node from, Node to)
+bool Graph<Node>::removeEdge(NodeParameter from, NodeParameter to)
 {
     return removeEdgeByIndexes(m_nodes.indexOf(from), m_nodes.indexOf(to));
 }
