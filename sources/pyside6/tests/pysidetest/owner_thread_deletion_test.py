@@ -287,4 +287,7 @@ if __name__ == '__main__':
     if "--exit" in sys.argv:
         _exit_with_running_thread()
         sys.exit(0)
+
+    if "--durations" not in sys.argv:
+        sys.argv.extend(["--durations", "0"])
     unittest.main()

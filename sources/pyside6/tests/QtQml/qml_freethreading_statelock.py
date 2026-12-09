@@ -56,4 +56,6 @@ class StateLockTest(unittest.TestCase):
 
 
 if __name__ == '__main__':
+    if "--durations" not in sys.argv:
+        sys.argv.extend(["--durations", "0"])
     unittest.main()

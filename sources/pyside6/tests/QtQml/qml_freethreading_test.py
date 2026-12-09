@@ -328,4 +328,7 @@ if __name__ == '__main__':
         if option in sys.argv:
             run()
             sys.exit(0)
+
+    if "--durations" not in sys.argv:
+        sys.argv.extend(["--durations", "0"])
     unittest.main()

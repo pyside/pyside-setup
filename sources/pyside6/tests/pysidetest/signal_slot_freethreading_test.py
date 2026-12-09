@@ -754,4 +754,7 @@ if __name__ == '__main__':
     if "--hash" in sys.argv:
         _hash()
         sys.exit(0)
+
+    if "--durations" not in sys.argv:
+        sys.argv.extend(["--durations", "0"])
     unittest.main()

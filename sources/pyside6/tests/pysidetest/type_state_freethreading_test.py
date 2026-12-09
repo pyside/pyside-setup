@@ -1102,4 +1102,7 @@ if __name__ == '__main__':
     if "--stream-helper" in sys.argv:
         _stream_helper()
         sys.exit(0)
+
+    if "--durations" not in sys.argv:
+        sys.argv.extend(["--durations", "0"])
     unittest.main()
