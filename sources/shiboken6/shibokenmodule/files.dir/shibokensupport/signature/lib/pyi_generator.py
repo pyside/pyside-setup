@@ -275,7 +275,8 @@ class Formatter(Writer, BaseFormatter, EnumFormatter, SignalFormatter, Attribute
 
 
 def find_imports(text):
-    return [imp for imp in PySide6.__all__ if f"PySide6.{imp}." in text]
+    pyside = sys.modules.get("PySide6")
+    return [imp for imp in pyside.__all__ if f"PySide6.{imp}." in text] if pyside else []
 
 
 FROM_IMPORTS = [
