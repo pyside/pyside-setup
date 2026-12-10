@@ -182,7 +182,7 @@ class VisitorContext:
        out which classes inherit QObject."""
 
     def __init__(self):
-        self.qobject_derived = QOBJECT_DERIVED
+        self.qobject_derived = list(QOBJECT_DERIVED)
         self._parsed_files: set[Path] = set()
 
     def register_local_file(self, file: Path):
