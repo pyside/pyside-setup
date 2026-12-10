@@ -12,7 +12,15 @@ from init_paths import init_test_paths
 init_test_paths(False)
 
 from helper.timedqguiapplication import TimedQGuiApplication
-from PySide6.QtGui import QIcon
+from PySide6.QtGui import QIcon, QIconEngine, QPixmap
+
+
+class CloningEngine(QIconEngine):
+    def paint(self, painter, rect, mode, state):
+        pass
+
+    def clone(self):
+        return CloningEngine()
 
 
 class QIconCtorWithNoneTest(TimedQGuiApplication):
@@ -43,6 +51,13 @@ class QIconAddPixmapTest(TimedQGuiApplication):
         icon.addPixmap(pix_path)
         sizes = icon.availableSizes()
         self.assertTrue(sizes)
+
+    def testCloningQIconEngine(self):
+        """PYSIDE-3547: Custom icon engine, ownership in clone()."""
+        icon = QIcon(CloningEngine())
+        copy = QIcon(icon)
+        # detach: Qt calls Engine.clone(), segmentation fault
+        copy.addPixmap(QPixmap(4, 4))
 
 
 if __name__ == '__main__':
