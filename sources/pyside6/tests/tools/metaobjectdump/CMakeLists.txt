@@ -1,1 +1,2 @@
 PYSIDE_TEST(test_metaobjectdump.py)
+PYSIDE_TEST(test_metaobjectdump_inprocess.py)
