@@ -21,6 +21,7 @@ from PySide6.QtGui import (
     QMatrix4x2,
     QMatrix4x3,
     QMatrix4x4,
+    QVector4D,
 )
 
 
@@ -62,6 +63,42 @@ class TestQMatrixIndexing(unittest.TestCase):
                 for y in range(cols):
                     self.assertEqual(m(x, y), v)
                     v += 1.0
+
+
+class TestQMatrix4x4QVector4DOperators(unittest.TestCase):
+    """QMatrix4x4 * QVector4D and QVector4D * QMatrix4x4 (PYSIDE-3051)."""
+
+    def setUp(self):
+        # A matrix and a vector for which the two directions give different results
+        self.matrix = QMatrix4x4()
+        self.matrix.translate(1, 2, 3)
+        self.vector = QVector4D(1, 2, 3, 1)
+
+    def test_matrix_times_vector(self):
+        # matrix * vector: the matrix is applied to the column vector
+        result = self.matrix * self.vector
+        self.assertEqual(result, QVector4D(2, 4, 6, 1))
+        self.assertEqual(result, self.matrix.map(self.vector))
+
+    def test_vector_times_matrix(self):
+        # vector * matrix: the row vector is multiplied by the matrix
+        result = self.vector * self.matrix
+        self.assertEqual(result, QVector4D(1, 2, 3, 15))
+        self.assertEqual(result, self.matrix.transposed().map(self.vector))
+
+    def test_directions_differ(self):
+        self.assertNotEqual(self.matrix * self.vector, self.vector * self.matrix)
+
+    def test_unsupported_operand(self):
+        # Neither operand knows the other one: Python raises TypeError
+        with self.assertRaises(TypeError):
+            self.matrix * object()
+        with self.assertRaises(TypeError):
+            object() * self.matrix
+        with self.assertRaises(TypeError):
+            self.vector * object()
+        with self.assertRaises(TypeError):
+            object() * self.vector
 
 
 if __name__ == "__main__":

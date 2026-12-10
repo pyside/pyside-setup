@@ -2596,9 +2596,10 @@ void CppGenerator::writeMethodWrapper(TextStream &s, const OverloadData &overloa
             << "PyObject *revOpMethod = PyObject_GetAttr(" << PYTHON_ARG << ", attrName);\n"
             << "if (revOpMethod && PyCallable_Check(revOpMethod)) {\n" << indent
             << PYTHON_RETURN_VAR << " = PyObject_CallFunction(revOpMethod, \"O\", self);\n"
-            << "if (" << shibokenErrorsOccurred
+            << "if (" << PYTHON_RETURN_VAR << " == Py_NotImplemented || ("
+            << shibokenErrorsOccurred
             << " && (PyErr_ExceptionMatches(PyExc_NotImplementedError)"
-            << " || PyErr_ExceptionMatches(PyExc_AttributeError))) {\n" << indent
+            << " || PyErr_ExceptionMatches(PyExc_AttributeError)))) {\n" << indent
             << "PyErr_Clear();\n"
             << "Py_XDECREF(" << PYTHON_RETURN_VAR << ");\n"
             << PYTHON_RETURN_VAR << " = " << NULL_PTR << ";\n"
@@ -3251,10 +3252,10 @@ void CppGenerator::writeOverloadedFunctionDecisor(TextStream &s,
     // Ensure that the direct overload that called this reverse
     // is called.
     if (rfunc->isOperatorOverload() && !rfunc->isCallOperator()) {
-        s << "if (isReverse && overloadId == -1) {\n" << indent
-            << "Shiboken::Errors::setReverseOperatorNotImplemented();\n"
-            << "return {};\n" << outdent
-            << "}\n\n";
+        // FIXME: Use Py_RETURN_NOTIMPLEMENTED when min supported Python is 3.12 (PYSIDE-3424)
+        s << "if (overloadId == -1)\n" << indent
+            << "return Py_NewRef(Py_NotImplemented);\n\n" << outdent;
+        return;
     }
 
     s << "// Function signature not found.\n"
@@ -5555,7 +5556,22 @@ QString CppGenerator::signatureParameter(const AbstractMetaArgument &arg, bool i
 void CppGenerator::writeSignatureInfo(TextStream &s, const OverloadData &overloadData,
                                       bool useProperties) const
 {
-    writeSignatureInfo(s, overloadData.referenceFunction(), overloadData.overloads(), useProperties);
+    // Reverse operators (3 * x) are written under the reflected name (__rmul__)
+    auto isNotReverse = [](const AbstractMetaFunctionCPtr &f) {
+        return !(f->isReverseOperator() && !f->isStatic());
+    };
+    auto overloads = overloadData.overloads();
+    auto reverseBegin = std::stable_partition(overloads.begin(), overloads.end(), isNotReverse);
+    if (reverseBegin == overloads.end()) {
+        writeSignatureInfo(s, overloadData.referenceFunction(), overloads, useProperties);
+    } else {
+        if (reverseBegin != overloads.begin()) {
+            const AbstractMetaFunctionCList normalOverloads(overloads.begin(), reverseBegin);
+            writeSignatureInfo(s, normalOverloads.constFirst(), normalOverloads, useProperties);
+        }
+        const AbstractMetaFunctionCList reverseOverloads(reverseBegin, overloads.end());
+        writeSignatureInfo(s, reverseOverloads.constFirst(), reverseOverloads, useProperties);
+    }
 }
 
 void CppGenerator::writeSignatureInfo(TextStream &s, const AbstractMetaFunctionCPtr &refFunc,
@@ -5563,6 +5579,8 @@ void CppGenerator::writeSignatureInfo(TextStream &s, const AbstractMetaFunctionC
                                       bool useProperties) const
 {
     QString funcName = fullPythonFunctionName(refFunc, false);
+    if (refFunc->isReverseOperator() && !refFunc->isStatic())
+        funcName.insert(funcName.lastIndexOf(u'.') + 3, u'r'); // "Cls.__mul__" -> "Cls.__rmul__"
 
     auto idx = overloads.length() - 1;
     bool multiple = idx > 0;

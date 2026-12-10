@@ -42,6 +42,22 @@ class PointTest(unittest.TestCase):
         s2 = Size(0.5, 3.2)
         self.assertEqual(s1 + s2, Size(5.0 + 0.5, 2.3 + 3.2))
 
+    def testMultiplyOperator(self):
+        '''Test Size class * operator.'''
+        self.assertEqual(Size(2, 3) * 2, Size(4, 6))
+
+    def testReverseMultiplyOperator(self):
+        '''Test Size class reverse * operator (number * Size).'''
+        self.assertEqual(2 * Size(2, 3), Size(4, 6))
+
+    def testMultiplyUnsupportedOperand(self):
+        '''Test Size class * operator with an unsupported operand.'''
+        self.assertIs(Size(2, 3).__mul__('x'), NotImplemented)
+        with self.assertRaises(TypeError):
+            Size(2, 3) * 'x'
+        with self.assertRaises(TypeError):
+            'x' * Size(2, 3)
+
     def testEqualOperator(self):
         '''Test Size class == operator.'''
         s1 = Size(5.0, 2.3)
