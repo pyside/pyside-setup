@@ -533,6 +533,7 @@ class MetaObjectDumpVisitor(ast.NodeVisitor):
             arg_type = _python_to_cpp_type(call.args[0].id)
             arg_type = f"QQmlListProperty<{arg_type}>"
             prop = self._create_property_entry(var_name, arg_type)
+            _parse_property_kwargs(call.keywords, prop)
             self._properties.append(prop)
 
     def visit_Import(self, node):

@@ -3,7 +3,7 @@
 
 from PySide6 import QtCore
 from PySide6.QtCore import Property, QObject, Signal
-from PySide6.QtQml import QmlElement
+from PySide6.QtQml import ListProperty, QmlElement
 
 QML_IMPORT_NAME = "Properties"
 QML_IMPORT_MAJOR_VERSION = 1
@@ -12,6 +12,7 @@ QML_IMPORT_MAJOR_VERSION = 1
 @QmlElement
 class PropertySample(QObject):
     changed = Signal()
+    listChanged = Signal()
 
     # Properties declared with decorators
     @Property(str, constant=True)
@@ -36,6 +37,12 @@ class PropertySample(QObject):
     def _set_text(self, value: str) -> None:
         pass
 
+    def _get_qobject_list(self) -> list[QObject]:
+        return []
+
+    def _set_qobject_list(self, value: list[QObject]) -> None:
+        pass
+
     # Properties declared as class attributes
     positional_property = Property(str, _get_text, _set_text, notify=changed)
     qualified_property = QtCore.Property(str, _get_text, _set_text, notify=changed)
@@ -45,3 +52,4 @@ class PropertySample(QObject):
     getter_lambda_property = Property(str, lambda self: "", notify=changed)
     lambda_property = Property(str, lambda self: "", lambda self, value: None, notify=changed)
     string_type_property = Property("QString", _get_text, constant=True)
+    list_property = ListProperty(QObject, notify=listChanged)
