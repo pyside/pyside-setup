@@ -28,7 +28,8 @@ import typing
 from functools import reduce
 from types import SimpleNamespace
 from textwrap import dedent
-from shibokensupport.signature.mapping import ellipsis, missing_optional_return, PlaceholderType
+from shibokensupport.signature.mapping import (ellipsis, missing_optional_parent,
+                                               missing_optional_return, PlaceholderType)
 from shibokensupport.signature.parser import using_snake_case
 from shibokensupport.signature import make_snake_case_name
 from collections.abc import Sequence, Iterable
@@ -347,7 +348,8 @@ def create_signature_union(props, key):
                 kind = _POSITIONAL_OR_KEYWORD
                 if last == _VAR_POSITIONAL:
                     kind = _KEYWORD_ONLY
-        if default is None:
+        if default is None or (name == "parent"
+                               and props["fullname"] in missing_optional_parent):
             ann = typing.Union[ann]
             ann = typing.Optional[ann]
         if default is not _empty and layout.ellipsis:

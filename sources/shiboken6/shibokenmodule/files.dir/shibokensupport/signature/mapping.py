@@ -899,4 +899,22 @@ missing_optional_return = {
     "PySide6.QtWidgets.QWizardPage.wizard",
 }
 
+# Constructors whose "parent" parameter accepts None (nullptr) in C++ but has
+# no "= nullptr" default, so it is not marked Optional automatically.
+missing_optional_parent = {
+    "PySide6.QtCore.QFile",
+    "PySide6.QtCore.QFileDevice",
+    "PySide6.QtCore.QIODevice",
+    "PySide6.QtCore.QItemSelectionModel",
+    "PySide6.QtCore.QTemporaryFile",
+    "PySide6.QtGui.QActionGroup",
+    "PySide6.QtGui.QWindow",
+    "PySide6.QtNetwork.QAbstractSocket",
+    "PySide6.QtWidgets.QHBoxLayout",
+    "PySide6.QtWidgets.QStackedLayout",
+    "PySide6.QtWidgets.QTreeWidgetItem",
+    "PySide6.QtWidgets.QVBoxLayout",
+    "PySide6.QtWidgets.QWidgetAction",
+}
+
 # end of file
