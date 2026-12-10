@@ -106,12 +106,24 @@
                         "index": 11,
                         "read": "_get_text",
                         "constant": true
+                    },
+                    {
+                        "name": "list_property",
+                        "type": "QQmlListProperty<QObject>",
+                        "index": 12,
+                        "notify": "listChanged"
                     }
                 ],
                 "signals": [
                     {
                         "access": "public",
                         "name": "changed",
+                        "arguments": [],
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "listChanged",
                         "arguments": [],
                         "returnType": "void"
                     }

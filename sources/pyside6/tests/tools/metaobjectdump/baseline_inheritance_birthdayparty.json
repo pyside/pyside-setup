@@ -29,7 +29,8 @@
                     {
                         "name": "guests",
                         "type": "QQmlListProperty<Person>",
-                        "index": 1
+                        "index": 1,
+                        "notify": "guests_changed"
                     }
                 ],
                 "signals": [
