@@ -8,6 +8,7 @@ import importlib
 import io
 import os
 import runpy
+import shlex
 import shutil
 import sys
 import tempfile
@@ -20,8 +21,11 @@ from unittest.mock import patch
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))
 from init_paths import init_test_paths
+from shiboken_paths import get_build_dir
 
 init_test_paths(False)
+
+PYSIDE_TOOLS_DIR = Path(__file__).resolve().parents[5] / "sources" / "pyside-tools"
 
 
 def file_diff(expected_file: Path, actual_file: Path) -> str:
@@ -45,6 +49,54 @@ class _ParsedArgs(Exception):
     def __init__(self, namespace):
         super().__init__()
         self.namespace = namespace
+
+
+def install_tool_shims(shim_dir: Path):
+    """project.py launches pyside6-* tools by name and runs the project in a
+    Python subprocess. The CI runs these tests on the build tree, where
+    neither the entry points nor an importable PySide6 exist. Provide
+    stand-ins in a temporary PATH directory (not supported on Windows)."""
+    if sys.platform == "win32":
+        return
+    qt_dir = Path(os.environ["QT_DIR"])
+    shims = {
+        "pyside6-metaobjectdump": [sys.executable, PYSIDE_TOOLS_DIR / "metaobjectdump.py"],
+        "pyside6-rcc": [qt_dir / "libexec" / "rcc", "-g", "python"],
+    }
+    for name, cmd in shims.items():
+        if shutil.which(name):  # installed, use the real one
+            continue
+        shim = shim_dir / name
+        shim.write_text(f'#!/bin/sh\nexec {shlex.join(os.fspath(c) for c in cmd)} "$@"\n')
+        shim.chmod(0o755)
+    build_dir = Path(get_build_dir())
+    python_path = [os.fspath(build_dir / "pyside6"), os.fspath(build_dir)]
+    if old_python_path := os.environ.get("PYTHONPATH"):
+        python_path.append(old_python_path)
+    os.environ["PYTHONPATH"] = os.pathsep.join(python_path)
+    os.environ["PATH"] = os.pathsep.join([os.fspath(shim_dir), os.environ["PATH"]])
+
+
+_saved_environ = {}
+_shim_dir = None
+
+
+def setUpModule():
+    global _shim_dir
+    if sys.platform == "win32" and not shutil.which("pyside6-metaobjectdump"):
+        raise unittest.SkipTest("Needs the installed pyside6-* tools (no stand-ins on Windows)")
+    _saved_environ.update({k: os.environ.get(k) for k in ("PATH", "PYTHONPATH")})
+    _shim_dir = Path(tempfile.mkdtemp())
+    install_tool_shims(_shim_dir)
+
+
+def tearDownModule():
+    for key, value in _saved_environ.items():
+        if value is None:
+            os.environ.pop(key, None)
+        else:
+            os.environ[key] = value
+    shutil.rmtree(_shim_dir)
 
 
 class PySide6ProjectTestBase(TestCase):

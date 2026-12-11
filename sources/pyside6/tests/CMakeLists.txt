@@ -60,6 +60,7 @@ add_subdirectory(signals)
 add_subdirectory(support)
 add_subdirectory(tools/metaobjectdump)
 add_subdirectory(tools/pyside6-deploy)
+add_subdirectory(tools/pyside6-project)
 
 if(UNIX AND NOT APPLE)
     add_subdirectory(tools/pyside6-android-deploy)
