@@ -13,19 +13,19 @@ In simple terms, you can understand **Signals and Slots** in the same way you
 interact with the lights in your house. When you move the light switch
 (signal), the result is that your light bulbs are switched on or off (slot).
 
-While developing interfaces, you can get a real example by the effect of
+While developing interfaces, you can see a real example in the effect of
 clicking a button: the 'click' will be the signal, and the slot will be what
 happens when that button is clicked, like closing a window, saving a document,
-etc.
+and so on.
 
 .. note::
-    If you have experience with other frameworks or toolkits, it's likely
-    that you read a concept called 'callback'. Leaving the implementation
+    If you have experience with other frameworks or toolkits, it is likely
+    that you have read about a concept called 'callback'. Leaving the implementation
     details aside, a callback will be related to a notification function,
     passing a pointer to a function in case it's required due to the events
     that happen in your program. This approach might sound similar, but
-    there are essential differences that make it an unintuitive approach,
-    like ensuring the type correctness of callback arguments, and some others.
+    there are essential differences that make it less intuitive,
+    such as ensuring the type correctness of callback arguments.
 
 All classes that inherit from :class:`~PySide6.QtCore.QObject` or one of its
 subclasses, like :class:`~PySide6.QtWidgets.QWidget`, can contain signals and
@@ -48,7 +48,7 @@ immediately whenever the first is emitted.)
 Qt's widgets have many predefined signals and slots. For example,
 :class:`~PySide6.QtWidgets.QAbstractButton` (base class of buttons in Qt)
 has a ``clicked()`` signal and :class:`~PySide6.QtWidgets.QLineEdit`
-(single line input field) has a slot named ``clear()``.
+(single-line input field) has a slot named ``clear()``.
 So, a text input field with a button to clear the text
 could be implemented by placing a :class:`~PySide6.QtWidgets.QToolButton`
 to the right of the :class:`~PySide6.QtWidgets.QLineEdit` and connecting its ``clicked()`` signal to
@@ -94,12 +94,12 @@ with regards to threads and event loops.
 
 .. note::
     We recommend against using private methods (prefixed by ``__``) as slot
-    receiver functions as it incurs lookups at runtime.
+    receiver functions, because it incurs lookups at runtime.
 
 The Signal Class
 ----------------
 
-When writing classes in Python, signals are declared as class level
+When writing classes in Python, signals are declared as class-level
 variables of the class :class:`~PySide6.QtCore.Signal`.
 A :class:`~PySide6.QtWidgets.QWidget`-based button that emits a
 ``clicked()`` signal could look as follows:
@@ -124,11 +124,11 @@ and C types:
 .. code-block:: python
 
     signal1 = Signal(int)  # Python types
-    signal2 = Signal(QUrl)  # Qt Types
+    signal2 = Signal(QUrl)  # Qt types
     signal3 = Signal(int, str, int)  # more than one type
     signal4 = Signal((float,), (QDate,))  # optional types
 
-In addition to that, it can receive also a named argument ``name`` that defines
+In addition to that, it can also receive a named argument ``name`` that defines
 the signal name. If nothing is passed, the new signal will have the same name
 as the variable that it is being assigned to.
 
@@ -152,6 +152,7 @@ useful for QML applications to refer to the emitted values by name:
         function onSumResult(sum) {
             // do something with 'sum'
         }
+    }
 
 
 .. _slot-decorator:
@@ -170,14 +171,14 @@ similar to the :class:`~PySide6.QtCore.Signal` class.
         ...
 
 
-``Slot()`` also accepts a ``name`` and a ``result`` keyword.
+The :deco:`~PySide6.QtCore.Slot` decorator also accepts a ``name`` and a ``result`` keyword.
 The ``result`` keyword defines the type that will be returned and can be a C or
 Python type. The ``name`` keyword behaves the same way as in ``Signal()``. If
 nothing is passed as name then the new slot will have the same name as the
 function that is being decorated.
 
 We recommend marking all methods used by signal connections with a
-:deco:`~PySide6.QtCore.Slot` decorator. Not doing causes run-time overhead
+:deco:`~PySide6.QtCore.Slot` decorator. Not doing so causes run-time overhead
 due to the method being added to the :class:`~PySide6.QtCore.QMetaObject` when creating the
 connection. This is particularly important for :class:`~PySide6.QtCore.QObject` classes
 registered with QML, where missing decorators can introduce bugs.
@@ -197,11 +198,11 @@ In a multi-threaded application, signals can be emitted from senders belonging
 to a different thread than the receiver. For non-Slot type receivers, the code
 is then executed in the sender's thread context.
 
-However, for methods of :class:`~PySide6.QtCore.QObject` derived classes
-decorated with @Slot, this is usually different since they are associated with
-threads (see :meth:`~PySide6.QtCore.QObject.moveToThread`). This depends on
-last parameter of the :meth:`~PySide6.QtCore.QObject.connect` method which is
-of type :class:`PySide6.QtCore.Qt.ConnectionType`.
+However, for methods of :class:`~PySide6.QtCore.QObject`-derived classes
+decorated with :deco:`~PySide6.QtCore.Slot`, this is usually different since they are associated with
+threads (see :meth:`~PySide6.QtCore.QObject.moveToThread`). This depends on the
+last parameter of the :meth:`~PySide6.QtCore.QObject.connect` method, which is
+of type :class:`~PySide6.QtCore.Qt.ConnectionType`.
 
 When ``Qt.ConnectionType.AutoConnection`` (default) or
 ``Qt.ConnectionType.QueuedConnection`` are passed, the receiver code will be
@@ -255,7 +256,7 @@ the different functionality.
         someone = Communicate()
 
         # emit 'speak' signal with different arguments.
-        # we have to specify the str as int is the default
+        # we have to specify str, because int is the default
         someone.speak.emit(10)
         someone.speak[str].emit("Hello everybody!")
 
@@ -281,7 +282,7 @@ This is not normally recommended; it is only needed
 for a few cases where signals are only accessible via :class:`~PySide6.QtCore.QMetaObject`
 (:class:`~PySide6.QtAxContainer.QAxObject`, :class:`~PySide6.QtAxContainer.QAxWidget`,
 :class:`~PySide6.QtDBus.QDBusInterface`, or
-:meth:`:class:`~PySide6.QtWidgets.QWizardPage.registerField`):
+:meth:`~PySide6.QtWidgets.QWizardPage.registerField`):
 
 .. code-block:: python
 

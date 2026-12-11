@@ -5,7 +5,7 @@ Expenses Tool Tutorial
 ======================
 
 In this tutorial you will learn the following concepts:
- * creating user interfaces programatically,
+ * creating user interfaces programmatically,
  * layouts and widgets,
  * overloading Qt classes,
  * connecting signal and slots,

@@ -15,7 +15,7 @@ a :class:`~PySide6.QtWidgets.QTableView`, but that is not in the scope of this t
    further on. To know more about the Model/View architecture in Qt, refer to
    its `official documentation <https://doc.qt.io/qt-6/model-view-programming.html>`_.
 
-1. Import :class:`~PySide6.QtWidgets.QTableWidget`, :class:`~PySide6.QtQuick.QTableWidgetItem`, and
+1. Import :class:`~PySide6.QtWidgets.QTableWidget`, :class:`~PySide6.QtWidgets.QTableWidgetItem`, and
    :class:`~PySide6.QtGui.QColor` to display background colors:
 
    .. code-block:: python
@@ -70,7 +70,7 @@ a :class:`~PySide6.QtWidgets.QTableView`, but that is not in the scope of this t
    .. note:: the reason of using ``+ 1`` is to include a new column where
       we can display the color.
 
-6. Iterate the data structure, create the :class:`~PySide6.QtWidgets.QTableWidgetItems` instances,
+6. Iterate the data structure, create the :class:`~PySide6.QtWidgets.QTableWidgetItem` instances,
    and add them into the table using a ``x, y`` coordinate. Here the data is being assigned
    row-per-row:
 

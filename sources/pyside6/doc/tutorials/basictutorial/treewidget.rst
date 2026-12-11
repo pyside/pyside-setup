@@ -15,8 +15,8 @@ information in trees. You can also create a data model and display it using a
    further on. To know more about the Model/View architecture in Qt, refer to
    its `official documentation <https://doc.qt.io/qt-6/model-view-programming.html>`_.
 
-#. Import :class:`~PySide6.QtWidgets.QTreeWidget` and :class:`~PySide6.QtWidgets.QTreeWidgetItem`
-for this application:
+#. Import :class:`~PySide6.QtWidgets.QTreeWidget` and
+   :class:`~PySide6.QtWidgets.QTreeWidgetItem` for this application:
 
    .. code-block:: python
 

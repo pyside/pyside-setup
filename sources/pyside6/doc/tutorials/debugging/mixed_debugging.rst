@@ -105,12 +105,12 @@ Build PySide6 using the Qt 6 that you built earlier
 
 Follow the steps mentioned in :doc:`Building from Source <../../building_from_source/index>` guide.
 
-You may manually select the modules to install using the ``--module-subset`` cli
-argument for `setup.py`. This was my installation script
+You may manually select the modules to install using the ``--module-subset`` command-line
+option of ``setup.py``. For example:
 
 .. code-block:: bash
 
-    python setup.py install --qpaths=/path/to/qpaths --debug \
+    python setup.py install --qtpaths=/path/to/qpaths --debug \
     --ignore-git --reuse-build
 
 It is recommended to use a Python virtual environment rather than installing in the global Python.

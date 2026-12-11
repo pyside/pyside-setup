@@ -3,7 +3,7 @@
 Tutorials
 =========
 
-A collection of tutorials with walkthrough guides are
+A collection of tutorials with walkthrough guides is
 provided with |project| to help new users get started.
 
 Some of these documents were ported from C++ to Python and cover a range of
@@ -15,7 +15,7 @@ Qt Widgets: Basic tutorials
 
 If you want to see the available widgets in action, you can check the
 `Qt Widget Gallery <https://doc.qt.io/qt-6/gallery.html>`_ to learn their
-names and how they look like.
+names and what they look like.
 
 .. grid:: 1 3 3 3
     :gutter: 2

@@ -57,4 +57,4 @@ extension, see `Debugging Qt for Python Applications in VSCode`_.
 .. _`QML debugger`: https://doc.qt.io/qtcreator/creator-debugging-qml.html
 .. _`Debugging a Qt Quick Example Application`: https://doc.qt.io/qtcreator/creator-qml-debugging-example.html
 .. _`Qt Python extension`: https://marketplace.visualstudio.com/items?itemName=TheQtCompany.qt-python
-.. _`Debugging Qt for Python Applications in VSCode`: https://doc-snapshots.qt.io/vscodeext-dev/vscodeext-how-debug-apps-python.html
+.. _`Debugging Qt for Python Applications in VSCode`: https://doc.qt.io/vscodeext/vscodeext-how-debug-apps-python.html
