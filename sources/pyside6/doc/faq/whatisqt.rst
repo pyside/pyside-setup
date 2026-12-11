@@ -109,4 +109,4 @@ to mix both languages in a couple of different use cases:
 For the the steps **2., 3., and 4.** you need the help of Shiboken, the
 binding generation tool that is used to generate |project|.
 You can find more information in the
-`documentation page <https://doc.qt.io/qtforpython/shiboken6/index.html>`_.
+`documentation page <https://doc.qt.io/qtforpython/shiboken6_generator/index.html>`_.

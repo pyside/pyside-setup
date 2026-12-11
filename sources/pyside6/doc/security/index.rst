@@ -82,6 +82,6 @@ Security in Qt
 * :ref:`Qt-Shared-Security-Model`
 * :ref:`overviews_untrusted-data`
 
-.. _`Shiboken.VoidPtr`: https://doc.qt.io/qtforpython-6/shiboken6/shibokenmodule.html#Shiboken.VoidPtr
+.. _`Shiboken.VoidPtr`: https://doc.qt.io/qtforpython-6/shiboken6_generator/shibokenmodule.html#Shiboken.VoidPtr
 .. _`CRA`: https://www.qt.io/cyber-resilience-act
 .. _`very problematic`: https://pyfound.blogspot.com/2023/04/the-eus-proposed-cra-law-may-have.html

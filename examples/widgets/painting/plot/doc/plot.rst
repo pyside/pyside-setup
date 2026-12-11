@@ -2,7 +2,7 @@ Plot Example
 ============
 
 The Plot example shows how to display a graph from data using an
-`opaque container <https://doc.qt.io/qtforpython-6/shiboken6/typesystem_containers.html>`_.
+`opaque container <https://doc.qt.io/qtforpython-6/shiboken6_generator/typesystem_containers.html>`_.
 
 It draws an sine graph using :meth:`~PySide6.QtGui.QPainter.drawPolyline` from a list of points.
 The list of points is continuously updated, as is the case for a example for a
