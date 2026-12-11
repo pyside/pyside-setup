@@ -3,10 +3,8 @@ Chapter 2: ``bookdelegate.cpp`` to ``bookdelegate.py``
 
 Now that your database is in place, port the C++ code for the
 ``BookDelegate`` class. This class offers a delegate to present
-and edit the data in a :class:`~PySide6.QtWidgets.QTableView`. It inherits
-:class:`~PySide6.QtSql.QSqlRelationalDelegate` interface, which offers features
-specific for handling relational databases, such as a combobox
-editor for foreign key fields. To begin with, create
+and edit the data in a :class:`~PySide6.QtWidgets.QTableView`. It inherits the :class:`~PySide6.QtSql.QSqlRelationalDelegate` class, which offers features
+specific for handling relational databases, such as a combo box editor for foreign key fields. To begin with, create
 ``bookdelegate.py`` and add the following imports to it:
 
 .. literalinclude:: bookdelegate.py
@@ -36,16 +34,14 @@ Python version
    :linenos:
    :lines: 10-17
 
-.. note:: The Python version loads the  ``QPixmap`` using
-   the absolute path of ``star.png`` in the local
-   filesystem.
+.. note:: The Python version loads the :class:`~PySide6.QtGui.QPixmap` using
+   the absolute path of ``star.png`` in the local file system.
 
 As the default functionality offered by the
 :class:`~PySide6.QtSql.QSqlRelationalDelegate` is not enough to present
 the books data, you must reimplement a few functions.
 For example, painting stars to represent the rating for
-each book in the table. Here is how the reimplemented
-code looks like:
+each book in the table. Here is how the reimplemented code looks:
 
 C++ version (bookdelegate)
 --------------------------
@@ -85,9 +81,9 @@ features:
 
 * Title for each column
 * SQL relation for the ``author_id`` and ``genre_id`` columns
-* Set a title to the window
+* Set a title for the window
 
-With these features, this is how your table will look like:
+With these features, this is how your table will look:
 
 .. image:: images/chapter2_books_with_relation.png
    :alt: Books table with SQL relation

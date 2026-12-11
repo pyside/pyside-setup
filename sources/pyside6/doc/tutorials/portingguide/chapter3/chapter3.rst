@@ -1,5 +1,5 @@
-Chapter 3: Port ``bookdwindow.cpp`` to ``bookwindow.py``
-*********************************************************
+Chapter 3: Port ``bookwindow.cpp`` to ``bookwindow.py``
+********************************************************
 
 After the bookdelegate, port the C++ code for the
 ``BookWindow`` class. It offers a QMainWindow, containing a
@@ -14,19 +14,17 @@ and add the following imports to it:
    :lines: 3-16
 
 .. note:: The imports include the ``BookDelegate`` you
-   ported earlier and the ``Ui_BookWindow``. The pyside-uic
-   tool generates the ``ui_bookwindow`` Python code based
+   ported earlier and the ``Ui_BookWindow``. The ``pyside6-uic`` tool generates the ``ui_bookwindow`` Python code based
    on the ``bookwindow.ui`` XML file.
 
-To generate this Python code, run the following command on the
-prompt:
+To generate this Python code, run the following command in a terminal:
 
 .. code-block:: bash
 
     pyside6-uic bookwindow.ui -o ui_bookwindow.py
 
 Try porting the remaining code now. To begin with, here is
-how both the versions of the constructor code looks:
+how both versions of the constructor code look:
 
 C++ version
 ------------
@@ -49,7 +47,7 @@ Python version
    ``Ui_BookWindow``, which is defined in the
    ``ui_bookwindow.py`` file that you generated earlier.
 
-Here is how the rest of the code looks like:
+Here is how the rest of the code looks:
 
 C++ version
 ------------
@@ -94,7 +92,7 @@ To add the ``star.png`` to a ``.qrc``, create a file called
 .. literalinclude:: books.qrc
    :linenos:
 
-This is a simple XML file defining a list all resources that
+This is a simple XML file defining a list of all resources that
 your application needs. In this case, it is the ``star.png``
 image only.
 
