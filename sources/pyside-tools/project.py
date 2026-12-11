@@ -93,7 +93,6 @@ class Project:
         self._qml_module_dir = self.project.project_file.parent
         for uri_dir in self._qml_project_data.import_name.split("."):
             self._qml_module_dir /= uri_dir
-        print(self._qml_module_dir)
         self._qml_dir_file = self._qml_module_dir / QMLDIR_FILE
 
         if not self.cl_options.quiet:
