@@ -34,7 +34,7 @@ PySide6.QtCore.Slot
 
     There is no equivalent of the Q_INVOKABLE macro of Qt
     since PySide6 slots can actually have return values.
-    If you need to create a invokable method that returns some value,
+    If you need to create an invokable method that returns some value,
     declare it as a slot, e.g.:
 
     ::

@@ -5,7 +5,7 @@ PySide6.QtCore.QEnum
 .. py:decorator:: QEnum
 
     This class decorator is equivalent to the `Q_ENUM` macro from Qt. The decorator
-    is used to register a Python Enum derived class to the meta-object system,
+    is used to register a Python Enum-derived class to the meta-object system,
     which is available via `QObject.staticMetaObject`. The enumerator must
     be in a :class:`QObject` derived class to be registered.
 

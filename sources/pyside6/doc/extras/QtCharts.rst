@@ -7,7 +7,7 @@ Users can easily create impressive charts by selecting one of the themes.
 Getting Started
 ^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
     ::
@@ -15,5 +15,5 @@ directive:
         from PySide6 import QtCharts
 
 .. note:: An instance of QApplication is required for the QML types as the
-   module depends on Qt's \l{Graphics View Framework} for rendering.
+   module depends on the Qt Graphics View Framework for rendering.
    QGuiApplication is not sufficient.

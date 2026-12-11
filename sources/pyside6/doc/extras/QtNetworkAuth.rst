@@ -10,7 +10,7 @@ This module focuses on `OAuth 2.0`_ and provides limited support for
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::

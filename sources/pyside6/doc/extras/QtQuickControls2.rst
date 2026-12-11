@@ -81,7 +81,7 @@ Delegate Controls
     +---------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------+
     |`RadioDelegate <https://doc.qt.io/qt-6/qml-qtquick-controls-radiodelegate.html>`_                              |Exclusive item delegate with a radio indicator that can be toggled on or off.|
     +---------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------+
-    |`SwipeDelegate <https://doc.qt.io/qt-6/qml-qtquick-controls-swipedelegate.html>`_                              |Swipable item delegate.                                                      |
+    |`SwipeDelegate <https://doc.qt.io/qt-6/qml-qtquick-controls-swipedelegate.html>`_                              |Swipeable item delegate.                                                      |
     +---------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------+
     |`SwitchDelegate <https://doc.qt.io/qt-6/qml-qtquick-controls-switchdelegate.html>`_                            |Item delegate with a switch indicator that can be toggled on or off.         |
     +---------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------+
@@ -187,7 +187,7 @@ Separator Controls
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::

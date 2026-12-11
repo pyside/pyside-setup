@@ -19,7 +19,7 @@ PySide6.QtQml.QmlElement
 
     Afterwards the class may be used in QML:
 
-    .. code-block:: python
+    .. code-block:: javascript
 
         import com.library.name 1.0
 

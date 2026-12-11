@@ -18,7 +18,7 @@ Typical usage:
 :class:`~PySide6.QtQuickWidgets.QQuickWidget` also manages resizing the view
 and the root item. By default, the
 :meth:`~PySide6.QtQuickWidgets.QQuickWidget.resizeMode` is set to
-``QQuickWidget.ResizeMode.SizeViewToRootObject`` ,
+``QQuickWidget.ResizeMode.SizeRootObjectToView`` ,
 which will load the component and resize it to fit the view. Alternatively,
 you can set
 :meth:`~PySide6.QtQuickWidgets.QQuickWidget.resizeMode` to

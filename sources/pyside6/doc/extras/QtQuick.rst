@@ -8,7 +8,7 @@ types for creating and animating visual components, receiving user input,
 creating data models and views and delayed object instantiation.
 
 The Qt Quick module provides both a `QML API`_ , which supplies QML types
-for creating user interfaces with the QML language, and a Python for extending
+for creating user interfaces with the QML language, and a Python API for extending
 QML applications with Python code.
 
 .. note:: A set of Qt Quick-based UI controls is also available to create user
@@ -21,7 +21,7 @@ to writing QML applications.
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::
