@@ -16,11 +16,26 @@ Here are a few distribution options that you can use:
 #. Freeze the application into a single binary file or directory.
 #. Provide a native installer (msi, dmg).
 
-If you consider option 3, starting with 6.4, we ship a tool called ``pyside6-deploy``
-that deploys your PySide6 application to all desktop platforms: Windows, Linux, and macOS. To learn
-more about how to use the tool, see :ref:`pyside6-deploy`. For Android deployment, see
-:ref:`pyside6-android-deploy`, and for iOS deployment, see :ref:`pyside6-ios-deploy`. You
-can also use other popular deployment tools:
+If you consider option 3, we recommend ``pyside6-deploy``. Starting with 6.4, we ship
+this tool with |project|. It is based on `Nuitka <https://nuitka.net/>`_, and it deploys your
+PySide6 application to all desktop platforms: Windows, Linux, and macOS. It is easier to use than
+the other tools, because it finds the Qt modules and plugins that your application needs and
+bundles only those.
+
+``pyside6-deploy`` is also different from the other tools in this page. It compiles your
+Python code to C code, as a C extension, and links it with ``libpython`` to make the native
+executable.
+The other tools are *freezers*. A freezer creates an executable that contains the
+Python interpreter and your application as ``.pyc`` files (Python bytecode), and the interpreter
+runs this bytecode when the application starts.
+
+For more information, see these pages:
+
+* :ref:`pyside6-deploy` for desktop platforms,
+* :ref:`pyside6-android-deploy` for Android,
+* :ref:`pyside6-ios-deploy` for iOS.
+
+You can also use other popular deployment tools:
 
 * `PyInstaller`_
 * `cx_Freeze`_
@@ -34,10 +49,8 @@ can also use other popular deployment tools:
 .. _py2app: https://py2app.readthedocs.io/en/latest/
 .. _briefcase: https://briefcase.readthedocs.io
 
-Although you can deploy a PySide6 application with these tools, we recommend that you use
-``pyside6-deploy``, because it is easier to use and produces the most optimized executable. Since
-|project| is a cross-platform framework, we focus on solutions for the three major platforms that
-Qt supports: Windows, Linux, and macOS.
+|project| is a cross-platform framework, so we focus on solutions for the three major platforms
+that Qt supports: Windows, Linux, and macOS.
 
 The following table summarizes the platform support for those packaging tools:
 
