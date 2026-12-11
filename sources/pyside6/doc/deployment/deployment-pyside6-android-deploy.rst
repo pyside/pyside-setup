@@ -11,9 +11,9 @@ options either from the command line or from ``pysidedeploy.spec``, ``pyside6-an
 configures the deployment to be initiated and invokes `buildozer`_, a tool used for packaging Python
 applications to Android.
 
-The final output is a `.apk` or a `.aab` file created within the project's source directory. The
-`mode` option specified under the :ref:`buildozer <buildozer_key>` key in ``pysidedeploy.spec``
-determines whether a `.apk` or a `.aab` is created.
+The final output is an ``.apk`` or an ``.aab`` file created within the project's source directory. The
+``mode`` option specified under the :ref:`buildozer <buildozer_key>` key in ``pysidedeploy.spec``
+determines whether an ``.apk`` or an ``.aab`` is created.
 
 .. note:: ``pyside6-android-deploy`` only works with a Unix (Linux or macOS) host at the moment.
 
@@ -26,7 +26,7 @@ determines whether a `.apk` or a `.aab` is created.
 Prerequisites
 =============
 
-Before using ``pyside6-android-deploy``, ensure that the following prerequisites are met:
+Before using ``pyside6-android-deploy``, make sure that the following prerequisites are met:
 
 .. _android_prerequisites:
 
@@ -57,7 +57,7 @@ The script will download the Android NDK and SDK packages required into your hom
 directory as a directory called ``.pyside6-android-deploy``. ``pyside6-android-deploy`` will
 automatically detect the NDK and SDK from this cache directory.
 
-If you want to try to download the NDK and SDK manually, you can do so from the following steps:
+If you want to download the NDK and SDK manually, follow these steps:
 
 1. Download the sdkmanager using the instructions provided in the `Android Studio
    documentation <https://developer.android.com/studio/command-line/sdkmanager>`_.
@@ -81,13 +81,13 @@ There are two ways to download the Qt for Python Android wheels:
 
 1. Download the wheels from the `Qt for Python downloads page`_.
 
-2. Use :ref:`qtpip` download the wheels with the following command:
+2. Use :ref:`qtpip` to download the wheels with the following command:
 
 .. code-block:: bash
 
     qtpip download PySide6 --android --arch aarch64
 
-for the `aarch64` architecture. The available architectures are `aarch64` and `x86_64`.
+for the ``aarch64`` architecture. The available architectures are ``aarch64`` and ``x86_64``.
 
 How to use it?
 ==============
@@ -101,10 +101,10 @@ To deploy the application, run the following command:
 
 .. code-block:: bash
 
-    pyside6-android-deploy --name "MyApp"
-        --wheel-pyside=path_to_downloaded_PySide_wheel
-        --wheel-shiboken=path_to_downloaded_Shiboken_wheel
-        --ndk-path=path_to_ndk
+    pyside6-android-deploy --name "MyApp" \
+        --wheel-pyside=path_to_downloaded_PySide_wheel \
+        --wheel-shiboken=path_to_downloaded_Shiboken_wheel \
+        --ndk-path=path_to_ndk \
         --sdk-path=path_to_sdk
 
 The ``--ndk-path`` and ``--sdk-path`` options are optional if you used the script provided in the
@@ -118,7 +118,7 @@ parameters of the deployment process. The command to deploy the application usin
 
     pyside6-android-deploy --config-file path_to_pysidedeploy.spec
 
-The `config-file` option is optional if you are running the command from the project directory
+The ``config-file`` option is optional if you are running the command from the project directory
 where ``pysidedeploy.spec`` is located.
 
 .. _pysideandroiddeploy:
@@ -149,8 +149,8 @@ The relevant parameters for ``pyside6-android-deploy`` are:
 **python**
   * ``python_path``: Path to the Python executable. It is recommended to run
     ``pyside6-android-deploy`` from a virtual environment as certain Python packages will be
-    installed onto the Python environment. However, note to keep the created virtual environment
-    outside the project directory so that ``pyside6-android-deploy`` does not try to package it
+    installed onto the Python environment. Keep the virtual environment
+    outside the project directory, so that ``pyside6-android-deploy`` does not try to package it
     as well.
   * ``android_packages``: The Python packages installed into the Python environment for deployment
     to work. By default, the Python packages `buildozer`_ and `Cython`_ are installed.
@@ -172,11 +172,11 @@ The relevant parameters for ``pyside6-android-deploy`` are:
 **android**
   * ``wheel_pyside``: Specifies the path to the PySide6 Android wheel for a specific target
     architecture.
-  * ``wheel_pyside``: Specifies the path to the Shiboken6 Android wheel for a specific target
+  * ``wheel_shiboken``: Specifies the path to the Shiboken6 Android wheel for a specific target
     architecture.
   * ``plugins``: Comma-separated list of all the Qt plugins used by the application. Just like the
     other configuration options in ``pysidedeploy.spec``, this option is also computed automatically
-    by ``pyside6-android-deploy``. However, if you want to to explicitly include certain Qt plugins,
+    by ``pyside6-android-deploy``. However, if you want to explicitly include certain Qt plugins,
     the plugin names can be appended to this list. To see all the plugins bundled with PySide6, see
     the `plugins` folder in the ``site-packages`` on your Python where PySide6 is installed. The
     plugin name corresponds to their folder name. This field can be confused with the ``plugins``
@@ -185,9 +185,9 @@ The relevant parameters for ``pyside6-android-deploy`` are:
 .. _buildozer_key:
 
 **buildozer**
-  * ``mode``: Specifies one of the two modes - `release` and `debug`, to run `buildozer`_. The
-    `release` mode creates an *aab* while the `debug` mode creates an apk. The default mode is
-    `debug`.
+  * ``mode``: Specifies one of the two modes, ``release`` or ``debug``, to run `buildozer`_. The
+    ``release`` mode creates an *aab* and the ``debug`` mode creates an *apk*. The default mode is
+    ``debug``.
   * ``recipe_dir``: Specifies the path to the directory containing `python-for-android`_ recipes.
     This option is automatically computed by ``pyside6-android-deploy`` during deployment. Without
     the :ref:`--keep-deployment-files <keep_deployment_files>` option of ``pyside6-android-deploy``,
@@ -261,7 +261,7 @@ Here are all the command line options of ``pyside6-android-deploy``:
 Cross-compile Qt for Python wheels for Android
 ==============================================
 
-The cross-compilation of Qt for Python wheel for a specific Android target architecture needs to be
+The cross-compilation of the Qt for Python wheels for a specific Android target architecture needs to be
 done only once per Qt version, irrespective of the number of applications you are deploying.
 Currently, cross-compiling Qt for Python wheels only works with a Unix (Linux or macOS) host.
 Follow these steps to cross-compile Qt for Python Android wheels.
@@ -270,32 +270,32 @@ The script does not build CPython. It downloads the official prebuilt CPython fo
 python.org and verifies it against a pinned SHA-256 checksum, so the host Python version does not
 have to match the Android target Python version. Any host Python from 3.10 to 3.14 can be used.
 
-#. `Download <qt_download_>`_ and install Qt version for which you would like to create Qt for Python
+#. `Download <qt_download_>`_ and install the Qt version for which you want to create Qt for Python
    wheels.
 
-#. Cloning the Qt for Python repository::
+#. Clone the Qt for Python repository::
 
     git clone https://code.qt.io/pyside/pyside-setup
 
-#. Check out the version that you want to build, for example 6.10. The version checked out has
-   to correspond to the Qt version downloaded in Step 1::
+#. Check out the version that you want to build, for example 6.12. The version that you check out has
+   to correspond to the Qt version that you downloaded in step 1::
 
-    cd pyside-setup && git checkout 6.10
+    cd pyside-setup && git checkout 6.12
 
-#. Installing the dependencies::
+#. Install the dependencies::
 
     pip install -r requirements.txt
     pip install -r tools/cross_compile_android/requirements.txt
 
-#. Run the cross-compilation Python script.::
+#. Run the cross-compilation Python script::
 
-    python tools/cross_compile_android/main.py --plat-name=aarch64 --qt-install-path=/opt/Qt/6.10.0
-    --auto-accept-license --skip-update
+    python tools/cross_compile_android/main.py --plat-name=aarch64 \
+        --qt-install-path=/opt/Qt/6.12.0 --auto-accept-license --skip-update
 
-   *--qt-install-path* refers to the path where Qt 6.10.0 is installed. *--auto-accept-license* and
+   *--qt-install-path* refers to the path where Qt 6.12.0 is installed. *--auto-accept-license* and
    *--skip-update* are required for downloading and installing Android NDK and SDK if not already
    specified through command line options or if they don't already exist in the
-   ``pyside6-android-deploy`` cache. Use --help to see all the other available options::
+   ``pyside6-android-deploy`` cache. Use *--help* to see all the other available options::
 
      python tools/cross_compile_android/main.py --help
 

@@ -13,7 +13,7 @@ PySide6/shiboken6 iOS wheel and the ``Python.xcframework``. You then build and s
 Xcode, and from there run it on the simulator or deploy it to a connected device. This split exists
 because signing and provisioning an iOS application requires Apple's own toolchain.
 
-The generated project is written to a ``deployment/<platform tag>/`` next to your entry point.
+The generated project is written to a ``deployment/<platform tag>/`` directory next to your entry point.
 Device and simulator builds therefore land in separate directories and do not overwrite each other.
 That directory contains ``main.mm``, ``Info.plist``, and ``<AppName>.xcodeproj``, and a ``_wheels/``
 cache of the unpacked wheels.
@@ -31,7 +31,7 @@ cache of the unpacked wheels.
 Prerequisites
 =============
 
-Before using ``pyside6-ios-deploy``, ensure that the following prerequisites are met:
+Before using ``pyside6-ios-deploy``, make sure that the following prerequisites are met:
 
 Xcode
 -----
@@ -82,8 +82,8 @@ Download Qt for Python iOS wheels
 ---------------------------------
 
 ``pyside6-ios-deploy`` needs a PySide6 wheel and a shiboken6 wheel built for iOS. These are not the
-desktop wheels from PyPI, and they cannot be installed with ``pip``, they are read directly from
-disk, and the tool unpacks them itself.
+desktop wheels from PyPI, and you cannot install them with ``pip``. The tool reads them directly from
+disk and unpacks them itself.
 
 An iOS PySide6 wheel embeds a complete Qt-for-iOS kit under ``PySide6/Qt/``, including the Qt
 frameworks, headers, ``.prl`` files, plugins, QML modules and ``qt.toolchain.cmake``. You therefore
@@ -138,8 +138,8 @@ argument:
 
 .. code-block:: bash
 
-    pyside6-ios-deploy /path/to/main.py --name "<AppName>"
-        --wheel-pyside=path_to_downloaded_PySide_wheel
+    pyside6-ios-deploy /path/to/main.py --name "<AppName>" \
+        --wheel-pyside=path_to_downloaded_PySide_wheel \
         --wheel-shiboken=path_to_downloaded_shiboken_wheel
 
 The path of your main Python entry point can be left out in two cases. If the current directory
@@ -409,12 +409,12 @@ have to match the Python version running on the device.
     cd pyside-setup && git checkout 6.12
 
 #. Install libclang. The cross-compilation first builds shiboken6 for the host Mac, and its
-   generator parses the Qt headers with libclang (supported versions: 16-22). If you don't have it,
+   generator parses the Qt headers with libclang (supported versions: 16-23). If you don't have it,
    download a prebuilt version from the Qt servers, extract it, and point the build to it::
 
     export LLVM_INSTALL_DIR=/path/to/libclang
 
-   See the `macOS build instructions`_ for the download link. CMake 3.22 or later is required as well.
+   See the `macOS build instructions`_ for the download link. CMake 3.25 or later is required as well.
 
 #. Install the dependencies::
 
