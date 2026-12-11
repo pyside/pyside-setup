@@ -347,7 +347,8 @@ def test_qenum_classes() -> str:
 
 def test_stream_helper() -> str:
     """First QDataStream reads in two threads make one helper."""
-    return run_type_state("testFirstStreamFromTwoThreads")
+    return run_unittest(TESTS_DIR / "pysidetest" / "type_state_freethreading_test_stream.py",
+                        "TypeStateStreamTest.testFirstStreamFromTwoThreads")
 
 
 def test_module_dir() -> str:

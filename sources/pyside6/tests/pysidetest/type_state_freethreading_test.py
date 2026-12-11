@@ -229,15 +229,6 @@ class TypeStateFreeThreadedTest(unittest.TestCase):
                           f"the QEnum registration broke\n{child_tail(proc.stderr)}")
 
     @unittest.skipUnless(HAS_HOOKS, "needs the failpoint hooks of a debug build")
-    def testFirstStreamFromTwoThreads(self):
-        '''First QDataStream reads in two threads make one helper.'''
-        proc = subprocess.run([sys.executable, __file__, "--stream-helper"],
-                              capture_output=True, text=True, timeout=60)
-        self.assertEqual(proc.returncode, 0,
-                         f"two stream helpers: rc {proc.returncode}\n{child_tail(proc.stderr)}")
-        self.assertIn("helpers 1 ", proc.stdout, f"two stream helpers\n{child_tail(proc.stderr)}")
-
-    @unittest.skipUnless(HAS_HOOKS, "needs the failpoint hooks of a debug build")
     def testDirDuringModuleExec(self):
         '''dir() of a module whose exec runs in another thread works.'''
         broken = "dir() met a module before its tables"
@@ -571,27 +562,6 @@ def _qenums(threads=16, each=1000):
         if own != [f"E{name}"] or enum is None or enum.A.value != made_value(name):
             wrong.append(("enum", name, own))
     print(f"wrong {len(wrong)} of {len(made)} {wrong[:3]}", flush=True)
-
-
-def _stream_helper():
-    from PySide6.QtCore import QByteArray, QDataStream, QIODevice
-    data = QByteArray()
-    QDataStream(data, QIODevice.OpenModeFlag.WriteOnly).writeQVariant({1, 2})
-
-    def read():
-        return QDataStream(data, QIODevice.OpenModeFlag.ReadOnly).readQVariant()
-
-    got = []
-    assert Shiboken.armFailpoint("stream-helper-before-publish")
-    reader = threading.Thread(target=lambda: got.append(read()))
-    reader.start()
-    assert wait_reached("stream-helper-before-publish")
-    got.append(read())                  # builds and publishes its helper
-    Shiboken.releaseFailpoint("stream-helper-before-publish")
-    reader.join()
-    gc.collect()
-    helpers = sum(1 for o in gc.get_objects() if getattr(o, "__name__", None) == "_safe_loads")
-    print(f"helpers {helpers} values {got}", flush=True)
 
 
 def _module_dir():
@@ -1031,9 +1001,6 @@ if __name__ == '__main__':
         sys.exit(0)
     if "--generic-enums" in sys.argv:
         _generic_enums()
-        sys.exit(0)
-    if "--stream-helper" in sys.argv:
-        _stream_helper()
         sys.exit(0)
 
     if "--durations" not in sys.argv:

@@ -218,6 +218,7 @@ if(SHIBOKEN_PYTHON_FREE_THREADED)
     PYSIDE_TEST(state_lock_test.py)
     PYSIDE_TEST(type_state_freethreading_test.py)
     PYSIDE_TEST(type_state_freethreading_test_module_exec.py)
+    PYSIDE_TEST(type_state_freethreading_test_stream.py)
     # Thread stress, close to a minute on a small machine; a debug build is slower
     math(EXPR stress_timeout "${CTEST_TESTING_TIMEOUT} * 3")
     if(CMAKE_BUILD_TYPE STREQUAL "Debug")
