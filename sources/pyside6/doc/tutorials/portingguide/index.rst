@@ -35,12 +35,12 @@ C++ vs Python
   of the class, and it can explicitly call base-class
   constructors in any order.
 * C++ uses the keyword, ``this``, to implicitly refer to
-  the current object. In python, you need to explicitly
+  the current object. In Python, you need to explicitly
   mention the current object as the first parameter
   to each instance method of the class; it is conventionally
   named ``self``.
 * And more importantly, forget about curly braces, {}, and
-  semi-colon, ;.
+  semicolon, ;.
 * Precede variable definitions with the ``global`` keyword,
   only if they need global scope.
 
@@ -74,15 +74,15 @@ accessing ``var``. For more information about this, see
    the easiest way is to try your idea in the interpreter.
    You could call the ``help()`` function in the
    interpreter on any built-in function or keyword in
-   Python. For example, a call to ``help(import)`` should
-   provide documentation about the ``import`` statement
+   Python. For example, a call to ``help("import")`` should
+   provide documentation about the ``import`` statement.
 
-Last but not the least, try out a few examples to
+Last but not least, try out a few examples to
 familiarize yourself with the Python coding style and
 follow the guidelines outlined in the
 `PEP8 - Style Guide <pep8_>`_.
 
-.. _pep8: https://www.python.org/dev/peps/pep-0008/#naming-conventions
+.. _pep8: https://peps.python.org/pep-0008/#naming-conventions
 
 .. code-block:: python
 
@@ -116,8 +116,8 @@ Here are a few important ones that you must be aware of:
 
 * **Qt Properties**: ``Q_PROPERTY`` macros are used in C++ to add a
   public member variable with getter and setter functions. Python's
-  alternative for this is the ``@property`` decorator before the
-  getter and setter function definitions.
+  alternative for this is the :deco:`~PySide6.QtCore.Property` decorator (or class)
+  with getter and setter functions.
 * **Qt Signals and Slots**: Qt offers a unique callback mechanism,
   where a signal is emitted to notify the occurrence of an event, so
   that slots connected to this signal can react to it. In C++,
@@ -125,14 +125,14 @@ Here are a few important ones that you must be aware of:
   ``public Q_SLOTS:`` and signals under ``Q_SIGNALS:``
   access specifier. You connect these two using one of the
   several variants of the QObject::connect() function. Python's
-  equivalent for this is the `@Slot`` decorator just before the
+  equivalent for this is the :deco:`~PySide6.QtCore.Slot` decorator just before the
   function definition. This is necessary to register the slots
-  with the QtMetaObject.
+  with the QMetaObject.
 * **QString, QVariant, and other types**
 
   - Qt for Python does not provide access to QString and
     QVariant. You must use Python's native types instead.
-  - QChar and QStringRef are represented as Python strings,
+  - QChar is represented as a Python string,
     and QStringList is converted to a list of strings.
   - QDate, QDateTime, QTime, and QUrl's __hash__() methods
     return a string representation so that identical dates
@@ -145,7 +145,7 @@ Here are a few important ones that you must be aware of:
 
 * **QByteArray**: A QByteArray is treated as a list of
   bytes without encoding. Python 3 uses
-  "bytes". QString is represented as an encoded human readable string,
+  "bytes". QString is represented as an encoded, human-readable string,
   which means it is a "str".
 
 Here is the improved version of the Hello World example,
@@ -163,14 +163,14 @@ demonstrating some of these differences:
    these two scenarios. It is ``__main__`` when the file is
    run directly, and the module's file name
    (``hello_world_ex`` in this case) when imported as a
-   module. In the later case, everything defined in the
+   module. In the latter case, everything defined in the
    module except the ``if`` block is available to the
    importing file.
 
 Notice that the QPushButton's ``clicked`` signal is
 connected to the ``magic`` function to randomly change the
-QLabel's ``text`` property. The `@Slot`` decorator marks
-the methods that are slots and informs the QtMetaObject about
+QLabel's ``text`` property. The :deco:`~PySide6.QtCore.Slot` decorator marks
+the methods that are slots and informs the QMetaObject about
 them.
 
 Porting a Qt C++ example
@@ -183,7 +183,7 @@ Python. The
 is a good starting point as it does not require you to write UI-specific code in
 Python, but can use its ``.ui`` file instead.
 
-The following chapters guides you through the porting process:
+The following chapters guide you through the porting process:
 
 .. toctree::
    :glob:
