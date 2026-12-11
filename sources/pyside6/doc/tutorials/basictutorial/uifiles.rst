@@ -20,7 +20,7 @@ be converted to Python or C++ code populating a widget instance at project build
 time by the `pyside6-uic`_ tool.
 
 To create a new Qt Design Form in *Qt Creator*, choose
-``File/New File Or Project`` and "Main Window" for template. Save it as
+``File > New File Or Project`` and the "Main Window" template. Save it as
 ``mainwindow.ui``. Add a :class:`~PySide6.QtWidgets.QPushButton` to the center of the
 centralwidget.
 
@@ -90,7 +90,7 @@ Option A: Generating a Python class
 
 The standard way to interact with a **UI file** is to generate a Python
 class from it. This is possible thanks to the ``pyside6-uic`` tool.
-To use this tool, you need to run the following command on a console::
+To use this tool, you need to run the following command in a terminal::
 
     pyside6-uic mainwindow.ui -o ui_mainwindow.py
 
@@ -99,7 +99,7 @@ which will be imported directly::
 
     from ui_mainwindow import Ui_MainWindow
 
-Now to use it, we should create a personalized class for our widget
+Now to use it, we should create a custom class for our widget
 to **setup** this generated design.
 
 To understand the idea, let's take a look at the whole code:
@@ -108,12 +108,11 @@ To understand the idea, let's take a look at the whole code:
 
     import sys
     from PySide6.QtWidgets import QApplication, QMainWindow
-    from PySide6.QtCore import QFile
     from ui_mainwindow import Ui_MainWindow
 
     class MainWindow(QMainWindow):
         def __init__(self):
-            super(MainWindow, self).__init__()
+            super().__init__()
             self.ui = Ui_MainWindow()
             self.ui.setupUi(self)
 
@@ -127,7 +126,7 @@ To understand the idea, let's take a look at the whole code:
 
 What is inside the *if* statement is already known from the previous
 examples, and our new basic class contains only two new lines
-that are in charge of loading the generated python class from the UI
+that are in charge of loading the generated Python class from the UI
 file:
 
 .. code-block:: python
@@ -182,7 +181,7 @@ and use it right away:
 .. code-block:: python
 
     ui_file = QFile("mainwindow.ui")
-    ui_file.open(QFile.ReadOnly)
+    ui_file.open(QIODevice.OpenModeFlag.ReadOnly)
 
     loader = QUiLoader()
     window = loader.load(ui_file)
@@ -203,7 +202,7 @@ The complete code of this example looks like this:
 
         ui_file_name = "mainwindow.ui"
         ui_file = QFile(ui_file_name)
-        if not ui_file.open(QIODevice.ReadOnly):
+        if not ui_file.open(QIODevice.OpenModeFlag.ReadOnly):
             print(f"Cannot open {ui_file_name}: {ui_file.errorString()}")
             sys.exit(-1)
         loader = QUiLoader()
@@ -216,8 +215,8 @@ The complete code of this example looks like this:
 
         sys.exit(app.exec())
 
-Then to execute it we just need to run the following on a
-command prompt:
+Then to execute it we just need to run the following in a
+terminal:
 
 .. code-block:: bash
 
@@ -225,10 +224,10 @@ command prompt:
 
 .. note::
 
-    ``QUiLoader`` uses ``connect()`` calls taking the function signatures as string
+    :class:`~PySide6.QtUiTools.QUiLoader` uses ``connect()`` calls taking the function signatures as string
     arguments for signal/slot connections.
     It is thus unable to handle Python types like ``str`` or ``list`` from
-    custom widgets written in Python since these types are internally mapped
+    custom widgets written in Python because these types are internally mapped
     to different C++ types.
 
 .. _designer_custom_widgets:
@@ -263,7 +262,7 @@ The code of the registration script looks as follows:
     # File: registerwigglywidget.py
     from wigglywidget import WigglyWidget
 
-    import QtDesigner
+    from PySide6.QtDesigner import QPyDesignerCustomWidgetCollection
 
 
     TOOLTIP = "A cool wiggly widget (Python)"
@@ -289,7 +288,7 @@ The code of the registration script looks as follows:
                                                            tool_tip=TOOLTIP, xml=DOM_XML)
 
 
-QPyDesignerCustomWidgetCollection provides an implementation of
+:class:`~PySide6.QtDesigner.QPyDesignerCustomWidgetCollection` provides an implementation of
 `QDesignerCustomWidgetCollectionInterface`_
 exposing custom widgets to *Qt Widgets Designer* with static convenience
 functions for registering types or adding instances of
@@ -298,7 +297,7 @@ functions for registering types or adding instances of
 The function
 :meth:`~PySide6.QtDesigner.QPyDesignerCustomWidgetCollection.registerCustomWidget`
 is used to register a widget type with *Qt Widgets Designer*. In the simple case, it
-can be used like ``QUiLoader.registerCustomWidget()``. It takes the custom widget
+can be used like :meth:`QUiLoader.registerCustomWidget() <PySide6.QtUiTools.QUiLoader.registerCustomWidget>`. It takes the custom widget
 type and some optional keyword arguments passing values that correspond to the
 getters of
 `QDesignerCustomWidgetInterface`_ :
@@ -307,7 +306,7 @@ When launching *Qt Widgets Designer* via its launcher ``pyside6-designer``,
 the custom widget should be visible in the widget box.
 
 For advanced usage, it is also possible to pass the function an implementation
-of the class QDesignerCustomWidgetInterface instead of the type to
+of the class :class:`~PySide6.QtDesigner.QDesignerCustomWidgetInterface` instead of the type to
 :meth:`addCustomWidget()<PySide6.QtDesigner.QPyDesignerCustomWidgetCollection.addCustomWidget>`.
 This is shown in the :ref:`example_designer_taskmenuextension`, where a custom context menu
 is registered for the custom widget. The example is a port of the
@@ -356,7 +355,7 @@ Troubleshooting the Qt Widgets Designer Plugin
 
 - The launcher ``pyside6-designer`` must be used. The standalone
   *Qt Widgets Designer* will not load the plugin.
-- The menu item **Help/About Plugin** brings up a dialog showing the plugins
+- The menu item **Help > About Plugin** brings up a dialog showing the plugins
   found and potential load error messages.
 - Check the console or Windows Debug view for further error messages.
 - Due to the buffering of output by Python, error messages may appear

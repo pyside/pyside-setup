@@ -85,5 +85,5 @@ Your table will look like this:
 
 .. image:: images/chapter1_books.png
 
-Try modifying the SQL statment in ``main.py`` to get data
+Try modifying the SQL statement in ``main.py`` to get data
 from the ``genres`` or ``authors`` table.

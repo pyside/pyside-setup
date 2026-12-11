@@ -7,7 +7,7 @@ Using ``.qrc`` Files (``pyside6-rcc``)
 The `Qt Resource System`_ is a mechanism for storing binary files
 in an application.
 
-The files will be embedded into the application and be acessible for the
+The files will be embedded into the application and be accessible to the
 :class:`~PySide6.QtCore.QFile` class and the constructors of the :class:`~PySide6.QtGui.QIcon`
 and :class:`~PySide6.QtGui.QPixmap` classes taking a file name by using a special file name
 starting with ``:/``.
@@ -19,8 +19,8 @@ In this tutorial you will learn how to load custom images as button icons.
 For inspiration, we will try to adapt the multimedia player example
 from Qt.
 
-As you can see on the following image, the :class:`~PySide6.QtWidgets.QPushButton` that are used
-for the media actions (play, pause, stop, and so on) are using the
+As you can see on the following image, the :class:`~PySide6.QtWidgets.QPushButton` objects that are used
+for the media actions (play, pause, stop, and so on) use the
 default icons meant for such actions.
 
 .. image:: player.png
@@ -34,9 +34,9 @@ but in case you don't want to design them, you can download and use them.
 .. image:: icons.png
    :alt: New Multimedia icons
 
-You can find more information about the ``rcc`` command, and ``.qrc`` file
-format, and the resource system in general in the `Qt Resource System`_
-site.
+You can find more information about the ``rcc`` command, the ``.qrc`` file
+format, and the resource system in general on the `Qt Resource System`_
+page.
 
 
 The ``.qrc`` file
@@ -44,7 +44,7 @@ The ``.qrc`` file
 
 Before running any command, add information about the resources to a ``.qrc``
 file.
-In the following example, notice how the resources are listed in ``icons.qrc``
+In the following example, notice how the resources are listed in ``icons.qrc``:
 
 ::
 
@@ -60,10 +60,10 @@ In the following example, notice how the resources are listed in ``icons.qrc``
 
 
 Generating a Python file
-=========================
+========================
 
 Now that the ``icons.qrc`` file is ready, use the ``pyside6-rcc`` tool to generate
-a Python class containing the binary information about the resources
+a Python class containing the binary information about the resources.
 
 To do this, we need to run::
 
@@ -76,10 +76,10 @@ To use the generated file, add the following import at the top of your main Pyth
 
     import rc_icons
 
-.. note:: The tool uses `Zstandard` as a compression algorithm, which at its default
+.. note:: The tool uses *Zstandard* as a compression algorithm, which at its default
           compression level (implementation-defined) may produce results that are
           not usable on other platforms. To ensure the files are usable on all
-          platforms, the compression level should be reduced or `zlib` should
+          platforms, the compression level should be reduced or *zlib* should
           be chosen as compression algorithm (see ``pyside6-rcc --help``).
 
 Changes in the code
@@ -134,7 +134,7 @@ look like this:
         file_menu = self.menuBar().addMenu("&File")
         icon = QIcon.fromTheme(QIcon.ThemeIcon.DocumentOpen)
         open_action = QAction(icon, "&Open...", self,
-                              shortcut=QKeySequence.Open, triggered=self.open)
+                              shortcut=QKeySequence.StandardKey.Open, triggered=self.open)
         file_menu.addAction(open_action)
         tool_bar.addAction(open_action)
         icon = QIcon.fromTheme(QIcon.ThemeIcon.ApplicationExit)
@@ -173,7 +173,7 @@ look like this:
 Executing the example
 =====================
 
-Run the application by calling ``python main.py`` to checkout the new icon-set:
+Run the application by calling ``python main.py`` to see the new icon set:
 
 .. image:: player-new.png
    :alt: New Multimedia Player Qt Example

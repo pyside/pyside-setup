@@ -82,14 +82,14 @@ Try running this to see if you get the following output:
 
 Now, if you look back at :doc:`chapter2 <../chapter2/chapter2>`,
 you'll notice that the ``bookdelegate.py`` loads the
-``star.png`` from the filesytem. Instead, you could add it
-to a ``qrc`` file, and load from it. The later approach is
-rececommended if your application is targeted for
+``star.png`` from the file system. Instead, you could add it
+to a ``qrc`` file, and load from it. The latter approach is
+recommended if your application is targeted for
 different platforms, as most of the popular platforms
-employ stricter file access policy these days.
+employ stricter file access policies these days.
 
 To add the ``star.png`` to a ``.qrc``, create a file called
-``books.qrc`` and the following XML content to it:
+``books.qrc`` and add the following XML content to it:
 
 .. literalinclude:: books.qrc
    :linenos:

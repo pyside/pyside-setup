@@ -14,7 +14,7 @@ Qt Linguist
 its related tools can be used to provide translations for applications.
 
 The :ref:`example_widgets_linguist` example illustrates this. The example is
-very simple, it has a menu and shows a list of programming languages with
+very simple: it has a menu and shows a list of programming languages with
 multiselection.
 
 Translation works by passing the message strings through function calls that
@@ -35,7 +35,7 @@ a plural form depending on a count:
     message = self.tr("%n language(s) selected", "", count)
 
 The translation workflow for the example is as follows:
-The translated messages are extracted using the ``lupdate`` tool,
+The translated messages are extracted using the ``pyside6-lupdate`` tool,
 producing XML-based ``.ts`` files:
 
 .. code-block:: bash
@@ -43,7 +43,7 @@ producing XML-based ``.ts`` files:
     pyside6-lupdate main.py -ts example_de.ts
 
 If ``example_de.ts`` already exists, it will be updated with the new
-messages added to the code in-between.
+messages added to the code in the meantime.
 
 If there are form files (``.ui``) and/or QML files (``.qml``) in the project,
 they should be passed to the ``pyside6-lupdate`` tool as well:
@@ -57,7 +57,7 @@ should **not** be passed.
 
 The ``lupdate`` mode of ``pyside6-project`` can also be used for this. It
 collects all source files and runs ``pyside6-lupdate`` when ``.ts`` file(s)
-are given in the ``pyproject.toml`` file:
+are listed in the ``pyproject.toml`` file:
 
 .. code-block:: bash
 
@@ -71,15 +71,15 @@ the files are converted to a binary form (``.qm`` files):
     pyside6-lrelease example_de.ts -qm example_de.qm
 
 ``pyside6-project`` will build the ``.qm`` file automatically when
-``.ts`` file(s) are given in the ``pyproject.toml`` file:
+``.ts`` file(s) are listed in the ``pyproject.toml`` file:
 
 .. code-block:: bash
 
     pyside6-project build .
 
-To avoid having to ship the ``.qm`` files, it is recommend
+To avoid having to ship the ``.qm`` files, it is recommended
 to put them into a Qt resource file along with icons and other
-applications resources (see :ref:`tutorial_qrcfiles`).
+application resources (see :ref:`tutorial_qrcfiles`).
 The resource file ``linguist.qrc`` provides the ``example_de.qm``
 under ``:/translations``:
 
@@ -95,7 +95,7 @@ At runtime, the translations need to be loaded using the :class:`~PySide6.QtCore
 
 .. code-block:: python
 
-    path = QLibraryInfo.location(QLibraryInfo.TranslationsPath)
+    path = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
     translator = QTranslator(app)
     if translator.load(QLocale.system(), 'qtbase', '_', path):
         app.installTranslator(translator)
@@ -105,7 +105,7 @@ At runtime, the translations need to be loaded using the :class:`~PySide6.QtCore
         app.installTranslator(translator)
 
 The code first loads the translations shipped for Qt and then
-the translations of the applications loaded from resources.
+the translations of the application, loaded from resources.
 
 The example can then be run in German:
 
@@ -122,13 +122,13 @@ The `GNU gettext`_ module
 can be used to provide translations for applications.
 
 The :ref:`example_widgets_gettext` example illustrates this. The example is
-very simple, it has a menu and shows a list of programming languages with
+very simple: it has a menu and shows a list of programming languages with
 multiselection.
 
 Translation works by passing the message strings through function calls that
 look up the translation. It is common to alias the main translation function
 to ``_``. There is a special translation function for sentences that contain
-a plural form depending on a count ("{0} items(s) selected"). It is commonly
+a plural form depending on a count ("{0} item(s) selected"). It is commonly
 aliased to ``ngettext``.
 
 Those functions are defined at the top:
@@ -176,7 +176,7 @@ a plural form depending on a count:
     message = ngettext("{0} language selected",
                        "{0} languages selected", count).format(count)
 
-The ``ngettext()`` function takes the singular form, plural form and the count.
+The ``ngettext()`` function takes the singular form, the plural form, and the count.
 The returned string still contains the formatting placeholder, so it needs
 to be passed through ``format()``.
 
@@ -196,7 +196,7 @@ appropriate values. It is then copied to the ``de_DE/LC_MESSAGES`` directory.
     cd locales/de_DE/LC_MESSAGES/
     cp ../../example.pot .
 
-Further adaptions need to be made to account for the German plural
+Further adaptations need to be made to account for the German plural
 form and encoding:
 
 .. code-block::

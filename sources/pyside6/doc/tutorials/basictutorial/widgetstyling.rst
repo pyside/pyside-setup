@@ -4,7 +4,7 @@
 Styling the Widgets Application
 ===============================
 
-Qt Widgets application use a default theme depending on the platform.
+Qt Widgets applications use a default theme depending on the platform.
 In some cases, there are system-wide configurations that modify the Qt theme,
 and applications are displayed differently.
 
@@ -20,7 +20,7 @@ to each component. As an example, look at the following simple snippet:
     if __name__ == "__main__":
         app = QApplication()
         w = QLabel("This is a placeholder text")
-        w.setAlignment(Qt.AlignCenter)
+        w.setAlignment(Qt.AlignmentFlag.AlignCenter)
         w.show()
         sys.exit(app.exec())
 
@@ -36,7 +36,7 @@ a CSS-like syntax (see `Qt Style Sheets Reference`_).
 
 A :class:`~PySide6.QtWidgets.QLabel` can be styled differently by setting some of its CSS
 properties, such as ``background-color`` and ``font-family``,
-so let's see how does the code look like with these changes:
+so let's see what the code looks like with these changes:
 
 .. code-block:: python
 
@@ -47,7 +47,7 @@ so let's see how does the code look like with these changes:
     if __name__ == "__main__":
         app = QApplication()
         w = QLabel("This is a placeholder text")
-        w.setAlignment(Qt.AlignCenter)
+        w.setAlignment(Qt.AlignmentFlag.AlignCenter)
         w.setStyleSheet("""
             background-color: #262626;
             color: #FFFFFF;
@@ -89,11 +89,11 @@ Qt Style Sheets
 
 .. warning::
 
-  Before starting modifying your application, keep in mind that you will be
+  Before you start modifying your application, keep in mind that you will be
   responsible for all the graphical details of the application.
-  Altering margins, and sizes might end up looking strange or incorrect, so you
+  Altering margins and sizes might end up looking strange or incorrect, so you
   need to be careful when altering the style.
-  It's recommended to create a full new Qt style to cover all the possible
+  It is recommended to create a complete new Qt style to cover all the possible
   corner cases.
 
 A ``qss`` file is quite similar to a CSS file, but you need to specify the Widget
@@ -108,13 +108,13 @@ component and optionally the name of the object::
     }
 
 The first style defines a ``background-color`` for all :class:`~PySide6.QtWidgets.QLabel`
-objects in your application, whereas the later one styles the ``title`` object only.
+objects in your application, whereas the latter one styles the ``title`` object only.
 
 .. note::
 
-  You can set object names with the `setObjectName(str)` function to any Qt
-  object, for example: for a `label = QLabel("Test")`, you can write
-  `label.setObjectName("title")`
+  You can set object names with the ``setObjectName(str)`` function to any Qt
+  object, for example: for a ``label = QLabel("Test")``, you can write
+  ``label.setObjectName("title")``.
 
 
 Once you have a ``qss`` file for your application, you can apply it by reading
@@ -138,13 +138,13 @@ Having a general ``qss`` file allows you to decouple the styling aspects of
 the code, without mixing it in the middle of the general functionality, and you
 can simply enable it or disable it.
 
-Look at this new example, with more widgets components:
+Look at this new example, with more widget components:
 
 .. literalinclude:: widgetstyling.py
    :linenos:
    :lines: 22-44
 
-This displays a two column widget, with a :class:`~PySide6.QtWidgets.QListWidget` on the left and
+This displays a two-column widget, with a :class:`~PySide6.QtWidgets.QListWidget` on the left and
 a :class:`~PySide6.QtWidgets.QLabel` and a :class:`~PySide6.QtWidgets.QPushButton` on the right.
 It looks like this when you run the code:
 
@@ -152,13 +152,13 @@ It looks like this when you run the code:
    :alt: Widget with no style
 
 If you add content to the previously described ``style.qss`` file, you can modify
-the look-n-feel of the previous example:
+the look and feel of the previous example:
 
 .. literalinclude:: style.qss
    :linenos:
 
-The style changes mainly the color of the different widgets, alter the
-alignment, and includes some spacing.
+The style mainly changes the color of the different widgets, alters the
+alignment, and adds some spacing.
 You can also use state-based styling on the QListWidget *items* for example, to
 style them differently depending on whether they are *selected* or not.
 
@@ -170,4 +170,4 @@ Try running the code to check its new look:
    :alt: Widget with style
 
 You have the freedom to tune your style sheets and provide a really nice
-look-n-feel to all your applications.
+look and feel to all your applications.

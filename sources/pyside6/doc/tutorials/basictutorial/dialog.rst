@@ -20,7 +20,7 @@ tutorial, but you can use this stub as is if you need to:
     class Form(QDialog):
 
         def __init__(self, parent=None):
-            super(Form, self).__init__(parent)
+            super().__init__(parent)
             self.setWindowTitle("My Form")
 
 
@@ -40,9 +40,9 @@ The only novelty here is the **class definition**.
 You can create any class that subclasses PySide6 widgets.
 In this case, we are subclassing :class:`~PySide6.QtWidgets.QDialog` to define a custom
 dialog, which we name as **Form**. We have also implemented the
-``init()`` method that calls the :class:`~PySide6.QtWidgets.QDialog`'s init method with the
+``__init__()`` method that calls the :class:`~PySide6.QtWidgets.QDialog` ``__init__()`` method with the
 parent widget, if any. Also, the new ``setWindowTitle()`` method
-just sets the title of the dialog window. In ``main()``, you can see
+just sets the title of the dialog window. In the ``__main__`` block, you can see
 that we are creating a *Form object* and showing it to the world.
 
 Create the Widgets
@@ -51,7 +51,7 @@ Create the Widgets
 We are going to create two widgets: a :class:`~PySide6.QtWidgets.QLineEdit` where users can
 enter their name, and a :class:`~PySide6.QtWidgets.QPushButton` that prints the contents of
 the :class:`~PySide6.QtWidgets.QLineEdit`.
-So, let's add the following code to the ``init()`` method of our Form:
+So, let's add the following code to the ``__init__()`` method of our Form:
 ::
 
     # Create widgets
@@ -66,7 +66,7 @@ Create a layout to organize the Widgets
 
 Qt comes with layout-support that helps you organize the widgets
 in your application. In this case, let's use :class:`~PySide6.QtWidgets.QVBoxLayout` to lay out
-the widgets vertically. Add the following code to the ``init()`` method,
+the widgets vertically. Add the following code to the ``__init__()`` method,
 after creating the widgets:
 ::
 
@@ -75,14 +75,14 @@ after creating the widgets:
     layout.addWidget(self.edit)
     layout.addWidget(self.button)
 
-So, we create the layout, add the widgets with ``addWidget()``.
+We create the layout and add the widgets with ``addWidget()``.
 
 Create the function to greet and connect the Button
 ---------------------------------------------------
 
 Finally, we just have to add a function to our custom **Form**
 and *connect* our button to it. Our function will be a part of
-the Form, so you have to add it after the ``init()`` function:
+the Form, so you have to add it after the ``__init__()`` function:
 ::
 
     # Greets the user
@@ -90,12 +90,12 @@ the Form, so you have to add it after the ``init()`` function:
         print(f"Hello {self.edit.text()}")
 
 Our function just prints the contents of the :class:`~PySide6.QtWidgets.QLineEdit` to the
-python console. We have access to the text by means of the
+Python console. We have access to the text by means of the
 :meth:`~PySide6.QtWidgets.QLineEdit.text` method.
 
 Now that we have everything, we just need to *connect* the
 :class:`~PySide6.QtWidgets.QPushButton` to the ``Form.greetings()`` method. To do so, add the
-following line to the ``init()`` method:
+following line to the ``__init__()`` method:
 ::
 
     # Add button signal to greetings slot
@@ -118,7 +118,7 @@ Here is the complete code for this tutorial:
     class Form(QDialog):
 
         def __init__(self, parent=None):
-            super(Form, self).__init__(parent)
+            super().__init__(parent)
             # Create widgets
             self.edit = QLineEdit("Write my name here")
             self.button = QPushButton("Show Greetings")
