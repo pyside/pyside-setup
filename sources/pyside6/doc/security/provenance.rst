@@ -4,22 +4,22 @@ Build Provenance and SBOMs
 ==========================
 
 This page explains where to find the source code, checksums, build information
-and Software Bills of Materials (SBOMs) for official |project| wheels. It also
-explains what these records cover when a wheel is included in an application.
-
-This page provides technical information. It does not say that a particular
-application complies with a license or law, and it is not legal advice. The
-records can help with software-supply-chain assessments, including work related
-to the EU Cyber Resilience Act (CRA), but they do not by themselves fulfill the
-requirements that apply to a product or organization.
+and Software Bills of Materials (SBOMs) for official |project| wheels. It applies
+to open source Qt for Python as well as to Qt for Python used under commercial
+licensing.
 
 .. important::
 
-   The official wheels contain the original Qt binaries and plugins from the
-   official Qt build, the same build that the *Qt Online Installer* ships for
-   that version. The |project| packaging process does not change the Qt
-   source code or those binaries. PySide6 and Shiboken6 are built separately by
-   Qt's CI system, Coin, from the matching |project| release sources.
+   Qt for Python is built on top of the Qt Framework. Official wheels contain
+   the original Qt binaries and plugins from the official Qt build, the same
+   build that the *Qt Online Installer* ships for that version. The |project|
+   packaging process does not change the Qt source code or those binaries.
+   PySide6 and Shiboken6 are built separately by Qt's CI system, Coin, from the
+   matching |project| release sources.
+
+   The distribution route does not change the purpose of these technical
+   records, but different licenses and terms apply depending on how Qt for
+   Python was obtained.
 
 Which Record Answers Which Question
 -----------------------------------
@@ -159,9 +159,10 @@ A dependency listed in a build SBOM is not necessarily a file shipped in the
 wheel. For example, the 6.12.1 wheel SBOMs list NumPy for the Shiboken runtime
 build and Clang for the Shiboken generator.
 
-``LicenseRef-Qt-Commercial`` in an SPDX expression identifies the commercial Qt
-licensing option. It does not mean that you have a commercial license. See
-`Qt Licensing`_ for the available options.
+``LicenseRef-Qt-Commercial`` in an SPDX expression identifies commercial Qt
+licensing as one of the applicable licensing options. Its presence does not
+grant a commercial license or establish that the software was obtained under
+commercial licensing. See `Qt Licensing`_ for the available options.
 
 .. _provenance-bundled:
 

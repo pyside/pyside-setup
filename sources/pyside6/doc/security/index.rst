@@ -3,9 +3,6 @@
 Security Considerations
 =======================
 
-This page lists some topics relevant in the context of the upcoming
-`CRA`_ regulation in the EU.
-
 For the source revisions, build records and SBOMs of the official wheels, see
 :ref:`Build-Provenance-And-SBOM`.
 
@@ -28,10 +25,10 @@ section on :ref:`deployment-guides`, where you can find how to do this using
 The Python Interpreter
 ----------------------
 
-The `CRA`_ does not include the Python interpreter, since that would be
-`very problematic`_\, but there is an exception for non-commercial
-Open Source software. Because of that, the security scope of Qt for Python
-as an offering does not include the interpreter the applications are using.
+Qt for Python does not include the Python interpreter used by an application.
+The interpreter is a separate component with its own source, updates and
+security considerations. When distributing an application, assess and document
+the interpreter as a separate dependency rather than as part of Qt for Python.
 
 Security-relevant Topics in Qt for Python
 -----------------------------------------
@@ -83,5 +80,3 @@ Security in Qt
 * :ref:`overviews_untrusted-data`
 
 .. _`Shiboken.VoidPtr`: https://doc.qt.io/qtforpython-6/shiboken6_generator/shibokenmodule.html#Shiboken.VoidPtr
-.. _`CRA`: https://www.qt.io/cyber-resilience-act
-.. _`very problematic`: https://pyfound.blogspot.com/2023/04/the-eus-proposed-cra-law-may-have.html
