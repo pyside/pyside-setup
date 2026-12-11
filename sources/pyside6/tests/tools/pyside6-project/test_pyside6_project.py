@@ -7,10 +7,12 @@ import difflib
 import importlib
 import io
 import os
+import runpy
 import shutil
 import sys
 import tempfile
 import unittest
+from argparse import ArgumentParser
 from pathlib import Path
 from unittest import TestCase
 from unittest import mock
@@ -37,6 +39,14 @@ def file_diff(expected_file: Path, actual_file: Path) -> str:
     ))
 
 
+class _ParsedArgs(Exception):
+    """Carries the Namespace built by the command line parser of project.py."""
+
+    def __init__(self, namespace):
+        super().__init__()
+        self.namespace = namespace
+
+
 class PySide6ProjectTestBase(TestCase):
     # If a project name is specified, on each the test, the project folder will be copy to the
     # temp dir and the current dir will be changed to the project folder
@@ -58,6 +68,37 @@ class PySide6ProjectTestBase(TestCase):
         if cls.project_name:
             cls.temp_project = Path(cls.temp_dir / cls.project_name).resolve()
         os.chdir(cls.temp_dir)
+
+    @classmethod
+    def parse_project_args(cls, argv: list[str]):
+        """Run the real command line parser of project.py (defined under
+        __main__) on argv and return the resulting Namespace."""
+        original_parse_args = ArgumentParser.parse_args
+
+        def parse_args(parser, *args, **kwargs):
+            raise _ParsedArgs(original_parse_args(parser, *args, **kwargs))
+
+        with patch.object(sys, "argv", ["pyside6-project", *argv]), \
+                patch.object(ArgumentParser, "parse_args", parse_args):
+            try:
+                runpy.run_path(cls.project.__file__, run_name="__main__")
+            except _ParsedArgs as parsed:
+                return parsed.namespace
+        raise AssertionError("project.py did not parse any arguments")
+
+    def run_main(self, mode: str, project_dir: str | None = None,
+                 project_path: str | Path | None = None, legacy_pyproject: bool = False):
+        """Call project.main() with the Namespace the real parser builds for
+        the given sub command line."""
+        argv = [mode]
+        if mode.startswith("new-"):
+            if legacy_pyproject:
+                argv.append("--legacy-pyproject")
+            if project_dir:
+                argv.append(project_dir)
+        elif project_path:
+            argv.append(os.fspath(project_path))
+        return self.project.main(self.parse_project_args(argv))
 
     def setUp(self):
         super().setUp()
@@ -90,7 +131,7 @@ class TestPySide6ProjectDesignStudio(PySide6ProjectTestBase):
         pyproject_path = Path("Python") / "Drumpad.pyproject"
         self.assertFalse(compiled_resources_path.exists())
         self.assertTrue(pyproject_path.exists())
-        self.project.main(mode="build", project_path=pyproject_path)
+        self.run_main(mode="build", project_path=pyproject_path)
 
         self.assertTrue(compiled_resources_path.exists())
         self.assertFalse(requires_rebuild([resources_path], compiled_resources_path))
@@ -101,7 +142,7 @@ class TestPySide6ProjectDesignStudio(PySide6ProjectTestBase):
 
         self.assertTrue(requires_rebuild([resources_path], compiled_resources_path))
 
-        self.project.main(mode="build", project_path=pyproject_path)
+        self.run_main(mode="build", project_path=pyproject_path)
 
         self.assertFalse(requires_rebuild([resources_path], compiled_resources_path))
 
@@ -109,7 +150,7 @@ class TestPySide6ProjectDesignStudio(PySide6ProjectTestBase):
         list((Path("Resources").glob("*.txt")))[0].touch()
         self.assertTrue(requires_rebuild([resources_path], compiled_resources_path))
 
-        self.project.main(mode="clean", project_path=pyproject_path)
+        self.run_main(mode="clean", project_path=pyproject_path)
 
         self.assertFalse(compiled_resources_path.exists())
 
@@ -121,8 +162,8 @@ class TestPySide6ProjectDesignStudio(PySide6ProjectTestBase):
 
         with self.assertRaises(SystemExit) as context:
             with patch("builtins.input", return_value="y"):
-                self.project.main(mode="migrate-pyproject",
-                                  project_path=existing_pyproject.as_posix())
+                self.run_main(mode="migrate-pyproject",
+                              project_path=existing_pyproject.as_posix())
 
         self.assertEqual(0, context.exception.code)
         generated_pyproject_toml = Path("Python") / "pyproject.toml"
@@ -135,7 +176,7 @@ class TestPySide6ProjectNew(PySide6ProjectTestBase):
     def testNewUi(self):
         test_project_path = self.temp_dir / "NewUiProject"
         with self.assertRaises(SystemExit) as context:
-            self.project.main(mode="new-ui", project_dir=test_project_path.as_posix())
+            self.run_main(mode="new-ui", project_dir=test_project_path.as_posix())
 
         self.assertTrue((test_project_path / "pyproject.toml").exists())
         self.assertTrue((test_project_path / "mainwindow.ui").exists())
@@ -147,14 +188,14 @@ class TestPySide6ProjectNew(PySide6ProjectTestBase):
         # Create a project twice to ensure that an error is raised
         project_name = "TestProject"
         with self.assertRaises(SystemExit) as context:
-            self.project.main(mode="new-ui", project_dir=project_name)
+            self.run_main(mode="new-ui", project_dir=project_name)
 
         self.assertEqual(0, context.exception.code)
 
         error_message = io.StringIO()
         with self.assertRaises(SystemExit) as context:
             with contextlib.redirect_stderr(error_message):
-                self.project.main(mode="new-ui", project_dir=project_name)
+                self.run_main(mode="new-ui", project_dir=project_name)
 
         self.assertEqual(1, context.exception.code)
         self.assertTrue(f"Can not create project at {project_name}: directory is not empty." in
@@ -162,11 +203,15 @@ class TestPySide6ProjectNew(PySide6ProjectTestBase):
         shutil.rmtree(self.temp_dir / "TestProject")
 
     def testRaiseErrorOnInvalidProjectName(self):
-        # Create a project with an empty project name
+        # The characters in "asdf/?^%$#@!" are valid in a POSIX path, so use a path which
+        # can not be created on any platform: a directory below an existing file
+        blocking_file = Path("blocking_file")
+        blocking_file.touch()
         error_message = io.StringIO()
         with self.assertRaises(SystemExit) as context:
             with contextlib.redirect_stderr(error_message):
-                self.project.main(mode="new-ui", project_dir="asdf/?^%$#@!")
+                self.run_main(mode="new-ui", project_dir="blocking_file/project")
+        blocking_file.unlink()
 
         self.assertEqual(1, context.exception.code)
         self.assertTrue("Invalid project name" in error_message.getvalue())
@@ -175,7 +220,7 @@ class TestPySide6ProjectNew(PySide6ProjectTestBase):
         test_project_path = Path("QuickProject")
 
         with self.assertRaises(SystemExit) as context:
-            self.project.main(mode="new-quick", project_dir=str(test_project_path))
+            self.run_main(mode="new-quick", project_dir=str(test_project_path))
 
         self.assertTrue((test_project_path / "pyproject.toml").exists())
         self.assertTrue((test_project_path / "main.qml").exists())
@@ -186,7 +231,7 @@ class TestPySide6ProjectNew(PySide6ProjectTestBase):
     def testNewWidget(self):
         project_dir = self.temp_dir / "inner_folder" / "another_folder" / "WidgetProject"
         with self.assertRaises(SystemExit) as context:
-            self.project.main(mode="new-widget", project_dir=project_dir.as_posix())
+            self.run_main(mode="new-widget", project_dir=project_dir.as_posix())
         self.assertTrue((project_dir / "pyproject.toml").exists())
         self.assertTrue((project_dir / "main.py").exists())
         self.assertEqual(0, context.exception.code)
@@ -196,7 +241,7 @@ class TestPySide6ProjectNew(PySide6ProjectTestBase):
         mode = "new-widget"
         error_message = io.StringIO()
         with self.assertRaises(SystemExit) as context, contextlib.redirect_stderr(error_message):
-            self.project.main(mode=mode)
+            self.run_main(mode=mode)
         self.assertEqual(context.exception.code, 1)
         expected_msg = f"Error creating new project: {mode} requires a directory name or path"
         self.assertTrue(expected_msg in error_message.getvalue())
@@ -205,7 +250,7 @@ class TestPySide6ProjectNew(PySide6ProjectTestBase):
         project_path = Path("TestPyProjectJSON")
         mode = "new-widget"
         with self.assertRaises(SystemExit) as context:
-            self.project.main(mode=mode, project_dir=project_path.as_posix(), legacy_pyproject=True)
+            self.run_main(mode=mode, project_dir=project_path.as_posix(), legacy_pyproject=True)
         self.assertEqual(0, context.exception.code)
         self.assertTrue((project_path / "main.py").exists())
         self.assertTrue((project_path / f"{project_path.name}.pyproject").exists())
@@ -223,7 +268,7 @@ class TestPySide6ProjectRun(PySide6ProjectTestBase):
         error_message = io.StringIO()
         with self.assertRaises(SystemExit) as context:
             with contextlib.redirect_stderr(error_message):
-                self.project.main(mode="run")
+                self.run_main(mode="run")
 
         os.chdir(self.temp_dir)
         shutil.rmtree(project_folder)
@@ -236,7 +281,7 @@ class TestPySide6ProjectRun(PySide6ProjectTestBase):
         # environment variable to avoid starting the Qt event loop
         os.environ["PYSIDE_TESTING"] = "1"
         with self.assertRaises(SystemExit) as context:
-            self.project.main(mode="run")
+            self.run_main(mode="run")
         os.environ.pop("PYSIDE_TESTING")
         self.assertEqual(0, context.exception.code)
 
@@ -259,7 +304,7 @@ class TestPySide6ProjectExampleProject(PySide6ProjectTestBase):
             expected_subproject_pyproject_toml.parent / "expected_subproject_pyproject.toml")
 
         with self.assertRaises(SystemExit) as context:
-            self.project.main(mode="migrate-pyproject")
+            self.run_main(mode="migrate-pyproject")
 
         self.assertEqual(0, context.exception.code)
 
@@ -285,8 +330,8 @@ class TestPySide6ProjectExampleProject(PySide6ProjectTestBase):
 
         with self.assertRaises(SystemExit) as context:
             with patch("builtins.input", return_value="y"):
-                self.project.main(mode="migrate-pyproject",
-                                  project_path=existing_pyproject.as_posix())
+                self.run_main(mode="migrate-pyproject",
+                              project_path=existing_pyproject.as_posix())
 
         self.assertEqual(0, context.exception.code)
 
@@ -311,7 +356,7 @@ class TestPySide6ProjectExistingPyProjectToml(PySide6ProjectTestBase):
     def testMigratePyProjectToTomlAlreadyExistingTomlFile(self):
         with self.assertRaises(SystemExit) as context:
             with patch("builtins.input", return_value="y"):
-                self.project.main(mode="migrate-pyproject")
+                self.run_main(mode="migrate-pyproject")
 
         self.assertEqual(0, context.exception.code)
         diff = file_diff(Path("expected_pyproject.toml"),
@@ -335,7 +380,7 @@ class TestPySide6ProjectInvalidPyProjectToml(PySide6ProjectTestBase):
         error_message = io.StringIO()
         with contextlib.redirect_stderr(error_message):
             with self.assertRaises(SystemExit) as context:
-                self.project.main(mode="run", project_path=pyproject_toml.as_posix())
+                self.run_main(mode="run", project_path=pyproject_toml.as_posix())
 
         self.assertEqual(1, context.exception.code)
         self.assertTrue("Invalid project file" in error_message.getvalue())
@@ -354,7 +399,7 @@ class TestPySide6ProjectInvalidPyProjectToml(PySide6ProjectTestBase):
 
         # Ensure that the project can still be run specifying a valid *.pyproject JSON file
         with self.assertRaises(SystemExit) as context:
-            self.project.main(mode="run", project_path=valid_pyproject.as_posix())
+            self.run_main(mode="run", project_path=valid_pyproject.as_posix())
 
         self.assertEqual(0, context.exception.code)
         self.assertTrue(Path("main.py").exists())
@@ -365,7 +410,7 @@ class TestPySide6ProjectInvalidPyProjectToml(PySide6ProjectTestBase):
         error_message = io.StringIO()
         with contextlib.redirect_stderr(error_message):
             with self.assertRaises(SystemExit) as context:
-                self.project.main(mode="run")
+                self.run_main(mode="run")
         self.assertEqual(1, context.exception.code)
         self.assertTrue("Multiple project files found" in error_message.getvalue())
 
@@ -406,7 +451,7 @@ class TestPySide6ProjectInvalidPyProjectToml(PySide6ProjectTestBase):
         with contextlib.redirect_stderr(error_message):
             with self.assertRaises(SystemExit) as context:
                 with patch("builtins.input", return_value="y"):
-                    self.project.main(mode="migrate-pyproject")
+                    self.run_main(mode="migrate-pyproject")
 
         self.assertEqual(1, context.exception.code)
         self.assertTrue("Invalid project file" in error_message.getvalue())
@@ -420,8 +465,8 @@ class TestPySide6ProjectInvalidPyProjectToml(PySide6ProjectTestBase):
         error_message = io.StringIO()
         with contextlib.redirect_stderr(error_message):
             with self.assertRaises(SystemExit) as context:
-                self.project.main(mode="migrate-pyproject",
-                                  project_path=existing_invalid_pyproject_toml)
+                self.run_main(mode="migrate-pyproject",
+                              project_path=existing_invalid_pyproject_toml)
 
         self.assertEqual(1, context.exception.code)
         self.assertTrue("Cannot migrate non \"*.pyproject\" file" in error_message.getvalue())
@@ -437,7 +482,7 @@ def testRunInvalidPyProjectToml(self):
     self.assertFalse(Path("invalid_pyproject.pyproject").exists())
 
     with self.assertRaises(SystemExit) as context:
-        self.project.main(mode="run")
+        self.run_main(mode="run")
 
     self.assertEqual(0, context.exception.code)
     self.assertEqual(Path("valid_pyproject.pyproject").resolve(),
@@ -451,7 +496,7 @@ class TestPySide6ProjectMultiplePyProject(PySide6ProjectTestBase):
         # Ensure that the pyproject.toml is not created if the user cancels the operation
         with self.assertRaises(SystemExit) as context:
             with patch("builtins.input", return_value="n"):
-                self.project.main(mode="migrate-pyproject")
+                self.run_main(mode="migrate-pyproject")
 
         self.assertEqual(0, context.exception.code)
         self.assertFalse(Path("pyproject.toml").exists())
@@ -462,7 +507,7 @@ class TestPySide6ProjectMultiplePyProject(PySide6ProjectTestBase):
 
         with self.assertRaises(SystemExit) as context:
             with patch("builtins.input", return_value="y"):
-                self.project.main(mode="migrate-pyproject")
+                self.run_main(mode="migrate-pyproject")
 
         self.assertEqual(0, context.exception.code)
         self.assertTrue(generated_pyproject_toml.exists())
