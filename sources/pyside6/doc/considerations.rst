@@ -9,15 +9,15 @@ API Changes
 One of the goals of |pymodname| is to be API compatible with PyQt,
 with certain exceptions.
 
-The latest considerations and known issues will be also reported
+The latest considerations and known issues will also be reported
 in the :ref:`developer-notes`.
 
 __hash__() function return value
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The hash value returned for the classes :class:`PySide6.QtCore.QDate`,
-:class:`PySide6.QtCore.QDateTime`, :class:`PySide6.QtCore.QTime`, :class:`PySide6.QtCore.QUrl`
-will be based on their string representations, thus objects with the same value will produce the
+:class:`PySide6.QtCore.QDateTime`, :class:`PySide6.QtCore.QTime`, and :class:`PySide6.QtCore.QUrl`
+is based on their string representations, so objects with the same value produce the
 same hash.
 
 
@@ -34,7 +34,7 @@ The following methods had their return types modified this way:
 * ``fixup(string): string``
 * ``validate(string, int): [QValidator.State, string, int]``
 
-**Classes:** QDoubleValidator, QIntValidator, QRegExpValidator
+**Classes:** QDoubleValidator and QIntValidator
 
 * ``validate(string, int): [QValidator.State, string, int]``
 
@@ -52,13 +52,9 @@ a tuple.
 * ``getOpenFileNames(QWidget parent=None, str caption=None, str dir=None, str filter=None, QFileDialog.Options options=0): [list(string), filter]``
 * ``getSaveFileName(QWidget parent=None, str caption=None, str dir=None, str filter=None, QFileDialog.Options options=0): [string, filter]``
 
-**Class:** QWebPage
-
-* ``javaScriptPrompt(QWebFrame, string, string): [bool, string]``
-
 **Classes:** QFontMetrics and QFontMetricsF
 
-They had two new methods added. Both take a string of one character and convert to a QChar
+They had two new methods added. Both take a string of one character and convert it to a QChar
 (to call the C++ counterpart):
 
 * ``widthChar(string)``
@@ -116,7 +112,7 @@ For testing purposes, you can also get rid of the application by calling::
 
     qApp.shutdown()
 
-As for 5.14.2, this is currently an experimental feature that is not fully tested.
+As of 5.14.2, this is currently an experimental feature that is not fully tested.
 
 
 Embedding status
@@ -125,14 +121,14 @@ Embedding status
 In embedded mode, application objects that are pre-created in C++ don't have a Python wrapper.
 The ``qApp`` variable is created together with a wrapped application.
 Therefore, ``qApp`` does not exist in that embedded mode.
-Please note that you always can use ``QtWidgets.QApplication.instance()`` instead.
+Please note that you can always use ``QtWidgets.QApplication.instance()`` instead.
 
 
 Abandoned Alternative
 +++++++++++++++++++++
 
-We also tried an alternative implementation with a ``qApp()`` function that was more *pythonic*
-and problem free, but many people liked the ``qApp`` macro better for its brevity, so here it is.
+We also tried an alternative implementation with a ``qApp()`` function that was more *Pythonic*
+and problem-free, but many people liked the ``qApp`` macro better for its brevity, so here it is.
 
 
 Rich Comparison
@@ -140,19 +136,19 @@ Rich Comparison
 
 There was a long-standing bug in the ``tp_richcompare`` implementation of PySide classes.
 
-* When a class did not implement it, the default implementation of ``object`` is used.
+* When a class did not implement it, the default implementation of ``object`` was used.
   This implements ``==`` and ``!=`` like the ``is`` operator.
 
 * When a class implements only a single function like ``<``, then the default implementation
   was disabled, and expressions like ``obj in sequence`` failed with ``NotImplemented``.
 
-This oversight was fixed in version 5.15.1 .
+This oversight was fixed in version 5.15.1.
 
 
 Features
 --------
 
-In |project|, we begin for the first time to support a more pythonic user interface.
+In |project|, we begin for the first time to support a more Pythonic user interface.
 With a special import statement, you can switch on features which replace certain aspects of
 the Python interpreter. This is done by an import statement right after the PySide6 import.
 
@@ -166,7 +162,7 @@ With the statement:
     from __feature__ import snake_case
 
 all methods in the current module are switched from ``camelCase`` to ``snake_case``.
-A single upper case letter is replaced by an underscore and the lower case letter.
+A single uppercase letter is replaced by an underscore and the lowercase letter.
 
 true_property
 ~~~~~~~~~~~~~
@@ -179,7 +175,7 @@ With the statement:
 
 all getter and setter functions which are marked as a property in the Qt6 docs
 are replaced by Python property objects. Properties are also listed as such
-in the according QMetaObject of a class.
+in the corresponding QMetaObject of a class.
 
 Example for both features
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -197,31 +193,18 @@ With the above features selected, this reads:
     self.table.horizontal_header().section_resize_mode = QHeaderView.Stretch
 
 Additionally, properties can also be declared directly in Shiboken for
-non Qt-libraries, see :ref:`property-declare <shiboken6:property-declare>`.
+non-Qt libraries, see :ref:`property-declare <shiboken6:property-declare>`.
 
 More about features
 ~~~~~~~~~~~~~~~~~~~
 
-Detailed info about features can be found here: :ref:`feature-why`
+You can find detailed information about features here: :ref:`feature-why`
 
 Tools
 ~~~~~
 
-|project| ships some Qt tools:
-
-* ``pyside6-rcc``: Qt Resource Compiler. This is a command line tool
-  that compiles ``.qrc`` files containing binary data, for example images,
-  into executable Python code (see :ref:`tutorial_qrcfiles`).
-* ``pyside6-uic``: Qt User Interface Compiler. This is a command line tool
-  that compiles ``.ui`` files containing designs of Qt Widget-based forms
-  into executable Python code (see :ref:`tutorial_uifiles`).
-* ``pyside6-assistant``: Qt Help Viewer. This is a graphical tool that can
-  be used to view Qt documentation from Qt Compressed Help files (``.qhc``).
-  Currently, only the binary without documentation sets is shipped to reduce the
-  wheel size. For building the documentation, see :ref:`building_documentation`.
-* ``pyside6-designer``: Qt User Interface Designer. This is a graphical tool
-  to create designs of Qt Widget-based forms and use custom widgets
-  (see :ref:`tutorial_uifiles`, :ref:`designer_custom_widgets`).
+|project| ships Qt tools, for example ``pyside6-uic`` and ``pyside6-rcc``.
+For the complete list, see :ref:`package_tools`.
 
 
 .. _NewEnumSystem:
@@ -234,40 +217,40 @@ New integer flag handling in 6.13
 
 In CPython 3.15, the handling of negative integer flag values changed after
 `GH-107538`_. When passing something like ``-1`` (meaning all bits set),
-CPython changes the value to the inverse of all existing flags. This means,
+CPython changes the value to the inverse of all existing flags. This means that
 values like ``QDir::NoFilter``, which were previously passed as ``-1``, can no
 longer be represented and are converted to their unsigned equivalent
 ``0xFFFFFFFF``.
 
-The Motivation to use new Enums (6.4)
+The Motivation to Use New Enums (6.4)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-For a long time, there were just the Shiboken enums, which were modelled as exact as possible
+For a long time, there were just the Shiboken enums, which were modelled as exactly as possible
 after the existing enums in Qt. These enums are small classes which also inherit from
 int.
 
 Meanwhile, Python enums have been developed over the years. They have become a natural
 part of modern Python. The implementation is perfectly modelled after the needs of Python
-users. It is therefore just consequent to stop having two different enum implementations
+users. It is therefore logical to stop having two different enum implementations
 in the same application and instead to use the new Python implementation everywhere.
 
 
 Existing Work
 ~~~~~~~~~~~~~
 
-The new enums beginning with PySide 6.3, replace the Shiboken enums
+The new enums, beginning with PySide 6.3, replace the Shiboken enums
 with Python variants, which harmonize the builtin enums with the already existing
 ``QEnum`` "macro" shown in the :ref:`QEnum` section.
 
 
-Enums behavior in PySide
-~~~~~~~~~~~~~~~~~~~~~~~~
+Enum Behavior in PySide
+~~~~~~~~~~~~~~~~~~~~~~~
 
 In ``PySide 6.3`` there was a double implementation of old and new enums, where the
 default was old enums.
-The new approach to enum is the default in ``PySide 6.4`` and becomes mandatory
+The new approach to enums is the default in ``PySide 6.4`` and becomes mandatory
 in ``PySide 6.6``. There exists the environment variable ``PYSIDE6_OPTION_PYTHON_ENUM``
-with the default value of "1". There can also variations be selected by specifying
+with the default value of "1". You can also select variations by specifying
 different flags, but the value of "0" (switching off) is no longer supported.
 
 The still available options for switching some enum features off can be found in the
@@ -278,7 +261,7 @@ The Differences between old and new Enums
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Python enums and Shiboken enums are more or less compatible with each other.
-Tiny differences are in restrictions:
+There are small differences in the restrictions:
 
 * Python enums cannot inherit from each other, whereas Shiboken enums can
 * Python enums don't allow undefined values, Shiboken enums do
@@ -287,7 +270,7 @@ Tiny differences are in restrictions:
 
 More visible are the differences between flags, as shown in the following:
 
-The Shiboken flag constructor example has been in PySide prior to 6.3:
+This is the Shiboken flag constructor example from PySide before 6.3:
 
 ::
 
@@ -302,7 +285,7 @@ with enum shortcuts like
     Qt.AlignTop  = Qt.AlignmentFlag.AlignTop
 
 In PySide 6.3, these shortcuts and flags no longer exist (officially).
-Instead, Python has an enum.Flags class which is a subclass of the enum.Enum class.
+Instead, Python has an ``enum.Flag`` class, which is a subclass of the ``enum.Enum`` class.
 But don't be too scared, here comes the good news...
 
 
@@ -311,10 +294,10 @@ Doing a Smooth Transition from the Old Enums
 
 Changing all the enum code to suddenly use the new syntax is cumbersome and error-prone,
 because such necessary changes are not easy to find.
-Therefore a ``forgiveness mode`` was developed:
+Therefore, a ``forgiveness mode`` was developed:
 
 The ``forgiveness mode`` allows you to continue using the old constructs but translates them
-silently into the new ones. If you for example write
+silently into the new ones. If you write, for example,
 
 ::
 
@@ -328,7 +311,7 @@ silently into the new ones. If you for example write
 
     chart_view.setRenderHint(QPainter.Antialiasing)
 
-you get in reality a construct that mimics the following code which is the
+you actually get a construct that mimics the following code, which is the
 recommended way of writing Flags and Enums:
 
 ::
@@ -351,7 +334,7 @@ which don't have a class, see ``Limitations`` below.)
 Forgiveness Mode and Type Hints
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When you inspect for instance ``QtCore.pyi``, you will only find the new enums, although
+When you inspect, for example, ``QtCore.pyi``, you will only find the new enums, although
 the old ones are still allowed. Also, line completion will only work with the new constructs
 and never propose the old ones.
 
@@ -366,7 +349,7 @@ So you can continue to write:
 
     self.text.setAlignment(Qt.AlignCenter)
 
-but this construct is used and recommended for the future:
+but we recommend this construct for the future:
 
 ::
 
@@ -399,19 +382,19 @@ in an import statement.
 Permission API
 --------------
 
-The cross-platform permission APIs were introduced to Qt in version 6.5 which are currently relevant
-to platforms macOS, iOS, Android and WebAssembly. With this API, your Qt application can check and
+Qt 6.5 introduced the cross-platform permission APIs, which are currently relevant
+to the platforms macOS, iOS, Android, and WebAssembly. With this API, your Qt application can check and
 request permission for certain features like Camera, Microphone, Location, Bluetooth, Contacts,
-Calendar. More about permission API can be read in this `Blog post`_.
+and Calendar. For more information about the permission API, see this `Blog post`_.
 
 When a PySide6 application that uses the permission API is run in interpreted mode, i.e.,
 ``python <main_file>.py``, the code implementing the permission API *will not work*. The only way
-to make your PySide6 application using permission API work is to bundle the application. For Android,
+to make a PySide6 application that uses the permission API work is to bundle the application. For Android,
 this means using the :ref:`pyside6-android-deploy` tool, for macOS the :ref:`pyside6-deploy` tool,
 and for iOS the :ref:`pyside6-ios-deploy` tool.
 
 When running in interpreted mode, you can skip over the permission check/request using the following
-*if* condition
+*if* condition:
 
 ::
 
@@ -419,11 +402,11 @@ When running in interpreted mode, you can skip over the permission check/request
     if not is_deployed and sys.platform == "darwin":
         # code implementing permission check and request
 
-This can also be seen in the PySide6 `Camera example`_. * __compiled__ * is a Nuitka attribute to
-check if the application is run as a standalone application or run in interpreted mode with Python.
+You can also see this in the PySide6 `Camera example`_. ``__compiled__`` is a Nuitka attribute to
+check if the application runs as a standalone application or in interpreted mode with Python.
 
 Android
-~~~~~~~~
+~~~~~~~
 
 For Android, :ref:`pyside6-android-deploy` takes care of identifying the necessary permissions needed by
 the application and adding those permissions to the *AndroidManifest.xml* using the
@@ -440,7 +423,7 @@ its packages can be installed and run quite easily.
 The problem for macOS is that for the permission API to work you need a macOS bundle with an
 *Info.plist* file that lists all the permissions required using the *usage description* string for
 each permission used. When Python is run in interpreted mode, i.e., when you run Python, the Qt
-permission API fetches the *Info.plist* from the Python interpreter by default which does not
+permission API fetches the *Info.plist* from the Python interpreter by default, which does not
 contain the *usage description* strings for the permissions required. You can certainly modify the
 *Info.plist* of the Python framework installation to make the Qt permission API work when running
 a PySide6 application from the terminal. However, this is not recommended. Therefore, the only

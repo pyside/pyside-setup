@@ -26,7 +26,7 @@ These are the main modules that help you build a Widget-based UI.
 QML and Qt Quick
 ----------------
 
-Use these modules to interact with the `QML Language <https://doc.qt.io/qt-6/qmlapplications.html>`_,
+Use these modules to interact with the `QML language <https://doc.qt.io/qt-6/qmlapplications.html>`_
 from Python.
 
 .. grid:: 1 3 3 3
@@ -89,7 +89,7 @@ from Python.
 
     .. grid-item-card:: :mod:`Qt QML Features <PySide6.QtQmlFeatures>`
 
-        Reactive property system for `QObject` subclasses: observe property
+        Reactive property system for ``QObject`` subclasses: observe property
         changes, derive computed values, run reactive effects, and load
         QML components from Python.
 
@@ -105,7 +105,7 @@ from Python.
 All the modules
 ---------------
 
-There are many other modules currently supported by |pymodname|, here you can find a complete list
+|pymodname| supports many other modules. Here you can find a complete list
 of them.
 
 .. toctree::
