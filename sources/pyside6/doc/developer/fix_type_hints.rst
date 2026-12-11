@@ -23,7 +23,7 @@ Fixing these improves developer experience for all users of PySide6.
 Tools and Setup
 ---------------
 
-To find and fix the type hints ensure that your development environment has PySide6 installed.
+To find and fix type hints, make sure that PySide6 is installed in your development environment.
 
 .. code-block:: bash
 
@@ -31,7 +31,7 @@ To find and fix the type hints ensure that your development environment has PySi
     source venv/bin/activate
     pip install PySide6 mypy
 
-or, the entire PySide6 project can be cloned:
+Alternatively, clone the entire PySide6 project:
 
 .. code-block:: bash
 
@@ -75,7 +75,7 @@ Example from typesystem_gui_common.xml:
 2. Fixing with Python Signature Support
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Python scripts located under `shiboken module`_.
+The Python scripts are in the `shiboken module`_.
 
 Key Files:
 

@@ -3,7 +3,7 @@
 The signature C extension
 =========================
 
-This module is a C extension for CPython 3.5 and up.
+This module is a C extension for CPython.
 Its purpose is to provide support for the ``__signature__`` attribute
 of builtin PyCFunction objects.
 
@@ -11,13 +11,13 @@ of builtin PyCFunction objects.
 Short Introduction to the Topic
 -------------------------------
 
-Beginning with CPython 3.5, Python functions began to grow a ``__signature__``
-attribute for normal Python functions. This is totally optional and just
+Since CPython 3.5, normal Python functions have a ``__signature__``
+attribute. This is optional and just
 a nice-to-have feature in Python.
 
-PySide, on the other hand, could use ``__signature__`` very much, because the
-typing info for the 15000+ PySide functions is really missing, and it
-would be nice to have this info directly available.
+PySide, on the other hand, can make good use of ``__signature__``, because the
+typing information for the 15000+ PySide functions is missing, and it
+is useful to have this information directly available.
 
 
 The Idea to Support Signatures
@@ -30,7 +30,7 @@ but supported the new attribute by a global dictionary.
 
 When the ``__signature__`` property is requested, a method is called that
 does a lookup in the global dict. This is a flexible approach with little impact
-to the rest of the project. It has very limited overhead compared to direct
+on the rest of the project. It has very limited overhead compared to direct
 attribute access, but for the need of a signature access from time to time,
 this is an adequate compromise.
 
@@ -38,7 +38,7 @@ this is an adequate compromise.
 How this Code Works
 ~~~~~~~~~~~~~~~~~~~
 
-Signatures are supported for regular Python functions, only. Creating signatures
+Signatures are supported for regular Python functions only. Creating signatures
 for ``PyCFunction`` objects would require quite some extra effort in Python.
 
 Fortunately, we found this special *stealth* technique, that saves us most of the
@@ -75,16 +75,16 @@ Why this Code is Fast
 ~~~~~~~~~~~~~~~~~~~~~
 
 It costs a little time (maybe 6 seconds) to run through every single signature
-object, since these are more than 25000 Python objects. But all the signature
-objects will be rarely accessed but in special applications.
-The normal case are only a few accesses, and these are working pretty fast.
+object, since these are more than 25000 Python objects. But applications rarely
+access all the signature objects, except special applications.
+The normal case is only a few accesses, and these are fast.
 
 The key to make this signature module fast is to avoid computation as much as
 possible. When no signature objects are used, then almost no time is lost in
 initialization. Only the above mentioned strings and some support modules are
 additionally loaded on ``import PySide6``.
 When it comes to signature usage, then late initialization is used and cached.
-This technique is also known as *full laziness* in haskell.
+This technique is also known as *full laziness* in Haskell.
 
 There are actually two locations where late initialization occurs:
 
@@ -107,7 +107,7 @@ The Signature Package Structure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The C++ code involved with the signature module is completely in the file
-shiboken6/libshiboken/signature.cpp . All other functionality is implemented in
+``shiboken6/libshiboken/signature.cpp``. All other functionality is implemented in
 the ``signature`` Python package. It has the following structure::
 
     sources/shiboken6/shibokenmodule/files.dir/shibokensupport
@@ -179,8 +179,8 @@ Multiple Arities
 One aspect that was ignored so far was *multiple arities*: How to handle it when
 a function has more than one signature?
 
-I did not find any note on how multiple signatures should be treated in Python,
-but this simple rules seem to work well:
+We did not find any note on how to treat multiple signatures in Python,
+but these simple rules seem to work well:
 
 *   If there is a list, then it is a multi-signature.
 *   Otherwise, it is a simple signature.
@@ -278,8 +278,8 @@ unique name that allows for easy sorting. Example::
 
     testresults/embedded/2018_09_10_10_40_34-test_1536891759-exists_linux_5_11_2_ci.py
 
-These files are created only once. If they already exist, they are not touched, again.
-The file `pyside6/tests/registry/known_urls.json`` holds all scanned URLs after
+These files are created only once. If they already exist, they are not touched again.
+The file ``pyside6/tests/registry/known_urls.json`` holds all scanned URLs after
 a successful scan. The ``testresults/embedded`` folder can be kept for reference
 or can be removed. Important is only the json file.
 
@@ -326,7 +326,7 @@ Current Extensions
 ~~~~~~~~~~~~~~~~~~
 
 Before the signature module was written, there already existed the concept of
-signatures, but in a more C++ - centric way. From that time, there existed
+signatures, but in a more C++-centric way. From that time, there existed
 the error messages, which are created when a function gets wrong argument types.
 
 These error messages were replaced by text generated on demand by
@@ -342,9 +342,7 @@ This was implemented in ``Qt For Python 5.12.1``.
 Update and Future of the Signature Module
 -----------------------------------------
 
-.. code-block:: bash
-
-    PYSIDE-2101: The __signature__ attribute is gone due to rlcompleter.
+PYSIDE-2101: The ``__signature__`` attribute is gone due to ``rlcompleter``.
 
 End of 2022, a change to the rlcompleter module made it impossible to further
 support an unofficial ``__signature__`` attribute in PySide. From then on,
@@ -352,8 +350,8 @@ the functionality of signatures was kept by a ``get_signature`` function.
 
 Over the years, the requirements for the correctness of the generated pyi files
 have increased drastically, and a lot of effort went into making the generated
-``.pyi`` files correct for the current ``mypy`` tool. Mode information
-about the kind of errors corrected can be found in the :ref:`mypy-correctnes` section.
+``.pyi`` files correct for the current ``mypy`` tool. More information
+about the kind of errors corrected can be found in the :ref:`mypy-correctness` section.
 
 
 Literature

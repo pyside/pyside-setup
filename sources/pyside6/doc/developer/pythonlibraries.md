@@ -6,7 +6,7 @@ link against a library providing the symbols. Several versions of the library
 with distinct names may exist depending on build type (limited API,
 free threaded, etc).
 
-The build type is indicated by defines like `Py_LIMITED_API` or `Py_GIL_DISABLE`.
+The build type is indicated by defines like `Py_LIMITED_API` or `Py_GIL_DISABLED`.
 
 ## UNIX
 
@@ -34,7 +34,7 @@ The header `pyconfig.h` contains a pragma with linking instructions
 for usage by the MSVC compiler, depending on the build type:
 
 ```c
-pragma comment(lib,"python3<14...>lib")
+#pragma comment(lib,"python3<14...>lib")
 ```
 
 To explicitly specify the library by the build system instead, the define

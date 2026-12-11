@@ -24,8 +24,8 @@ ENOPT_NEW_ENUM           0x01  (True) The default for PySide 6.4, full implement
 ENOPT_INHERIT_INT        0x02  Turn all Enum into IntEnum and Flag into IntFlag
 ENOPT_GLOBAL_SHORTCUT    0x04  Re-add shortcuts for global enums
 ENOPT_SCOPED_SHORTCUT    0x08  Re-add shortcuts for scoped enums
-ENOPT_NO_FAKESHORTCUT    0x10  Don't fake rename (forgiveness mode)
-ENOPT_NO_FAKERENAMES     0x20  Don't fake shortcuts (forgiveness mode)
+ENOPT_NO_FAKESHORTCUT    0x10  Don't fake shortcuts (forgiveness mode)
+ENOPT_NO_FAKERENAMES     0x20  Don't fake renames (forgiveness mode)
 ENOPT_NO_ZERODEFAULT     0x40  Don't use zero default (forgiveness mode)
 ENOPT_NO_MISSING         0x80  Don't allow missing values in Enum
 ======================  =====  ======================================================
@@ -96,7 +96,7 @@ level there is no good way to implement forgiveness.
 
 It is unlikely that errors are hidden for global enums, because they should
 already produce an error during import. But for cases without access to
-the source code, you can help yourself with this flag.
+the source code, you can use this flag.
 
 A flag value of 0x6 is likely to solve the majority of problems.
 
@@ -104,9 +104,9 @@ A flag value of 0x6 is likely to solve the majority of problems.
 Flags for completeness
 ----------------------
 
-The following flags complement the description of Python Enums.
-They essentially serve the better understanding of the
-implementation and make it fully transparent and customizable.
+The following flags complete the description of Python enums.
+They help you to understand the
+implementation, and they make it fully transparent and customizable.
 
 
 ENOPT_SCOPED_SHORTCUT (0x08)
@@ -118,7 +118,16 @@ please also use the ENOPT_NO_FAKESHORTCUT flag (0x10), otherwise the
 effect of this flag will remain invisible.
 
 
-ENOPT_NO_FAKERENAMES (0x10)
+ENOPT_NO_FAKESHORTCUT (0x10)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Forgiveness mode emulates the shortcuts of the Shiboken enums, so that you can
+still write, for example, ``Qt.AlignLeft`` instead of
+``Qt.AlignmentFlag.AlignLeft``. To see the effect of this emulation, you can
+turn it off with this flag.
+
+
+ENOPT_NO_FAKERENAMES (0x20)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Forgiveness mode emulates renaming ``Enum.Flag`` classes back to Shiboken
@@ -148,7 +157,7 @@ There are a few cases where Shiboken enums use missing values. In
 ``FlagBoundary.KEEP`` flag (see ``enum.py``).
 
 Normal ``enum.Enum`` structures don't have this provision, but the
-``enum`` module allows to pass a ``_missing_`` function for customization.
+``enum`` module allows you to pass a ``_missing_`` function for customization.
 
 Our way of dealing with this situation is to create a new fake
 ``enum.Enum`` class with the same name and a nameless instance, and

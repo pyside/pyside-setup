@@ -6,9 +6,8 @@ Foreword
 --------
 
 Python supports a limited API that restricts access to certain structures.
-Besides eliminating whole modules and all functions and macros which names
-start with an
-underscore, the most drastic restriction is the removal of normal type object
+Besides eliminating whole modules and all functions and macros whose names
+start with an underscore, the most drastic restriction is the removal of normal type object
 declarations.
 
 For details about the eliminated modules and functions, please see the
@@ -22,8 +21,8 @@ For details about the eliminated modules and functions, please see the
 Changed Modules
 ---------------
 
-All changed module's include files are listed with the changed functions here.
-As a general rule, it was tried to keep the changes to a minimum diff.
+The include files of all changed modules are listed here with the changed functions.
+As a general rule, we tried to keep the changes to a minimum diff.
 Macros which are not available were changed to functions with the same name
 if possible. Completely removed names ``Py{name}`` were re-implemented as ``Pep{name}``.
 
@@ -33,14 +32,14 @@ memoryobject.h
 
 The buffer protocol was completely removed. We redefined all the structures
 and methods, because PySide uses that. This is an exception to the limited API
-that we have to check ourselves. The code is extracted in bufferprocs_py37.h .
+that we have to check ourselves. The code is extracted in ``bufferprocs_py37.h``.
 This is related to the following:
 
 
 abstract.h
 ~~~~~~~~~~
 
-This belongs to the buffer protocol like memoryobject.h .
+This belongs to the buffer protocol like ``memoryobject.h``.
 As replacement for ``Py_buffer`` we defined ``Pep_buffer`` and several other
 internal macros.
 
@@ -49,7 +48,7 @@ if the implementation does not change. Otherwise, we need to write version
 dependent code paths.
 
 It is questionable if it is worthwhile to continue using the buffer protocol
-or if we should try to get rid of ``Pep_buffer``, completely.
+or if we should try to get rid of ``Pep_buffer`` completely.
 
 
 pydebug.h
@@ -108,7 +107,7 @@ There is no equivalent for function name access, therefore we introduced
 classobject.h
 ~~~~~~~~~~~~~
 
-Classobject is also completely not imported, instead of defining an opaque type.
+The definitions of classobject.h are also completely missing, instead of being an opaque type.
 
 We defined the missing functions ``PyMethod_New``, ``PyMethod_Function`` and
 ``PyMethod_Self`` and also redefined ``PyMethod_GET_SELF`` and
@@ -230,7 +229,7 @@ structure::
     } PyTypeObject;
 
 Function ``PyIndex_Check`` had to be defined in an unwanted way due to
-a Python issue. See file pep384_issue33738.cpp .
+a Python issue. See the file ``pep384_issue33738.cpp``.
 
 There are extension structures which have been isolated as special macros that
 dynamically compute the right offsets of the extended type structures:
@@ -251,7 +250,7 @@ Finally, the function ``_PyObject_Dump`` was excluded from the limited API.
 This is a useful debugging aid that we always want to have available,
 so it is added back, again. Anyway, we did not reimplement it, and so
 Windows is not supported.
-Therefore, a forgotten debugging call of this functions will break COIN. :-)
+Therefore, a forgotten debugging call of this function will break COIN. :-)
 
 
 Using The New Type API
@@ -463,7 +462,7 @@ by a pointer that is computed at runtime.
 Restricted PyTypeObject
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Before we are going into details, let us motivate the existence of
+Before we go into details, let us motivate the existence of
 the restricted ``PyTypeObject``:
 
 Originally, we wanted to use ``PyTypeObject`` as an opaque type and
@@ -482,7 +481,7 @@ in Python. We need that for instance to compute the size of
 ``PyHeapTypeObject`` dynamically.
 
 With much effort, it is possible to clone ``PyType_Type`` as a heap
-type. But due to a bug in the Pep 384 support, we need
+type. But due to a bug in the PEP 384 support, we need
 access to the ``nb_index`` field of a normal type. Cloning does not
 help because ``PyNumberMethods`` fields are *not* inherited.
 
@@ -491,7 +490,7 @@ use ``PyType_GetSlot`` at all (except in function ``copyNumberMethods``),
 but created a restricted ``PyTypeObject`` with only those fields
 defined that are needed in PySide.
 
-Is this breakage of the limited API? I don't think so. A special
+Does this break the limited API? We think that it does not. A special
 function runs on program startup that checks the correct position
 of the fields of ``PyTypeObject``, although a change in those fields is
 more than unlikely.
@@ -536,7 +535,7 @@ After renaming, it was easier to do the following transformations.
 Abstraction
 ~~~~~~~~~~~
 
-After renaming the type extension pointers to ``sotp``, I replaced
+After renaming the type extension pointers to ``sotp``, we replaced
 them by function-like macros which did the special access *behind*
 the types, instead of those explicit fields. For instance, the
 expression::
@@ -560,7 +559,7 @@ The macro expansion can be seen here::
 
 This looks complicated, but in the end there is only a single new
 indirection via ``PyType_Type``, which happens at runtime. This is the
-key to fulfil what Pep 384 wants to achieve: *No more version-dependent fields*.
+key to fulfill what PEP 384 wants to achieve: *No more version-dependent fields*.
 
 
 Simplification
@@ -644,7 +643,7 @@ values in the opaque type structure.
 
 But we can do better and use optimistically the observation (b):
 We simply use the restricted ``PyTypeObject`` structure and assume that
-every field lands exactly where we are awaiting it.
+every field lands exactly where we expect it.
 
 And that is the whole proof: If we find all the disjoint values at
 the places where we expect them, then verification is done.
@@ -662,4 +661,3 @@ We have to create that ``PyMethodDef`` structure anyway, and instead of
 leaving it empty, we insert a dummy function. Then we ask the
 ``tp_dict`` field if it has the awaited object in it, and that's it!
 
-#EOT

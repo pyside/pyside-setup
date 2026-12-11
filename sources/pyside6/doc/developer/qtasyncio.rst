@@ -73,8 +73,8 @@ library, this lines up with new Python versions. It is therefore good
 practice to check whether the API has changed for every new Python
 version. This can include new classes or methods, changed signatures for
 existing functions, deprecations or outright removals. For example,
-event loop policies are expected to be deprecated with Python 3.13, with
-subsequent removal in Python 3.15. This removal will in turn require a
+event loop policies are deprecated since Python 3.14, and Python 3.16 is expected to
+remove them. This removal requires a
 small refactoring to make sure the ``QtAsyncio.run()`` function no
 longer uses the policy mechanism.
 

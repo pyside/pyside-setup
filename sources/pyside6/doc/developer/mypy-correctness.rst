@@ -1,4 +1,4 @@
-.. mypy-correctness:
+.. _mypy-correctness:
 
 Improving the Quality of Signatures with mypy
 =============================================
@@ -15,22 +15,22 @@ Some changes to the format of ``.pyi`` files made that impossible, leaving
 all functions could be checked by the generator.
 
 The introduction of the ``mypy`` tool as a rigorous error checker for the
-generated files brought many improvements, but also some surprizes.
+generated files brought many improvements, but also some surprises.
 
 
 Running the mypy Tests
 ----------------------
 
-The ``mypy`` tests are automatically run by the Qt company CI framework (COIN).
-When you have ``mypy`` installed, the tests are run when building with tests.
-In debug mode, this can take more than 30 s, therefore we provide the
-translation option
+The Qt Company CI framework (COIN) runs the ``mypy`` tests automatically.
+When you have ``mypy`` installed, the tests run when you build with tests.
+In debug mode, this can take more than 30 s, so we provide the
+build option
 
 .. code-block:: shell
 
     --skip-mypy-test
 
-which can be used when repeatedly translating. But note that ``mypy`` has a
+which you can use when you build repeatedly. But note that ``mypy`` has a
 good cache that suppresses analysis of unchanged ``.pyi`` files.
 
 
@@ -54,14 +54,14 @@ Shadowing Errors
 ~~~~~~~~~~~~~~~~
 
 A quite subtle error type is the shadowing of multiple signatures. This is due
-to the sequential nature of ``.pyi`` files::
+to the sequential nature of ``.pyi`` files:
 
- * In ``C++``, the order of functions does not matter at all. The best fit is
-   automatically used.
+* In ``C++``, the order of functions does not matter at all. The best fit is
+  used automatically.
 
- * In Python stub files, the alternatives of multiple signatures are sequentially
-   checked in ``@typing.overload`` chains of functions.
-   This can produce shadowing when an annotation contains another.
+* In Python stub files, the alternatives of multiple signatures are checked
+  sequentially in ``@typing.overload`` chains of functions.
+  This can produce shadowing when an annotation contains another.
 
 An Example: :class:`PySide6.QtCore.QCborSimpleType` is shadowed by int
 when int is listed first. That is due to the Method Resolution Order ``mro()``::
@@ -134,7 +134,7 @@ and more. There is this rule::
 
     if __add__ and __iadd__ exist in a type, the signatures must be the same.
 
-In 95 % this rule is fulfilled, but in a few cases it is not. There we have
+In 95% of the cases this rule is fulfilled, but in a few cases it is not. We have
 to compute these cases, and if they disagree we generate a disabling ``mypy``
 inline comment "# type: ignore[misc]". You can see this functionality in
 ``ExactEnumerator.klass`` of module ``enum_sig``.
@@ -157,9 +157,9 @@ Conclusion and Future
 ---------------------
 
 This effort has brought the reported ``mypy`` errors from 601 down to zero, which
-is really an improvement. But there can be done more. Although we now know that we
+is a real improvement. But more can be done. Although we now know that we
 are generating syntactically and semantically quite correct files, we still do not know
-whether the real types really fulfil the requirements of ``mypy``.
+whether the real types really fulfill the requirements of ``mypy``.
 
 There is a ``stubtest`` module in ``mypy`` which we might perhaps use to do even
 more tests. These would check if the implementation and stub files agree.

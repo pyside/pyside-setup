@@ -3,11 +3,11 @@
 Add a new example or port one
 =============================
 
-Adding examples is a good exercise for people wanting to become familiar with
-the modules and its functionality.
+Adding examples is a good exercise for people who want to become familiar with
+the modules and their functionality.
 
-You can either design an example from scratch or inspired in another
-application, or simply you can port an existing Qt example that does not have
+You can design an example from scratch, base it on another
+application, or port an existing Qt example that does not have
 a Python counterpart.
 
 Example code should be free of `flake8 <https://pypi.org/project/flake8/>`_
@@ -15,9 +15,9 @@ warnings; this is enforced by a bot. A configuration file is provided
 at the root of the repository. Offending lines can be excluded by a
 ``noqa`` directive if there is a good reason to do so.
 
-Keep in mind we do allow 100 columns for line length.
+Keep in mind that we allow 100 columns for the line length.
 
-Additionally, please use `isort <https://pypi.org/project/isort/>`_ to keep the
+In addition, use `isort <https://pypi.org/project/isort/>`_ to keep the
 imports ordered and consistent with other examples.
 
 For example:
@@ -27,12 +27,12 @@ For example:
   $ flake8 --config pyside-setup/.flake8 your_file.py
   $ isort your_file.py
 
-Later on, the tool `tools/sync_examples.py` can be used to update the source
-files from Qt C++. Each difference produced by tool needs to checked with care,
-differences in `qmldir` files (`prefer` directive) might apply to C++ only.
+Later, you can use the ``tools/sync_examples.py`` tool to update the source
+files from Qt C++. Check each difference that the tool produces with care.
+Differences in ``qmldir`` files (the ``prefer`` directive) might apply to C++ only.
 
-Also, be careful not to back-port old Qt Widgets Designer `.ui` files with
-unqualified enumerations. If a `.ui` file has additions, make sure to load and
+Also, be careful not to back-port old Qt Widgets Designer ``.ui`` files with
+unqualified enumerations. If a ``.ui`` file has additions, make sure to load and
 save it at least once.
 
 Add a new example
@@ -55,20 +55,20 @@ Add a new example
   in the ``doc`` directory containing some description explaining them
   (see the `samplebinding` example).
 
-.. note:: The ``example_gallery`` tools automatically prepends an
-          auto-generated anchor to the example documentation, please use those for
+.. note:: The ``example_gallery`` tool automatically prepends an
+          auto-generated anchor to the example documentation, use those for
           linking to the documentation.
 
 Port a Qt example
 -----------------
 
 - Quickly check the C++ example, fix outdated code.
-- Port the sources using ``tools/tools/qtcpp2py.py`` (front-end for
+- Port the sources using ``tools/qtcpp2py.py`` (front-end for
   ``snippets-translate``).
 - Note that our examples need to have unique names due to the doc build.
 - Verify that all slots are decorated using ``@Slot``.
 - Enumerations should be fully qualified (PYSIDE-1735).
-- Check the above by running the example with the environment variables:
+- Check the above by running the example with these environment variables:
 
   .. code-block:: bash
 
@@ -86,7 +86,7 @@ Creating example screenshots
 
 For the screenshot, try whether the ``.png`` format (stripped by
 ``optipng -o 7 -strip all``) or the ``.webp`` format results in a smaller file.
-Ideally, a non- High DPI screen should be used. If that is not possible,
+Ideally, use a non-High DPI screen. If that is not possible,
 scaling should be offset by setting the environment variable
 ``QT_SCALE_FACTOR`` (see `High DPI`_). For example,
 ``QT_SCALE_FACTOR=0.5`` compensates 2px scaling (at the cost of the

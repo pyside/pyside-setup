@@ -191,11 +191,11 @@ testing"). "Without it" below means with that measure switched off.
   only makes creating a QObject faster. Debug builds have failpoints, which stop
   a thread at a known place so that a second thread meets it there.
 
-### Manual Free-threading tests
+### Manual free-threading tests
 
 Deterministic tests for a free-threaded build (debug, without the limited
 API, since only those builds have failpoints) are located under
-`sources/pyside6/tests/manually/freethreading`
+`sources/pyside6/tests/manually/freethreading`.
 Each test explains itself in its docstring in `failpoints.py`.
 
 - `failpoints.py [test ...]` runs the tests against the newest build in
@@ -231,13 +231,13 @@ Any other failure does not count.
 
 ## Reference
 
-## PySide reference documentation
+### PySide reference documentation
 
 - [Free-threaded builds]: all option bits with their values
 - [The state lock]
 - [libpyside] and [libpysideremoteobjects]
 
-## Python documentation
+### Python documentation
 
 - [Python Free-Threading Guide]
 - [Python Free-Threading Porting Guide]
