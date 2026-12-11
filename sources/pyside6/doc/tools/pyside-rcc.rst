@@ -15,13 +15,13 @@ The tool is a wrapper around the `rcc`_ tool, which was originally
 designed to generate C++ code, but it also has Python support.
 
 Even though the equivalent of ``pyside6-rcc`` is running ``rcc -g python``
-we strongly recommend you to rely on ``pyside6-rcc`` in order to avoid
+we strongly recommend that you rely on ``pyside6-rcc`` in order to avoid
 mismatches between versions for the generated code.
 
 Usage
 -----
 
-Once you have gathered your resources on a qrc file,
+Once you have gathered your resources in a ``.qrc`` file,
 you can transform your ``.qrc`` file with the following command:
 
 .. code-block:: bash

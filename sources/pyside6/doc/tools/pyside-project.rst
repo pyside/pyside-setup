@@ -3,7 +3,7 @@
 pyside6-project
 ===============
 
-`pyside6-project` is a command line tool for creating, building and deploying
+``pyside6-project`` is a command line tool for creating, building and deploying
 |project| applications. It operates on project files which are also supported
 by `Qt Creator`_.
 
@@ -43,7 +43,7 @@ It is also possible to specify options for the :ref:`pyside6-rcc` and
     options = ["--compress-algo", "zlib"]
 
     [tool.pyside6-uic]
-    options = [" --star-imports"]
+    options = ["--star-imports"]
 
 More information about the ``pyproject.toml`` file format can be found in
 `Python Packaging User Guide specification: "Writing your pyproject.toml"`_.
@@ -82,7 +82,7 @@ The following commands can receive a project file as an optional argument.
 It is also possible to specify a directory containing the project file.
 
 *build*
-    Builds the project. Compiles resources, UI files, and QML files if existing and necessary.
+    Builds the project. Compiles resources, UI files, and QML files if they exist and are necessary
     (see :ref:`tutorial_uifiles`, :ref:`tutorial_qrcfiles`).
 
 *run*
@@ -90,16 +90,16 @@ It is also possible to specify a directory containing the project file.
     can be passed following the project file argument.
 
 *deploy*
-    Deploys the application (see see :ref:`pyside6-deploy`).
+    Deploys the application (see :ref:`pyside6-deploy`).
 
 *lupdate*
-    Updates translation (.ts) files (see :ref:`tutorial_translations`).
+    Updates translation (``.ts``) files (see :ref:`tutorial_translations`).
 
 *clean*
     Cleans the build artifacts. For example, compiled resources.
 
 *qmllint*
-    Runs the ``qmllint`` tool, checking the QML files.
+    Runs the ``pyside6-qmllint`` tool, checking the QML files.
 
 *migrate-pyproject*
     Migrates the content of one or more ``*.pyproject`` files to a ``pyproject.toml`` file.
@@ -111,11 +111,11 @@ Considerations
 For each file entry in the project files, ``pyside6-project`` does the following:
 
   * ``<other project file>``: Recursively handle subproject
-  * ``<name>.qrc``: Runs the resource compiler to create a file rc_<name>.py
-  * ``<name>.ui``: Runs the user interface compiler to create a file ui_<name>.py
+  * ``<name>.qrc``: Runs the resource compiler to create a file ``rc_<name>.py``
+  * ``<name>.ui``: Runs the user interface compiler to create a file ``ui_<name>.py``
 
 For a Python file declaring a QML module, a directory matching the URI is
-created and populated with .qmltypes and qmldir files for use by code analysis
+created and populated with ``.qmltypes`` and ``qmldir`` files for use by code analysis
 tools. Currently, only one QML module consisting of several classes can be
 handled per project file.
 
@@ -124,7 +124,7 @@ handled per project file.
 Migrating from ``*.pyproject`` to ``pyproject.toml``
 ----------------------------------------------------
 
-Since PySide6 6.9.0, ``pyside6-project`` tool can create a new ``pyproject.toml`` file or update an
+Since PySide6 6.9.0, the ``pyside6-project`` tool can create a new ``pyproject.toml`` file or update an
 existing one with the existing ``*.pyproject`` file content. To migrate an existing project, run
 ``pyside6-project`` command with the ``migrate-pyproject`` argument. For example:
 
@@ -135,14 +135,14 @@ existing one with the existing ``*.pyproject`` file content. To migrate an exist
 If no file is specified, the tool will read the ``*.pyproject`` files in the current working
 directory. In the case of having multiple ``*.pyproject`` files in the same directory, its contents
 will be merged. A new ``pyproject.toml`` file will be created if not existing. If the file already
-exists, a confirmation message is displayed to the user asking for confirmation before
+exists, the tool asks for confirmation before
 updating the file with the new content. For example:
 
 .. code-block:: bash
 
     mkdir myproject
     cd myproject
-    echo {"files": ["main.py", "my_widget.py"]} > myproject.pyproject
+    echo '{"files": ["main.py", "my_widget.py"]}' > myproject.pyproject
     pyside6-project migrate-pyproject
 
 Generated pyproject.toml file:

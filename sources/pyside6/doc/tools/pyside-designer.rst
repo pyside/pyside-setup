@@ -28,12 +28,12 @@ and more.
 
 .. image:: pyside6-designer_sections_screenshot.webp
     :width: 100%
-    :alt: PySide6 Designer Initial Screenshot
+    :alt: PySide6 Designer Sections Screenshot
 
 A simple distinction of the areas you might use is described in the
 previous screenshot. In the section **1** you will find all the elements
 you can use in your application, which is the area **2**.
-The application designs follows a hierarchical configuration,
+The application design follows a hierarchical configuration,
 in **3** you can see the structure of the example which contains
 only a ``QMainWindow`` and a ``QPushButton``. Lastly
 you can access and modify the properties of the item in **4**,
@@ -93,12 +93,12 @@ Security Considerations
 
 The PySide Designer plugin automatically loads and executes Python files matching
 ``register*.py`` from directories listed in the ``PYSIDE_DESIGNER_PLUGINS``
-environment variable.  This is by design. Custom widgets must be registered
-before Qt Designer can display them in the widget palette.
+environment variable. This is by design. Custom widgets must be registered
+before *Qt Widgets Designer* can display them in the widget palette.
 
 Because of this, **treat ``PYSIDE_DESIGNER_PLUGINS`` the same way you would
 treat ``PYTHONPATH``**: only set it to directories containing files from sources
-you fully trust.  Malicious Python files can execute arbitrary code in Designer's
+you fully trust. Malicious Python files can execute arbitrary code in Designer's
 process.  In particular, be cautious when:
 
 - setting ``PYSIDE_DESIGNER_PLUGINS`` to directories writable by other users or

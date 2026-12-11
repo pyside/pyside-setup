@@ -4,7 +4,7 @@ pyside6-qmllint
 ===============
 
 ``pyside6-qmllint`` is a command line tool that wraps `qmllint`_. This tool
-verifies the syntatic validity of QML files and warns about some QML
+verifies the syntactic validity of QML files and warns about some QML
 anti-patterns.
 
 It is automatically run by the :ref:`pyside6-project` tool

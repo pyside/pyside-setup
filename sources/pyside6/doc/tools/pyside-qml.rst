@@ -3,7 +3,7 @@
 pyside6-qml
 ===========
 
-``pyside6-qml``  mimics some capabilities of Qt's `qml`_ runtime utility by directly
+``pyside6-qml`` mimics some capabilities of Qt's `qml`_ runtime utility by directly
 invoking QQmlEngine/QQuickView. It enables prototyping with QML/QtQuick without the need to write
 any Python code that loads the QML files either through `QQmlApplicationEngine`_ or
 the `QQuickView`_ class. The tool also detects the QML classes implemented in Python
@@ -53,8 +53,8 @@ Options
 Options that align with the `qml`_ runtime utility
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* **--app-typ/-a**: Specifies which application class to use. It takes one of the three values -
-  ``core, gui, widget``. The default value is *gui*.
+* **--apptype/-a**: Specifies which application class to use. It takes one of the three values:
+  ``core``, ``gui``, ``widget``. The default value is *gui*.
 
 * **--config/-c**: Load the given built-in configuration. It takes one of two values - ``default,
   resizeToItem``. This option is only relevant for a QtQuick application. If ``default`` is used,
@@ -67,28 +67,27 @@ Options that align with the `qml`_ runtime utility
 * **--rhi/-r**: Specifies the backend for the Qt graphics abstraction (RHI). It takes one of the
   four values - ``vulkan, metal, d3dll, gl``.
 
-* **--verbose/-v**: List the built-in configurations. ``pyside6-qml`` has two built-in
-  configurations - *default* and *resizeToItem*. See the option ``--config`` for more information.
+* **--core-profile**: Force use of the OpenGL Core Profile.
 
 * **--gles**: Force use of GLES (AA_UseOpenGLES).
 
 * **--desktop**: Force use of desktop OpenGL (AA_UseDesktopOpenGL).
 
-* **--software**: Force use of software rendering(AA_UseSoftwareOpenGL).
+* **--software**: Force use of software rendering (AA_UseSoftwareOpenGL).
 
-* **--disable-context-sharing**: Disable the use of a shared GL context for QtQuick Windows".
+* **--disable-context-sharing**: Disable the use of a shared GL context for QtQuick Windows.
 
 Security Considerations
 -----------------------
 
 ``pyside6-qml`` automatically imports every Python file it finds in the QML file's
 parent directory (or under the paths given with ``-I``/``--module-paths``) and
-executes them in the current process.  This is by design: QML elements backed by
+executes them in the current process. This is by design: QML elements backed by
 Python classes must be registered before the QML engine loads the file.
 
 Because of this, **treat a QML project the same way you would treat a Python
 project**: do not run ``pyside6-qml`` on files from an untrusted source unless you
-are willing to execute the accompanying Python code with your own privileges.  In
+are willing to execute the accompanying Python code with your own privileges. In
 particular, be cautious when:
 
 - opening QML files received by e-mail, downloaded from the internet, or checked
