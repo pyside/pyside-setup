@@ -18,27 +18,27 @@ Qt
 --
 
 The Qt Project is an open collaboration that coordinates the development of the
-Qt Framework. You might find situations where "Qt" refers to the project, or
+Qt framework. You might find situations where "Qt" refers to the project, or
 to the framework.
 
 As a framework, Qt has many components, which are distributed by components
 and modules, for example, `qtbase <https://code.qt.io/cgit/qt/qtbase.git/>`_
 is the base component that holds many modules, like: ``QtCore``, ``QtGui``,
 ``QtWidgets``, ``QtNetwork``, etc.
-All those modules contains many classes that you can directly use, like the
+All those modules contain many classes that you can directly use, like the
 case of the `Classes of QtCore <https://doc.qt.io/qt-6/qtcore-module.html>`_
 from which you can find classes like ``QFile``, ``QTime``, ``QByteArray``, etc.
 
-You can create applications without a User Interface, while using this classes
+You can create applications without a User Interface, while using these classes
 to create command line applications, handle files, network connections,
 regular expressions, encoding of text, etc.
 
-On the other hand, you can create Graphical applications with classes
+On the other hand, you can create graphical applications with classes
 from the ``QtWidgets`` module, this is also referred as **Widgets**.
 
 There are many other Qt modules like ``QtMultimedia``, ``QtCharts``, ``Qt3D``,
-among others. These modules has a specific functionality, and among this
-modules, there is one called ``QtDeclarative``, in which you can find the
+among others. These modules have a specific functionality, and among these
+modules, there is one called ``QtQml``, in which you can find the
 implementation of the ``QML`` declarative language. This language is similar
 to CSS and JSON, and it was created to design UI applications declaratively,
 allowing JavaScript to take care of some imperative sections, and enabling
@@ -49,11 +49,11 @@ Let us check the functionality of these different approaches separately.
 Widgets
 -------
 
-As we mentioned before, ``QtWidgets`` is the module that provide predefined
+As we mentioned before, ``QtWidgets`` is the module that provides predefined
 Widgets that you can add into your graphical application, like Buttons, Labels,
 Boxes, Menus, etc.
 
-Widget based applications will look like a native application, because the goal
+Widget-based applications look like native applications, because the goal
 is not to affect the user experience compared to other included applications.
 
 .. image:: hello_macOS.png
@@ -72,16 +72,16 @@ QML
 ---
 
 QML offers an alternative approach to create User Interfaces, compared to
-Widgets, and it was originally motivated from mobile applications development.
+Widgets, and it was originally motivated from mobile application development.
 Together with the ``Qt Quick`` module, it provides access to interact with
-mobile device using actions like taps, drag and drop, animations, states,
+mobile devices using actions like taps, drag and drop, animations, states,
 transitions, drawer menus, etc.
 
 The elements that you can find in QML/Quick applications are focused on
-providing a more dynamic application infrastructure which different properties
-based in certain behaviors.
+providing a more dynamic application infrastructure, with properties
+based on certain behaviors.
 
-Even though QML has the motivation to provide interfaces with mobile devices,
+Even though QML has the motivation to provide interfaces for mobile devices,
 you can use it for Desktop applications, too.
 
 Additionally, you can augment your application with standard JavaScript, which
@@ -97,16 +97,16 @@ to mix both languages in a couple of different use cases:
    application. This means that Python aims to be a full replacement for the
    user level C++ code of Qt applications.
 2. For custom Qt widgets written in C++, you can generate your own Python
-   bindings so people can use it directly from Python.
+   bindings so people can use them directly from Python.
 3. If you have a C++ based library that you use with your Qt/C++ applications
    that is in charge of a specific task, like a performant process, you can
-   generate bindings for it, so people could be able to use it from Python.
+   generate bindings for it, so people can use it from Python.
 4. For a Qt/C++ application, you can extend it with Python, by exposing the
-   main QApplication singleton as a python binding to a Python interpreter.
-   This can be understand as a "Python Plugin System" for your Qt/C++
+   main QApplication singleton as a Python binding to a Python interpreter.
+   This can be understood as a "Python Plugin System" for your Qt/C++
    application, for example.
 
-For the the steps **2., 3., and 4.** you need the help of Shiboken, the
+For steps **2., 3., and 4.** you need the help of Shiboken, the
 binding generation tool that is used to generate |project|.
 You can find more information in the
 `documentation page <https://doc.qt.io/qtforpython/shiboken6_generator/index.html>`_.

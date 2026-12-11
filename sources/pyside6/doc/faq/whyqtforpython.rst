@@ -28,13 +28,13 @@ and similarly it has been growing, and transforming to become the most used,
 loved, and demanded language for many programming areas.
 
 Currently (2021), it's rare to be aware of Machine Learning and Artificial
-Intelligence, without having heard of Python. Similarly, when we hear about
+Intelligence without having heard of Python. Similarly, when we hear about
 Data Science/Analysis/Engineering we know that it is most probably related
 to Python.
 
-One can validate this statements by public surveys that have been showing
+You can validate these statements with public surveys that have been showing
 the evolution and preference of the Python language, like the StackOverflow
-Surveys of the lasts years:
+Surveys of the last years:
 
 +----------------------+-----------+-----------+-----------+
 |                      | 2019_     | 2020_     | 2021_     |
@@ -46,7 +46,7 @@ Surveys of the lasts years:
 
 and the `TIOBE index`_ (image on the right).
 
-It's natural to think that this sources might not be enough to judge the
+It's natural to think that these sources might not be enough to judge the
 language in general terms, but it certainly highlights a trend among
 developers around the world.
 
@@ -64,7 +64,7 @@ to write code, meaning that different teams are enabled to speak
 "the same language".
 
 Creating Qt applications in Python requires only a few lines of code,
-and not much configuration is required to execute it. As an /unfair/
+and not much configuration is required to execute it. As an *unfair*
 example, let's check the code of a simple hello world application:
 
 .. tab-set::
@@ -123,7 +123,7 @@ example, let's check the code of a simple hello world application:
               QApplication app(argc, argv);
               MainWindow mainWindow;
               mainWindow.show();
-              return app.exec(d);
+              return app.exec();
           }
 
 .. tab-set::
@@ -133,7 +133,7 @@ example, let's check the code of a simple hello world application:
       .. code-block:: python
 
          import sys
-         from pyside6.QtWidgets import (QApplication, QMainWindow,
+         from PySide6.QtWidgets import (QApplication, QMainWindow,
                                         QPushButton)
 
          class MainWindow(QMainWindow):
@@ -163,10 +163,10 @@ important to note that this doesn't imply C++ developers are forgotten.
 
 Together with the bindings, Qt for Python provides our binding generator,
 Shiboken (Check :ref:`whatisshiboken`), whose functionality has
-extensibly been shown by talks on events such as those from our
+been extensively shown by talks on events such as those from our
 :ref:`video-gallery` section.
 
-Generating bindings between two languages it nothing new, but it has
+Generating bindings between two languages is nothing new, but it has
 always been a non-trivial task, mainly for being as-compatible-as-possible
 when using external modules/libraries in your project.
 
@@ -175,11 +175,11 @@ functionality, making them **scriptable**.
 
 What does it mean for an application to be scriptable?
 
-* enables a interpreted language to interact directly with the Qt/C++
+* enable an interpreted language to interact directly with the Qt/C++
   application,
 * provide the option to modify and create components/elements of the
   application from Python,
-* possibility to create a plugins/add-ons system for the application.
+* possibility to create a plugins/add-ons system for the application,
 * complement a process with external Python functionality.
 
 Check out this `Shiboken Webinar`_ for a hands-on example.
@@ -187,9 +187,9 @@ Check out this `Shiboken Webinar`_ for a hands-on example.
 Shiboken excels at Qt-dependent binding generation, meaning that
 any Qt/C++ project can be easily exposed to Python.
 In addition, Shiboken has proven its support for C++ projects (without Qt),
-as shown on event talks and `blog posts`.
+as shown on event talks and `blog posts`_.
 
-Adding Python support to well known solutions/projects is a pattern we keep
+Adding Python support to well-known solutions/projects is a pattern we keep
 seeing in the industry, on a broad range of devices.
 This is why we are working every day to improve the Qt for Python offering.
 
