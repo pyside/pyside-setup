@@ -11,7 +11,7 @@ written that use Qt's API in conjunction with `asyncio
 Python library for asynchronous programming. It is used in particular
 for programs that need to handle many I/O operations from many sources,
 such as web servers. More generally, it allows developers to work with
-`couroutines <https://docs.python.org/3/library/asyncio-task.html#coroutine>`_.
+`coroutines <https://docs.python.org/3/library/asyncio-task.html#coroutine>`_.
 Coroutines can be imagined as "asynchronous functions". In contrast to
 Qt's signals and slot mechanism, this allows for asynchronous programs
 that are closer in program flow to synchronous programs, as programs no
@@ -27,7 +27,7 @@ keyword in front of its definition:
         result = await do_something_asynchronously()
         print(result)
 
-``do_something_asynchronously()`` is a coroutine itself, e.g., an
+``do_something_asynchronously()`` is a coroutine itself, for example an
 I/O-heavy operation that would normally block the execution flow in a
 synchronous program. Instead, the ``await`` keyword is used to wait for
 the result, at which point ``do_something()`` yields and the program
@@ -98,7 +98,7 @@ or ``sendfile``.
 Get started with QtAsyncio
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-To write a program with **QtAsyncio**, first import the module, e.g.:
+To write a program with **QtAsyncio**, first import the module, for example:
 
 ::
 
@@ -116,7 +116,7 @@ the UI.
     QtAsyncio.run()
 
 (see the `asyncio "minimal" example <https://doc.qt.io/qtforpython-6/examples/example_async_minimal.html>`_
-for an instance of this usage) or
+for an example of this usage) or
 
 ::
 

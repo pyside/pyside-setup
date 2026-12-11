@@ -3,7 +3,7 @@
 Security Considerations
 =======================
 
-This page lists some topics relevant in context of the upcoming
+This page lists some topics relevant in the context of the upcoming
 `CRA`_ regulation in the EU.
 
 For the source revisions, build records and SBOMs of the official wheels, see
@@ -17,7 +17,7 @@ For the source revisions, build records and SBOMs of the official wheels, see
 Deployment
 ----------
 
-Getting your projects installed on other computers or people is a task most
+Getting your projects installed on other computers is a task most
 Python developers would face at some point. When trying a local copy of the
 Python files, you need to be certain that the source code hasn't been tampered
 with or maliciously modified. For that reason, we recommend that, for the

@@ -326,15 +326,15 @@ QML:
     }
 
 Because ``price`` and ``quantity`` are real ``Q_PROPERTY`` objects with notify
-signals, the QML binding above set on ``cart.price`` runs the generated setter,
+signals, writing ``cart.price`` from QML runs the generated setter,
 which fires the ``@watch`` callback, invalidates ``total``, and emits
 ``priceChanged`` so any QML binding reading the value refreshes.
 
 Loading QML components from Python
 ==================================
 
-``load_qml_component`` loads a QML component - a custom ``.qml`` file or a type
-from a QML module so it can be instantiated and driven entirely from
+``load_qml_component`` loads a QML component: a custom ``.qml`` file or a type
+from a QML module, so it can be instantiated and driven entirely from
 Python, with no QML glue code.
 
 .. class:: load_qml_component(engine, source=None, *, module=None, type_name=None)
