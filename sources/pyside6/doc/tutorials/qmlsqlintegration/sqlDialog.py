@@ -48,34 +48,34 @@ def createTable():
 @QmlElement
 class SqlConversationModel(QSqlTableModel):
     def __init__(self, parent=None):
-        super(SqlConversationModel, self).__init__(parent)
+        super().__init__(parent)
 
         createTable()
         self.setTable(table_name)
-        self.setSort(2, Qt.DescendingOrder)
-        self.setEditStrategy(QSqlTableModel.OnManualSubmit)
+        self.setSort(2, Qt.SortOrder.DescendingOrder)
+        self.setEditStrategy(QSqlTableModel.EditStrategy.OnManualSubmit)
         self.recipient = ""
 
         self.select()
         logging.debug("Table was loaded successfully.")
 
     def data(self, index, role):
-        if role < Qt.UserRole:
+        if role < Qt.ItemDataRole.UserRole:
             return QSqlTableModel.data(self, index, role)
 
         sql_record = QSqlRecord()
         sql_record = self.record(index.row())
 
-        return sql_record.value(role - Qt.UserRole)
+        return sql_record.value(role - Qt.ItemDataRole.UserRole)
 
     def roleNames(self):
         """Converts dict to hash because that's the result expected
         by QSqlTableModel"""
 
-        return {int(Qt.UserRole): b"author",
-                Qt.UserRole + 1: b"recipient",
-                Qt.UserRole + 2: b"timestamp",
-                Qt.UserRole + 3: b"message"}
+        return {int(Qt.ItemDataRole.UserRole): b"author",
+                Qt.ItemDataRole.UserRole + 1: b"recipient",
+                Qt.ItemDataRole.UserRole + 2: b"timestamp",
+                Qt.ItemDataRole.UserRole + 3: b"message"}
 
     # This is a workaround because PySide doesn't provide Q_INVOKABLE
     # So we declare this as a Slot to be able to call it  from QML
@@ -92,7 +92,7 @@ class SqlConversationModel(QSqlTableModel):
         logging.debug(f'Message: "{message}" \n Received by: "{recipient}"')
 
         if not self.insertRecord(self.rowCount(), new_record):
-            logging.error("Failed to send message: {self.lastError().text()}")
+            logging.error(f"Failed to send message: {self.lastError().text()}")
             return
 
         self.submitAll()
