@@ -3,7 +3,7 @@
 pyside6-deploy: the deployment tool for Qt for Python
 #####################################################
 
-``pyside6-deploy`` is an easy to use tool for deploying PySide6 applications to different
+``pyside6-deploy`` is an easy-to-use tool for deploying PySide6 applications to different
 platforms. It is a wrapper around `Nuitka <https://nuitka.net/>`_, a Python compiler that
 compiles your Python code to C code, and links with libpython to produce the final executable.
 
@@ -24,28 +24,28 @@ Linux, and ``<name>.app`` on macOS. Pass ``--mode onefile`` to get a single exec
 How to use it?
 ==============
 
-There are 2 different ways with which you can deploy your PySide6 application using
+There are two ways to deploy your PySide6 application with
 ``pyside6-deploy``:
 
-Approach 1: Using the main python entry point file
+Approach 1: Using the main Python entry point file
 --------------------------------------------------
 
-In this approach, you point ``pyside6-deploy`` to the file containing the main Python entry point
-file of the project i.e. the file containing ``if __name__ == "__main__":``.
+In this approach, you point ``pyside6-deploy`` to the main Python entry point
+file of the project, that is, the file that contains ``if __name__ == "__main__":``.
 The command looks like this::
 
     pyside6-deploy /path/to/main_file.py
 
-On running the command, ``pyside6-deploy`` installs all the dependencies required for deployment
+When you run the command, ``pyside6-deploy`` installs all the dependencies required for deployment
 into the Python environment.
 
-If your main Python entry point file is named ``main.py``, then you don't have to point it to the
-filename. You can run ``pyside6-deploy`` without any options, and it will work.
+If your main Python entry point file is named ``main.py``, you do not have to give the
+filename. You can run ``pyside6-deploy`` without any options.
 
 .. note:: If your project contains a ``pysidedeploy.spec`` file, which is generated on the first
     run of ``pyside6-deploy`` on the project directory, then for any subsequent runs of
     ``pyside6-deploy`` you can run ``pyside6-deploy`` without specifying the main Python entry
-    point file. It would take the path to the main file from the ``pysidedeploy.spec`` file.
+    point file. The tool takes the path to the main file from the ``pysidedeploy.spec`` file.
     To know more about what deployment parameters are controlled by ``pysidedeploy.spec`` file,
     read `pysidedeploy`_.
 
@@ -56,8 +56,8 @@ Approach 2: Using pysidedeploy.spec config file
 
 When you run ``pyside6-deploy`` for the first time, it creates a file called ``pysidedeploy.spec``
 in the project directory. This file controls various :ref:`parameters <pysidedeploy>` that influence
-the deployment process. Any subsequent runs of ``pyside6-deploy`` on the project directory, would
-not require additional parameters like the main Python entry point file. You can also point
+the deployment process. Any subsequent runs of ``pyside6-deploy`` on the project directory
+do not require additional parameters like the main Python entry point file. You can also point
 ``pyside6-deploy`` to the path of the ``pysidedeploy.spec`` file (in case it is not in the same
 directory), to take the parameters from that file. This can be done with the following command::
 
@@ -70,14 +70,14 @@ pysidedeploy.spec
 
 As mentioned in the :ref:`Approach 2 <approach_two>` above, you can use this file to control the various
 parameters of the deployment process. The file has multiple sections, with each section containing
-multiple keys (parameters being controlled) assigned to a value. The advantages of such a file are
-two folds:
+multiple keys (the controlled parameters) assigned to a value. Such a file has two
+advantages:
 
 .. _pysidedeployspec_advantages:
 
-#. Using the command line, you can control the deployment parameters without specifying them each
-   time. It is saved permanently in a file, and any subsequent runs much later in time
-   would enable the user to be aware of their last deployment parameters.
+#. You can control the deployment parameters without specifying them on the command line each
+   time. They are saved permanently in a file, so any later run uses
+   the last deployment parameters.
 
 #. Since these parameters are saved into a file, they can be checked into version control. This
    gives the user more control of the deployment process. For example, when you decide to exclude
@@ -89,8 +89,8 @@ here is that you can have one single file to control deployment to all platforms
 Using with pyproject.toml
 -------------------------
 
-`pyside6-deploy` also supports a small, opt-in set of user-intent values stored in
-the project's ``pyproject.toml``. If present, the tool will read the
+``pyside6-deploy`` also supports a small, opt-in set of user-intent values stored in
+the project's ``pyproject.toml``. If present, the tool reads the
 ``[tool.pyside6.deploy]`` table and apply those keys as overrides when creating or
 reading the generated ``pysidedeploy.spec`` file. This is intended to keep a few
 high-level deployment intent values alongside other project metadata without
@@ -157,22 +157,22 @@ The relevant parameters for ``pyside6-deploy`` are:
     work. By default, the Python packages `nuitka <https://pypi.org/project/Nuitka/>`__,
     `ordered_set <https://pypi.org/project/ordered-set/>`_ and `zstandard
     <https://pypi.org/project/zstandard/>`_ are installed. If the deployment platform is
-    Linux-based, then `patchelf <https://pypi.org/project/patchelf/>`_ is also installed
+    Linux-based, then `patchelf <https://pypi.org/project/patchelf/>`_ is also installed.
 
 **qt**
   * ``qml_files``: Comma-separated paths to all the QML files bundled with the executable
-  * ``excluded_qml_plugins``: The problem with using Nuitka for QML deployment is that all the QML
-    plugins are also bundled with the executable. When the plugins are bundled, the binaries of
+  * ``excluded_qml_plugins``: The problem with using Nuitka for QML deployment is that it also bundles all the QML
+    plugins with the executable. When the plugins are bundled, the binaries of
     the plugin's Qt module are also packaged. For example, size heavy module like QtWebEngine
     also gets added to your executable, even when you do not use it in your code. The
-    ``excluded_qml_plugins`` parameter helps you to explicitly specify which all QML plugins are
-    excluded. ``pyside6-deploy`` automatically checks the QML files against the various QML
+    ``excluded_qml_plugins`` parameter lets you specify which QML plugins to
+    exclude. ``pyside6-deploy`` automatically checks the QML files against the various QML
     plugins and excludes the following Qt modules if they don't exist::
 
       QtQuick, QtQuick3D, QtCharts, QtWebEngine, QtTest, QtSensors
 
-    The reason why only the presence of the above 6 Qt modules is searched for is because they
-    have the most size heavy binaries among all the Qt modules. With this, you can drastically
+    The tool searches only for the six Qt modules above, because they
+    have the largest binaries of all the Qt modules. With this, you can drastically
     reduce the size of your executables.
   * ``modules``: Comma-separated list of all the Qt modules used by the application. Just like the
     other configuration options in `pysidedeploy.spec`, this option is also computed automatically
@@ -187,10 +187,10 @@ The relevant parameters for ``pyside6-deploy`` are:
     plugin name correspond to their folder name.
 
 **nuitka**
-  * ``macos.permissions``: Only relevant for macOS. This option lists the  permissions used by the
+  * ``macos.permissions``: Only relevant for macOS. This option lists the permissions used by the
     macOS application, as found in the ``Info.plist`` file of the macOS application bundle, using
     the so-called UsageDescription strings. The permissions are normally automatically found by
-    ``pyside6-deploy``. However the user can also explicitly specify them using the format
+    ``pyside6-deploy``. However, you can also specify them using the format
     `<UsageDescriptionKey>:<Short Description>`. For example, the Camera permission is specified
     as::
 
@@ -214,14 +214,14 @@ Command Line Options
 ====================
 
 The most important command line options are the path to the main Python entry point file and the
-``pysidedeploy.spec`` file. If neither of these files exists or their command line options are
-given, then ``pyside6-deploy`` assumes that your current working directory does not contain a
+``pysidedeploy.spec`` file. If neither of these files exists and neither command line option is
+given, ``pyside6-deploy`` assumes that your current working directory does not contain a
 PySide6 project.
 
 Here are all the command line options of ``pyside6-deploy``:
 
-* **main entry point file**: This option does not have a name or a flag and is not restricted by it.
-  This enables ``pyside6-deploy`` to be used like::
+* **main entry point file**: This option has no name or flag.
+  You can use ``pyside6-deploy`` like this::
 
     pyside6-deploy /path/to/main_file.py
 
@@ -260,7 +260,7 @@ Here are all the command line options of ``pyside6-deploy``:
   when the Python environment is managed elsewhere.
 
 * **--mode**: The packaging mode, ``onefile`` or ``standalone``. See the ``mode`` parameter in
-  `pysidedeploy`_ for details. Defaults to whatever is set in ``pysidedeploy.spec``, or
+  `pysidedeploy`_ for details. The default is the value in ``pysidedeploy.spec``, or
   ``standalone`` if nothing is set.
 
 * **--no-warn**: Do not print advisory messages about changed defaults, such as the notice shown
@@ -270,7 +270,7 @@ Here are all the command line options of ``pyside6-deploy``:
 What pyside6-deploy runs
 ========================
 
-``pyside6-deploy`` is a build tool, and two parts of its behavior are worth knowing about.
+``pyside6-deploy`` is a build tool, and two parts of its behavior are important.
 
 It installs the Python packages listed in the ``packages`` option of ``pysidedeploy.spec``, by
 default ``Nuitka``, into the active Python environment. Pass ``--no-install`` to prevent this and
@@ -295,7 +295,7 @@ are required to be installed on the system:
      - Installation
    * - Windows
      - dumpbin
-     - Shipped with MSVC. Run `vcvarsall.bat` to add it to PATH
+     - Shipped with MSVC. Run ``vcvarsall.bat`` to add it to PATH
    * - Linux
      - readelf
      - Available by default
