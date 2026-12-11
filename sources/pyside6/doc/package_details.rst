@@ -3,13 +3,12 @@
 Package Details
 ===============
 
-Having a large project as the Qt Framework available from one simple
+Having a large project like the Qt Framework available from one simple
 installation line::
 
     pip install pyside6
 
-is really beneficial,
-but it might be confusing to newcomers.
+is really beneficial, but it might be confusing to newcomers.
 
 Besides your IDE, you don't need to install anything else to develop your
 Qt application, because the same command installs many tools
@@ -20,24 +19,50 @@ Package Dependencies
 --------------------
 
 .. image:: packages.png
-   :width: 400
+   :width: 800
    :alt: Packages structure and dependency
 
-Starting from 6.3.0, the ``pyside6`` package (wheel) is almost empty,
-and only includes references to other packages that are required
-to properly use all the modules.
-This packages are:
+Starting from 6.3.0, the ``PySide6`` package (wheel) is an empty *meta package*:
+it contains no code and only declares, as dependencies, the other packages
+that are required to properly use all the modules.
+These packages are:
 
-* ``pyside6-essentials``, `essential Qt modules`_
-* ``pyside6-addons``, `additional Qt modules`_
-* ``pyside6-pdf``, `Qt PDF module`_ (since 6.12)
-* ``pyside6-webEngine``, `QtWebEngine module`_ (since 6.12)
-* ``shiboken6``, `a utility Python module`_.
+* ``PySide6_Essentials``, `essential Qt modules`_
+* ``PySide6_Addons``, `additional Qt modules`_
+* ``PySide6_Pdf``, `Qt PDF module`_ (since 6.12)
+* ``PySide6_WebEngine``, `QtWebEngine module`_ (since 6.12)
 
-``pyside6-pdf`` and ``pyside6-webEngine`` use a different version
-number and are released at a higher frequency to be able to
+These packages have dependencies among themselves, which are always pinned
+to the same release:
+
+* ``PySide6_Essentials`` depends on ``shiboken6``, `a utility Python module`_,
+  which is therefore installed along with it.
+* ``PySide6_Addons`` and ``PySide6_Pdf`` depend on ``PySide6_Essentials``.
+* ``PySide6_WebEngine`` depends on ``PySide6_Addons``.
+
+``PySide6_Pdf`` and ``PySide6_WebEngine`` use a different version
+number and are released more frequently, to be able to
 provide security fixes for the underlying *Chromium* and
-*PDFium* libraries.
+*PDFium* libraries. Their version carries the Chromium version as an
+additional component, for example ``6.12.1.140``.
+
+Two other packages are not installed by default:
+
+* ``shiboken6_generator``, the binding generator used to create the
+  PySide6 bindings (and bindings for your own C++ libraries). It does not
+  depend on any other package, and it is not needed to use PySide6.
+  See :ref:`the FAQ <faq>` for more details.
+* ``PySide6_Examples``, a `package with the Qt for Python examples`_. It depends
+  on the same four packages as ``PySide6``.
+
+Both can be installed together with ``PySide6`` using the ``full`` extra::
+
+    pip install "pyside6[full]"
+
+On Linux, ``PySide6_Addons`` also offers a ``webengine`` extra that installs
+``PySide6_WebEngine``, which is required to use ``QtWebView`` on that platform::
+
+    pip install "pyside6-addons[webengine]"
 
 You can verify this by running ``pip list`` to check the installed
 packages in your Python (virtual) environment::
@@ -54,27 +79,28 @@ packages in your Python (virtual) environment::
   setuptools         78.1.0
   shiboken6          6.12.1
 
-Both ``pyside6-essentials`` and ``pyside6-addons`` contain Qt binaries
+Both ``PySide6_Essentials`` and ``PySide6_Addons`` contain Qt binaries
 (``.so``, ``.dll``, or ``.dylib``) that are used by the Python wrappers
 that enable you to use the Qt modules from Python.
-For example, in the ``QtCore`` module, you will find
+For example, for the ``QtCore`` module, you will find
 on Linux:
 
 * ``PySide6/QtCore.abi3.so``, and
 * ``PySide6/Qt/lib/libQt6Core.so.6``
 
 inside the ``site-packages`` directory of your (virtual) environment.
-The first is the *importable* module which depends on the second file
+The first is the *importable* module, which depends on the second file,
 which is the original QtCore library.
 
 Tools Included
 --------------
 
-PySide6 comes bundled with a set of tools that assist in making the development experience with
-PySide6 more efficient. The list of tools can be found :ref:`here <package_tools>`.
+PySide6 comes bundled with a set of tools that make the development experience
+more efficient. The list of tools can be found :ref:`here <package_tools>`.
 
 .. _`essential Qt modules`: https://pypi.org/project/PySide6-Essentials/
 .. _`additional Qt modules`: https://pypi.org/project/PySide6-Addons/
 .. _`Qt PDF module`: https://pypi.org/project/PySide6-Pdf/
 .. _`QtWebEngine module`: https://pypi.org/project/PySide6-WebEngine/
+.. _`package with the Qt for Python examples`: https://pypi.org/project/PySide6-Examples/
 .. _`a utility Python module`: https://pypi.org/project/shiboken6/
