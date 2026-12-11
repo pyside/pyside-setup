@@ -31,7 +31,7 @@ Project development
         :link-type: ref
 
         to build *Qt Widgets Designer* forms (``.ui`` files),
-        resource files (``.qrc``) and QML type files (``.qmltype``)
+        resource files (``.qrc``) and QML files
         from a ``pyproject.toml`` file.
 
 Widget Development
@@ -71,7 +71,7 @@ QML Development
         :link: pyside6-qmllint
         :link-type: ref
 
-        that verifies the syntactic validity of QML files.
+        to verify the syntactic validity of QML files.
 
     .. grid-item-card:: ``pyside6-qmltyperegistrar``
         :link: pyside6-qmltyperegistrar
@@ -99,7 +99,7 @@ QML Development
         :link-type: ref
 
         to enable quick prototyping with QML files. This tool mimics some of
-        the capabilities of Qt's ``QML`` runtime utility by
+        the capabilities of Qt's ``qml`` runtime utility by
         directly invoking QQmlEngine/QQuickView.
 
     .. grid-item-card:: ``pyside6-svgtoqml``
@@ -163,8 +163,8 @@ PySide Utilities
         :link: pyside6-metaobjectdump
         :link-type: ref
 
-        a tool to print out the metatype information in JSON to be used as
-        input for ``qmltyperegistrar``.
+        to print the metatype information in JSON, to be used as
+        input for ``pyside6-qmltyperegistrar``.
 
 IDE Integration
 ~~~~~~~~~~~~~~~
@@ -196,7 +196,7 @@ Deployment
         :link: pyside6-android-deploy
         :link-type: ref
 
-        to deploy PySide6 application as an Android app targeting different
+        to deploy a PySide6 application as an Android app targeting different
         Android platforms - aarch64, x86_64.
 
     .. grid-item-card:: ``pyside6-ios-deploy``
@@ -217,7 +217,7 @@ Shader Tools
         :link-type: ref
 
         a command-line tool provided by the Qt Shader Tools modules to
-        generate and inspect .qsb files.
+        generate and inspect ``.qsb`` files.
 
 Qt Quick 3D
 ~~~~~~~~~~~
@@ -260,4 +260,5 @@ Qt Quick 3D
     pyside6-balsamui
     pyside6-qmlimportscanner
     pyside6-qsb
+    pyside6-svgtoqml
     vscode-ext

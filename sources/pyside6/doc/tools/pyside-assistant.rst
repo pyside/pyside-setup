@@ -10,8 +10,8 @@ The version of assistant shipped with Qt for Python does not contain
 any documentation.
 
 You can build the Qt for Python documentation in the Qt help file format
-(see :ref:`building_documentation`) and register it for use in `Preferences`
-dialog of ``pyside6-assistant`` (`Edit/Preferences`).
+(see :ref:`building_documentation`) and register it for use in the ``Preferences``
+dialog of ``pyside6-assistant`` (``Edit > Preferences``).
 
 .. image:: pyside6-assistant_screenshot.webp
     :width: 381
