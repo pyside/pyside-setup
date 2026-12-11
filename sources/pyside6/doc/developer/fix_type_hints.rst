@@ -169,8 +169,8 @@ ensures that generated stubs reflect the expected usage of ``str`` rather than `
 
 
 .. _mypy: https://pypi.org/project/mypy/
-.. _Shiboken: https://doc.qt.io/qtforpython-6/shiboken6/index.html
-.. _typesystem: https://doc.qt.io/qtforpython-6/shiboken6/typesystem.html
+.. _Shiboken: https://doc.qt.io/qtforpython-6/shiboken6_generator/index.html
+.. _typesystem: https://doc.qt.io/qtforpython-6/shiboken6_generator/typesystem.html
 .. _contribution guideline: https://wiki.qt.io/Qt_Contribution_Guidelines
 .. _rebuild: https://doc.qt.io/qtforpython-6/building_from_source/index.html
 .. _mapping.py: https://code.qt.io/cgit/pyside/pyside-setup.git/tree/sources/shiboken6/shibokenmodule/files.dir/shibokensupport/signature/mapping.py

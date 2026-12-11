@@ -10,4 +10,4 @@ where one can check if it is valid, or if the generated Python wrapper
 is invalid after the underlying C++ object has been destroyed.
 
 More information on the available functions can be found
-in our [official documentation](https://doc.qt.io/qtforpython/shiboken6/shibokenmodule.html)
+in our [official documentation](https://doc.qt.io/qtforpython/shiboken6_generator/shibokenmodule.html)

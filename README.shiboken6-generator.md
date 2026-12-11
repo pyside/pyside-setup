@@ -33,4 +33,4 @@ example.
 # Documentation
 
 You can find more information about Shiboken in our
-[official documentation page](https://doc.qt.io/qtforpython/shiboken6/).
+[official documentation page](https://doc.qt.io/qtforpython/shiboken6_generator/).
