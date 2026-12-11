@@ -4,7 +4,7 @@ macOS
 Requirements
 ------------
 
-* `Xcode`_ 8.2 (macOS 10.11), 8.3.3 (macOS 10.12), 9 (macOS 10.13), 10.1 (macOS 10.14)
+* `Xcode`_, in the version that your Qt version requires (see `Qt for macOS`_).
 * ``sphinx`` package for the documentation (optional).
 * Depending on your OS, the following dependencies might also be required:
 
@@ -21,13 +21,13 @@ Building from source
 Creating a virtual environment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ``venv`` module allows you to create a local, user-writeable copy of a python environment into
-which arbitrary modules can be installed and which can be removed after use::
+The ``venv`` module allows you to create a local, user-writable copy of a Python environment into
+which you can install arbitrary modules and which you can remove after use::
 
     python -m venv testenv  # your interpreter could be called 'python3'
     source testenv/bin/activate
 
-will create and use a new virtual environment, which is indicated by the command prompt changing.
+These commands create and activate a new virtual environment. The command prompt changes to show this.
 
 Alternatively, you can use the `uv`_ tool, which is popular in the Python community for Python
 project management. The following command creates a virtual environment using `uv`_::
@@ -35,20 +35,20 @@ project management. The following command creates a virtual environment using `u
     uv venv --python <python-version> testenv
     source testenv/bin/activate
 
-.. note:: Since the Qt for Python project still uses `setup.py` and not `pyproject.toml`, currently
-          `uv` can only be used as a replacement for `pyenv` for building Qt for Python. If you
-          have already the `.python-version` file (used by `pyenv`) in the project, make sure to
+.. note:: Since the Qt for Python project still uses ``setup.py`` and not ``pyproject.toml``,
+          currently ``uv`` can only replace ``pyenv`` for building Qt for Python. If you
+          already have the ``.python-version`` file (used by ``pyenv``) in the project, make sure to
           change the version to the `uv`_ Python you want to use.
 
 Setting up CLANG
 ~~~~~~~~~~~~~~~~
 
-If you don't have `libclang` already in your system, you can download from the Qt servers::
+If ``libclang`` is not already installed on your system, you can download it from the Qt servers::
 
     wget https://download.qt.io/development_releases/prebuilt/libclang/libclang-release_23.1.1-based-macos-universal.7z
 
-Extract the files, and leave it in any desired path, and set the environment
-variable required::
+Extract the files, leave them in any path you want, and set the required environment
+variable::
 
     7z x libclang-release_23.1.1-based-macos-universal.7z
     export LLVM_INSTALL_DIR=$PWD/libclang
@@ -56,11 +56,11 @@ variable required::
 Getting PySide
 ~~~~~~~~~~~~~~
 
-Cloning the official repository can be done by::
+You can clone the official repository with::
 
     git clone https://code.qt.io/pyside/pyside-setup
 
-Checking out the version that we want to build, for example, 6.12::
+Check out the version that you want to build, for example, 6.12::
 
     cd pyside-setup && git checkout 6.12
 
@@ -72,14 +72,14 @@ For building the documentation::
 
     pip install -r requirements-doc.txt
 
-.. note:: Keep in mind you need to use the same version as your Qt installation
+.. note:: Keep in mind that you need to use the same version as your Qt installation.
 
 .. note:: With `uv`_, use ``uv pip install ...``
 
 Building PySide
 ~~~~~~~~~~~~~~~
 
-Check your Qt installation path, to specifically use that version of qtpaths to build PySide.
+Check your Qt installation path, to use that specific version of qtpaths to build PySide,
 for example, ``/opt/Qt/6.12.0/gcc_64/bin/qtpaths``.
 
 Build can take a few minutes, so it is recommended to use more than one CPU core::
@@ -98,11 +98,11 @@ First, create the wheels using the `create_wheels.py`_ script::
 
     python create_wheels.py --build-dir=/directory/where/pyside/is/built --no-examples
 
-On successful completion, the wheels will be created in the `dist` directory.
+When the command finishes successfully, the wheels are in the ``dist`` directory.
 
-.. note:: The `build-dir` typically looks like `build/<your_python_environment_name>`. The
-          requirement is that this `build-dir` should contain the `packages_for_wheel` directory.
-          If the `python setup.py` build command was successful, this directory should be present.
+.. note:: The ``build-dir`` typically looks like ``build/<your_python_environment_name>``.
+          It must contain the ``packages_for_wheel`` directory.
+          If the ``python setup.py`` build command was successful, this directory is present.
 
 Finally, to install the wheels, use the following command::
 
@@ -111,7 +111,7 @@ Finally, to install the wheels, use the following command::
 Test installation
 ~~~~~~~~~~~~~~~~~
 
-You can execute one of the examples to verify the process is properly working.
+You can run one of the examples to verify that the process works.
 Remember to properly set the environment variables for Qt and PySide::
 
     python examples/widgets/widgets/tetrix/tetrix.py

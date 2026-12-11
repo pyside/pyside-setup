@@ -17,8 +17,6 @@ Building from Source
   For more details, refer to our :ref:`getting-started` guide. Additionally, you can check the
   :ref:`FAQ <faq>` related to the project.
 
-.. _Quick Start: gettingstarted.html
-
 General Requirements
 --------------------
 
@@ -33,15 +31,15 @@ website.
   any version from 3.10-3.15 may be used.
 * **Qt:** 6.12+ `online installer`_
 * **CMake:** 3.25+ `official CMake website`_
-* **Git:** 2.0+. `official Git website`_
-* **libclang:** The libclang library (supported versions: 16-23, recommended version: 22.1.8+ for 6.12+).
+* **Git:** 2.0+ `official Git website`_
+* **libclang:** The libclang library (supported versions: 16-23, recommended version: 23+ for 6.12+).
   Prebuilt versions for each OS can be `downloaded here`_.
 * Check the `Supported Platforms of Qt`_
 
 Guides per platform
 -------------------
 
-You can refer to the following pages for platform specific instructions:
+You can refer to the following pages for platform-specific instructions:
 
 .. grid:: 1 3 3 3
     :gutter: 2
@@ -90,7 +88,7 @@ You can refer to the following pages for platform specific instructions:
 .. _Raspbian: https://www.raspbian.org/
 .. _ArchlinuxARM: https://archlinuxarm.org/
 
-A normal building command will look like this::
+A typical build command looks like this::
 
     python setup.py install --qtpaths=/path/to/qtpaths \
                             --ignore-git \
@@ -100,36 +98,37 @@ A normal building command will look like this::
                             --verbose-build \
                             --module-subset=Core,Gui,Widgets
 
-Which will build and install the project with **debug** symbols, including the **tests**,
-using **ninja** (instead of make), and considering only the **module subset** of
+This builds and installs the project with **debug** symbols, including the **tests**,
+using **ninja** (instead of make), and only for the **module subset** of
 :mod:`QtCore <PySide6.QtCore>`, :mod:`QtGui <PySide6.QtGui>`, and
 :mod:`QtWidgets <PySide6.QtWidgets>`.
 
-`CMake Unity Build Mode`_ is used by default for speed-up.
+`CMake Unity Build Mode`_ is used by default to speed up the build.
 
 Other important options to consider are:
- * ``--cmake``, to specify the path to the cmake binary,
- * ``--reuse-build``, to rebuild only the modified files,
- * ``--openssl=/path/to/openssl/bin``, to use a different path for OpenSSL,
- * ``--standalone``, to copy over the Qt libraries into the final package to make it work on other
-   machines,
- * ``--build-docs``, to enable the documentation build.
- * ``--doc-build-online``, to build documentation using the online template (by
-   default it uses the offline)
- * ``--sbom``, to generate Software Bill of Materials (SBOM) documents, see
-   :ref:`generating_sboms`.
+
+* ``--cmake``, to specify the path to the cmake binary,
+* ``--reuse-build``, to rebuild only the modified files,
+* ``--openssl=/path/to/openssl/bin``, to use a different path for OpenSSL,
+* ``--standalone``, to copy the Qt libraries into the final package to make it work on other
+  machines,
+* ``--build-docs``, to enable the documentation build,
+* ``--doc-build-online``, to build the documentation with the online template (by
+  default, it uses the offline template),
+* ``--sbom``, to generate Software Bill of Materials (SBOM) documents, see
+  :ref:`generating_sboms`.
 
 Testing the installation
 ------------------------
 
-Once the installation finishes, you will be able to execute any of our examples::
+When the installation finishes, you can run any of our examples::
 
   python examples/widgets/widgets/tetrix/tetrix.py
 
 Running Tests
 -------------
 
-Using the ``--build-tests`` option will enable us to run all the auto tests inside the project::
+Using the ``--build-tests`` option enables you to run all the automatic tests in the project::
 
   python testrunner.py test > testlog.txt
 
@@ -147,13 +146,13 @@ Cross Compilation
 
 Starting from 6.3, it is possible to cross-compile Shiboken (module), and
 PySide. This functionality is still in Technical Preview, which means it could
-change in the future releases.
+change in future releases.
 
 .. important:: The only supported configuration is using a host Linux
    machine to cross-compile to a Linux target platform.
 
-Cross compiling software is a valid use case that many projects rely on,
-however, it is a complicated process that might fail due to many reasons.
+Cross compiling software is a valid use case that many projects rely on.
+However, it is a complicated process that might fail for many reasons.
 
 Before starting with the process, it is important to understand the details of
 the build system, and the goal of cross compilation.
@@ -161,20 +160,20 @@ the build system, and the goal of cross compilation.
 In the build process, a ``Host`` is the computer you are currently using to
 compile, and a ``Target`` is your embedded device that you are compiling for.
 
-Qt for Python is being built using setuptools, and relies on a ``setup.py`` file
+Qt for Python is built with setuptools, and relies on a ``setup.py`` file
 that is called recursively to build Shiboken (module),
 Shiboken (generator), and PySide. As the generator is creating
 the wrappers for the bindings, it's not cross compiled
 for the target.
 Only the Shiboken (module) and PySide are cross compiled.
 
-The building process requires a Qt installation, and a Python interpreter
-on both the host, and the target. The used Qt versions on both platforms
-should have the same minor version. That is, Qt 6.3 (host)
-cannot be used with a Qt 6.2 (target), or the other way around.
+The build process requires a Qt installation and a Python interpreter
+on both the host and the target. The Qt versions on both platforms
+must have the same minor version. For example, Qt 6.3 (host)
+cannot be used with Qt 6.2 (target), or the other way around.
 
 .. note:: It is recommended to use the same version of Qt on both host and target to avoid possible
-  unconventional errors.
+  unexpected errors.
 
 Prerequisites
 ~~~~~~~~~~~~~
@@ -188,8 +187,8 @@ the latest Qt versions, like `Manjaro ARM`_ or `Archlinux ARM`_.
   Installer.
 * (target, host) Install the library and development packages that provide
   C++ headers, linkers, libraries, and compilers.
-* (target, host) Install Python interpreter v3.10 or later
-* (target, host) Install CMake 3.22+
+* (target, host) Install a Python interpreter, version 3.10 or later.
+* (target, host) Install CMake 3.25+.
 
 After installing these prerequisites, copy the ``target`` sysroot to your
 ``host`` computer. This process is tricky, because copying system files from
@@ -207,8 +206,7 @@ for example ``rpi-sysroot``, and perform the copy on your host computer:
     rsync -vR --progress -rl --delete-after --safe-links \
         USERNAME@TARGET_IP:/{lib,usr,opt/vc/lib} rpi-sysroot/
 
-Ensure to replace ``USERNAME`` and ``TARGET_IP`` with your system appropriate
-values.
+Replace ``USERNAME`` and ``TARGET_IP`` with the values for your system.
 
 Option B: Packaging the file system
 ***********************************
@@ -239,8 +237,8 @@ most of the issues you would find with symbolic links:
     from pathlib import Path
     import os
 
-    # Take a sysroot directory and turn all the absolute symlinks and turn them into
-    # relative ones such that the sysroot is usable within another system.
+    # Take a sysroot directory and turn all the absolute symlinks into
+    # relative ones, so that the sysroot is usable within another system.
 
     if len(sys.argv) != 2:
         print(f"Usage is {sys.argv[0]} <sysroot-directory>")
@@ -250,16 +248,21 @@ most of the issues you would find with symbolic links:
 
     def handlelink(filep, subdir):
         link = filep.readlink()
-        if str(link)[0] != "/":
+        if not link.is_absolute():
             return
-        if link.startswith(topdir):
-            return
-        relpath = os.path.relpath((topdir / link).resolve(), subdir)
-        os.unlink(filep)
-        os.symlink(relpath, filep)
+        if link.is_relative_to(topdir):
+            target = link
+        else:
+            # An absolute link in the target system points into its root directory,
+            # which is the sysroot directory on the host.
+            target = topdir / link.relative_to(link.anchor)
+        relpath = os.path.relpath(target, subdir)
+        filep.unlink()
+        filep.symlink_to(relpath)
 
+    # Do not use is_file() here: broken links must be fixed too.
     for f in topdir.glob("**/*"):
-        if f.is_file() and f.is_symlink():
+        if f.is_symlink():
             handlelink(f, f.parent)
 
 Setting up the toolchain
@@ -270,16 +273,16 @@ libraries, and headers, which runs on the host architecture, but generates
 (binaries/executables) for a target architecture.
 For example, from x86_64 to aarch64.
 
-It is recommended to use the official 10.2 `ARM Developer cross compilers`_,
-which you can find on their official website. For this tutorial, we choose
-``aarch64`` target architecture and we will assume that you downloaded the
-`gcc-arm-10.2-2020.11-x86_64-aarch64-none-linux-gnu.tar.xz`_ file,
+We recommend that you use the official `Arm GNU Toolchain`_ (version 15.2.Rel1 in this example),
+which you can find on the Arm website. For this tutorial, we use the
+``aarch64`` target architecture and assume that you downloaded the
+`arm-gnu-toolchain-15.2.rel1-x86_64-aarch64-none-linux-gnu.tar.xz`_ file,
 and unpacked it.
 
-With those compilers, now you need a CMake toolchain file. This is
+Now you need a CMake toolchain file. This is
 a configuration file to set the compilers and sysroot information, together
 with extra options like compilation flags, and other details. You can use the
-following file as an example, but keep in mind they might vary:
+following file as an example, but keep in mind that it might vary:
 
 .. code-block:: cmake
 
@@ -339,7 +342,7 @@ You need to adjust the paths in these two lines::
     set(CROSS_COMPILER /path/to/your/crosscompiling/compilers/)
 
 and replace them with the sysroot directory (the one we called ``rpi-sysroot``),
-and the compilers (the ``gcc-arm-10.2-2020.11-x86_64-aarch64-none-linux-gnu/bin`` directory).
+and the compilers (the ``arm-gnu-toolchain-15.2.rel1-x86_64-aarch64-none-linux-gnu/bin`` directory).
 
 
 Cross compiling PySide
@@ -348,10 +351,10 @@ Cross compiling PySide
 After you have installed the prerequisites and copied the necessary files, you
 should have the following:
 
-* The compilers to cross compile (``gcc-argm-10.2-...``),
+* The compilers to cross compile (``arm-gnu-toolchain-15.2.rel1-...``),
 * The target sysroot (``rpi-sysroot``),
-* The toolchain cmake file (``toolchain-aarch64.cmake``),
-* The ``pyside-setup`` repository,
+* The toolchain CMake file (``toolchain-aarch64.cmake``),
+* The ``pyside-setup`` repository.
 
 An example of the ``setup.py`` invocation might look like the following:
 
@@ -375,15 +378,17 @@ directory, for example:
 
 .. code-block:: bash
 
+    PySide6_Essentials-6.12.0-cp310-abi3-manylinux_2_42_aarch64.whl
+    PySide6_Addons-6.12.0-cp310-abi3-manylinux_2_42_aarch64.whl
     PySide6-6.12.0-cp310-abi3-manylinux_2_42_aarch64.whl
-    shiboken6-6.12.0cp310-abi3-manylinux_2_42_aarch64.whl
+    shiboken6-6.12.0-cp310-abi3-manylinux_2_42_aarch64.whl
 
 
 Troubleshooting
 ***************
 
 * If the auto-detection mechanism fails to find the Python or Qt installations
-  you have in your target device, you can use two additional options::
+  you have on your target device, you can use two additional options::
 
       --python-target-path=...
 
@@ -398,8 +403,8 @@ Troubleshooting
 
 .. _`Manjaro ARM`: https://manjaro.org/products/download/arm
 .. _`Archlinux ARM`: https://archlinuxarm.org
-.. _`ARM Developer Cross Compilers`: https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-a/downloads
-.. _`gcc-arm-10.2-2020.11-x86_64-aarch64-none-linux-gnu.tar.xz`: https://developer.arm.com/-/media/Files/downloads/gnu-a/10.2-2020.11/binrel/gcc-arm-10.2-2020.11-x86_64-aarch64-none-linux-gnu.tar.xz
+.. _`Arm GNU Toolchain`: https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
+.. _`arm-gnu-toolchain-15.2.rel1-x86_64-aarch64-none-linux-gnu.tar.xz`: https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-aarch64-none-linux-gnu.tar.xz
 
 .. _generating_sboms:
 
@@ -473,24 +478,24 @@ The documents describe:
 Building the documentation
 --------------------------
 
-Starting from 6.3, the documentation is not being built by default.
+Starting from 6.3, the documentation is not built by default.
 When using the second option described in this section, make sure to use the
 ``--build-docs`` option.
 
-Install the specific documentation requirements in your Python virtual
+Install the documentation requirements in your Python virtual
 environment::
 
     pip install -r requirements-doc.txt
 
 You can find the ``requirements-doc.txt`` file in the root of the repository.
 
-Starting from 5.15, there are two options to build the documentation:
+There are two options to build the documentation:
 
 1. Building the base documentation (no API)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The process of parsing Qt headers to generate the PySide API documentation can take several
-minutes, this means that modifying a specific section of the documentation we currently have, might
+minutes. This means that modifying a specific section of the documentation can
 become a hard task. You may only care about the base documentation, which comprises all the
 documentation except for the API documentation.
 
@@ -508,23 +513,23 @@ This will generate an ``html/`` directory with the following structure::
             ├── index.html
             └── ...
 
-so you can open the main page ``html/pyside6/index.html`` on your browser to check the generated
+so you can open the main page ``html/pyside6/index.html`` in your browser to check the generated
 files.
 
 This is useful when updating the general sections of the documentation, adding tutorials,
 modifying the build instructions, and more.
 
-.. note:: In case you are interested in only generating the Example Gallery,
-          you would need to run ``python tools/example_gallery/main.py`` to
-          generate the examples ``documentation`` for the gallery. This will
-          also be used internally by the ``build_base_docs`` target
+.. note:: If you only want to generate the Example Gallery,
+          run ``python tools/example_gallery/main.py`` to
+          generate the example documentation for the gallery. The
+          ``build_base_docs`` target also uses this script internally.
 
 
 2. Building the documentation (Base + API)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The documentation is being generated using **qdoc** to get the API information, and also **sphinx**
-for the local Python related notes.
+The documentation is generated with **qdoc** for the API information, and with **sphinx**
+for the Python-specific notes.
 
 The system requires the ``libxml2`` and ``libxslt`` libraries.
 
@@ -543,7 +548,7 @@ to get the HTML files), you can go to the generated
 
     ninja apidoc
 
-You can add ``-j X``, to perform the build process in parallel with
+Add ``-j X`` to run the build process in parallel with
 X processes.
 
 .. note:: The :command:`apidoc` make target builds offline documentation in ``QCH``
@@ -576,7 +581,7 @@ Viewing offline documentation
 The offline documentation (QCH) can be viewed using the *Qt Creator* IDE or
 *Qt Assistant*, which is a standalone application for viewing QCH files.
 
-To view the QCH using *Qt Creator*, following the instructions outlined in
+To view the QCH using *Qt Creator*, follow the instructions outlined in
 `Using Qt Creator Help Mode <https://doc.qt.io/qtcreator/creator-how-to-add-external-documentation.html>`_.
 If you chose to use *Qt Assistant* instead, use the following command to register
 the QCH file before launching *Qt Assistant*::
@@ -586,10 +591,10 @@ the QCH file before launching *Qt Assistant*::
 Troubleshooting documentation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The documentation uses intersphinx to link from the PySide to the
+The documentation uses intersphinx to link from the PySide documentation to the
 Shiboken documentation. This can fail if
 
-* the default ``QCH`` format is used; in which case the required ``objects.inv``
+* the default ``QCH`` format is used. In this case, the required ``objects.inv``
   files are not generated. Use ``--doc-build-online``.
 * base and full doc builds are mixed, resulting in wrong values for the
   intersphinx location in the CMake files. Re-run ``cmake`` to fix this.
@@ -597,7 +602,8 @@ Shiboken documentation. This can fail if
 Using the internal tools
 ------------------------
 
-A set of tools can be found under the ``tools/`` directory inside the ``pyside-setup`` repository.
+You can find a set of tools in the ``tools/`` directory of the ``pyside-setup`` repository.
+Run the commands below from that directory.
 
 * ``checklibs.py``: Script to analyze dynamic library dependencies of Mach-O binaries.
   To use this utility, just run::
@@ -622,18 +628,18 @@ A set of tools can be found under the ``tools/`` directory inside the ``pyside-s
   The aim is to help developers debug issues that they may encounter using the PySide imports on
   Windows. The user should then provide the generated log file.
 
-  Incidentally it can also be used for any Windows executables, not just Python.
+  Incidentally, it can also be used for any Windows executables, not just Python.
   To use it just run::
 
     python debug_windows.py
 
-* ``missing_bindings.py``: This script is used to compare the state of PySide and PyQt
-  regarding available modules and classses. This content is displayed in our `wiki page`_,
+* ``missing_bindings/main.py``: This script is used to compare the state of PySide and PyQt
+  regarding available modules and classes. This content is displayed in our `wiki page`_,
   and can be used as follows::
 
-    python missing_bindings.py --qt-version 6.12.0 -w all
+    python missing_bindings/main.py --qt-version 6.12.0 -w all
 
-.. note:: The script relies on BeautifulSoup to parse the content and generate a list of the
+.. note:: The script relies on `BeautifulSoup`_ to parse the content and generate a list of the
    missing bindings.
 
 .. _repository: https://github.com/liyanage/macosx-shell-scripts/
