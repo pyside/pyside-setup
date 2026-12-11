@@ -9,7 +9,7 @@ need the QtGraphs module that provides many types of plots and options to
 graphically represent data.
 
 The relevant class for a plot is the GraphsView QML type, to which axes and
-data series can be added. As a first step, try including then without any data
+data series can be added. As a first step, try including them without any data
 to plot.
 
 Make the following highlighted changes to :code:`main_widget.py` from the

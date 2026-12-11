@@ -12,8 +12,8 @@ manual deployment steps.
 
 > **Note**: Boot to Qt comes with PySide6 pre-installed in its Python environment, so you can start
 > developing and deploying PySide6 applications right away without needing to install additional
-> packages. Each first minor release of Qt for Device Creation (eg: 6.8.0) does not include PySide6.
-> The further sub-releases (eg: 6.8.1, 6.8.2) includes PySide6.
+> packages. The first release of Qt for Device Creation (for example, 6.8.0) does not include PySide6.
+> The later patch releases (for example, 6.8.1 and 6.8.2) include PySide6.
 
 ## Prerequisites
 
@@ -26,14 +26,14 @@ manual deployment steps.
 ## Setting Up Boot to Qt on Raspberry Pi
 
 1. **Download Boot to Qt Image**
-   - Obtain the Boot to Qt image for Raspberry Pi as mentioned using the Qt maintenance tool in
+   - Obtain the Boot to Qt image for Raspberry Pi with the Qt Maintenance Tool, as described in
      [Installing Boot to Qt Software Stack][installing-boot2qt]
    - Ensure the image you downloaded has PySide6 pre-installed in the Python environment.
 
 2. **Flash the Image to an SD Card**
    - Use Qt Creator to flash the Boot to Qt image to an SD card by following the instructions in
      [Flashing the Image to an SD Card][flashing-image]
-   - Alternatively, use a tool like `balenaEtcher` or `dd` to write the image download in step 1 to
+   - Alternatively, use a tool like `balenaEtcher` or `dd` to write the image downloaded in step 1 to
      the SD card.
    - **Using balenaEtcher:**
      1. Download and install balenaEtcher from [balena.io][balenaetcher].
@@ -53,7 +53,8 @@ manual deployment steps.
 
 3. **Boot the Raspberry Pi**
    - Insert the newly flashed SD card into the Raspberry Pi.
-   - Power on your device (make sure you are connected to the network)
+   - Power on your device (make sure you are connected to the network).
+
 
 4. **Verify Boot to Qt is Running**
    - Ensure the Raspberry Pi boots into Boot to Qt. The device starts with Boot to Qt Demo Launcher

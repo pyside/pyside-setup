@@ -8,8 +8,8 @@ Using Qt Creator's QML Debugger for a PySide6 QML Application
 
 Besides the C++ debugger, *Qt Creator* provides a `QML debugger`_ which lets you
 inspect JavaScript code. It works by connecting to a socket server run by the
-:class:`~PySide6.QtQml.QmlEngine` instance. The port is passed on the command line. To enable it,
-add the below code to your QML application:
+:class:`~PySide6.QtQml.QQmlEngine` instance. The port is passed on the command line. To enable it,
+add the following code to your QML application:
 
 .. code-block:: python
 
@@ -31,7 +31,7 @@ For instructions on how to use the QML debugger, see
 `Debugging a Qt Quick Example Application`_.
 
 .. note:: The code should be removed or disabled when shipping the application
-          as it poses a security risk.
+          because it poses a security risk.
 
 Using the Qt Python VSCode Extension
 ====================================

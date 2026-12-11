@@ -33,7 +33,7 @@ On top of that we want two reactions whenever something changes:
 * log the cart's state after any change (we only need the **new** state).
 
 These three needs map exactly onto the three decorators, as you will see:
-``total`` becomes a :func:`~PySide6.QtQmlFeatures.computed`, the price jump
+``total`` becomes a :func:`~PySide6.QtQmlFeatures.computed`, the price-jump
 warning becomes a :func:`~PySide6.QtQmlFeatures.watch`, and the logging becomes
 an :func:`~PySide6.QtQmlFeatures.effect`.
 
@@ -99,7 +99,7 @@ property ``name``, the ``old`` value, the ``new`` value, and the ``owner``.
    :linenos:
    :lines: 5-
 
-The price jump warning that lived inside the manual setter in Step 1 is now a
+The price-jump warning that lived inside the manual setter in Step 1 is now a
 self-contained method. Because the :class:`~PySide6.QtQmlFeatures.Change` gives
 us both ``change.old`` and ``change.new``, we can compare them directly. A
 ``@watch`` callback only runs when the value actually changes. Setting a
@@ -217,7 +217,8 @@ while ``load_qml_component`` lets Python own and drive the view.
    on demand after either input changes.
 
 .. note:: :class:`~PySide6.QtQmlFeatures.load_qml_component` is part of the
-   :mod:`PySide6.QtQmlFeatures` technical preview. See the
+   :mod:`PySide6.QtQmlFeatures` technical
+   preview. See the
    :mod:`PySide6.QtQmlFeatures` module reference for its full description.
 
 Where to go next

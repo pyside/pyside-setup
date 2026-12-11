@@ -41,7 +41,7 @@ moving on to the next one, resulting in a robust and scalable finance manager ap
 
 [SQLalchemy]: https://www.sqlalchemy.org/
 [FastApi]: https://fastapi.tiangolo.com/
-[PyDantic]: https://pydantic-docs.helpmanual.io/
+[PyDantic]: https://docs.pydantic.dev/latest/
 
 ```{toctree}
 :maxdepth: 1

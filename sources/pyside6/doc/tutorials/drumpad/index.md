@@ -17,7 +17,7 @@ integrate PySide6 with an existing Qt Design Studio project. If you want to lear
 Design Studio, check the [available tutorials][qt-design-studio-tutorials].
 ```
 
-The project consists in a single "drumpad" screen that can be used to play different sound effects.
+The project consists of a single "drumpad" screen that can be used to play different sound effects.
 The screen is composed of a responsive grid of buttons, each playing a different sound. In addition,
 a waveform display shows the audio amplitude over time using [Qt Multimedia] features.
 
@@ -27,8 +27,8 @@ a waveform display shows the audio amplitude over time using [Qt Multimedia] fea
 
 Before starting the tutorial, we need to understand the Qt Design Studio project workflow first.
 
-1. **Create a QML project using Qt Design Studio**: Develop the application UI in a user
-friendly way. You can visually design components, screens and animations without writing QML code
+1. **Create a QML project using Qt Design Studio**: Develop the application UI in a user-friendly
+way. You can visually design components, screens and animations without writing QML code
 manually.
 
 2. **Export the project**: Create a Python project using the Qt Design Studio generator.
@@ -55,13 +55,13 @@ Qt Design Studio offers a Python project template generator. The option can be e
 When the setting is enabled, Qt Design Studio will create a `Python` folder in the project directory,
 containing the `main.py` and `pyproject.toml` files as well as the `autogen` folder. The `autogen`
 folder contains the `settings.py` file, which is used to set up the project root path, the QML
-import paths and other Qt specific settings.
+import paths and other Qt-specific settings.
 
 ## Python development
 
 The project contains three Python files that define QML elements located in the `Python/audio`
 folder. They belong to the `Audio` QML module. The QML code expects that they exist. Otherwise, the
-application can not be executed.
+application cannot be executed.
 
 The `AudioEngine` QML element is responsible for playing audio files. It uses the `QSoundEffect`
 class from the [Qt Multimedia] module to play the audio files. It also provides [Qt Signals] for
@@ -143,8 +143,8 @@ pyside6-deploy --name Drumpad
 This will create a standalone executable for the application in the project directory.
 
 ```{important}
-Make sure to fulfil the [pyside6-deploy requirements] for your platform. Otherwise, the tool will
-not detect that the example code uses Qt Multimedia module. In that case, the produced
+Make sure to fulfill the [pyside6-deploy requirements] for your platform. Otherwise, the tool will
+not detect that the example code uses the Qt Multimedia module. In that case, the produced
 executable will not work properly.
 ```
 

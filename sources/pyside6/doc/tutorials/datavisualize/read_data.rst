@@ -16,7 +16,7 @@ In this chapter, you will learn to use pandas to read and filter CSV data.
 In addition, you could pass the data file through a command-line option to your
 script.
 
-The following python script, :code:`main.py`, demonstrates how to do it:
+The following Python script, :code:`main.py`, demonstrates how to do it:
 
 .. literalinclude:: datavisualize1/main.py
    :language: python
@@ -31,7 +31,7 @@ Try running the script in the following way to check if you get desired output:
 
 ::
 
-    $python datavisualize1/main.py -f all_hour.csv
+        $ python datavisualize1/main.py -f all_hour.csv
                               time   latitude   longitude  depth    ...      magNst     status  locationSource  magSource
     0  2019-01-10T12:11:24.810Z  34.128166 -117.775497   4.46    ...         6.0  automatic              ci         ci
     1  2019-01-10T12:04:26.320Z  19.443333 -155.615997   0.72    ...         6.0  automatic              hv         hv

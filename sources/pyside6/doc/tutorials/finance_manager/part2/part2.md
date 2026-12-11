@@ -113,4 +113,4 @@ database to a separate server.
 
 [SQLalchemy]: https://www.sqlalchemy.org/
 [FastApi]: https://fastapi.tiangolo.com/
-[PyDantic]: https://pydantic-docs.helpmanual.io/
+[PyDantic]: https://docs.pydantic.dev/latest/

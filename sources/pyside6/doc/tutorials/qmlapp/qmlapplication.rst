@@ -4,10 +4,10 @@
 QML Application Tutorial
 #########################
 
-This tutorial provides a quick walk-through of a python application
+This tutorial provides a quick walk-through of a Python application
 that loads a QML file. QML is a declarative language that lets you
 design UIs faster than a traditional language, such as C++. The
-QtQml and QtQuick modules provides the necessary infrastructure for
+QtQml and QtQuick modules provide the necessary infrastructure for
 QML-based UIs.
 
 In this tutorial, you'll also learn how to provide data from Python
@@ -21,11 +21,11 @@ Before you begin, install *Qt Creator* from
 are handled by *Qt Creator*. By default, *Qt Creator* will prompt you
 to install PySide6 at the appropriate places.
 
-The following step-by-step instructions guide you through application
+The following step-by-step instructions guide you through the application
 development process using *Qt Creator*:
 
-#. Open *Qt Creator* and select **File > New File or Project..** menu item
-   to open following dialog:
+#. Open *Qt Creator* and select the **File > New File or Project...** menu item
+   to open the following dialog:
 
    .. image:: newpyproject.webp
 
@@ -35,20 +35,20 @@ development process using *Qt Creator*:
    .. image:: pyprojname.webp
 
 #. Give a **Name** to your project, choose its location in the
-   filesystem, and select **Finish** to create an empty ``main.py``
+   file system, and select **Finish** to create an empty ``main.py``
    and ``pyproject.toml``.
 
    .. image:: pyprojxplor.webp
 
-   This should create a ``main.py`` and ```pyproject.toml`` files
+   This should create a ``main.py`` and ``pyproject.toml`` files
    for the project.
 
 #. Download :download:`Main.qml<App/Main.qml>`, :download:`qmldir<App/qmldir>`
    and :download:`logo.png <App/logo.png>` and place them in a subdirectory
-   named `App` in your project folder. This creates a basic QML module.
+   named ``App`` in your project folder. This creates a basic QML module.
 
-#. Double-click on ``pyproject.toml``` to open it in edit mode, and append
-   ``view.qml`` and ``logo.png`` to the **files** list. This is how your
+#. Double-click on ``pyproject.toml`` to open it in edit mode, and append
+   ``App/Main.qml``, ``App/logo.png``, and ``App/qmldir`` to the **files** list. This is how your
    project file should look after this change:
 
    .. code::
@@ -78,12 +78,12 @@ development process using *Qt Creator*:
       :emphasize-lines: 21-24
 
    .. note:: Setting the resize policy is important if you want the
-      root item to resize itself to fit the window or vice-a-versa.
+      root item to resize itself to fit the window or vice versa.
       Otherwise, the root item will retain its original size on
       resizing the window.
 
 #. You can now expose the ``data_list`` variable as a QML initial
-   property, which will be consumed by the QML ListView item in ``view.qml``.
+   property, which will be consumed by the QML ListView item in ``Main.qml``.
 
    .. literalinclude:: main.py
       :linenos:

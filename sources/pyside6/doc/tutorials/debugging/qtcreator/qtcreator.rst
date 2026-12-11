@@ -18,7 +18,7 @@ Here are the steps:
        :alt: creation of custom executable
        :align: center
 
-3. Click on Custom Executable and `Create` a new configuration. Feed in the
+3. Click on Custom Executable and **Create** a new configuration. Feed in the
    details like shown below.
 
    .. image:: custom_executable_run_config.png
@@ -31,7 +31,7 @@ Here are the steps:
        :alt: start debugging without deployment
        :align: center
 
-You will now hit you breakpoint and can start debugging your code.
+You will now hit your breakpoint and can start debugging your code.
 
 .. image:: breakpoint_cpp.png
     :alt: breakpoint cpp
