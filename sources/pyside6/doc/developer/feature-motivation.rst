@@ -8,12 +8,12 @@ History
 -------
 
 In PySide user story PYSIDE-1019, we tested certain ways to
-make PySide more pythonic. The first idea was to support some
+make PySide more Pythonic. The first idea was to support some
 way to allow for ``snake_case`` function names.
 
-This feature is possible with relatively low compatibility
-problems, because having the same function with different names
-would be not so nice, but a possible low-effort solution.
+This feature causes relatively few compatibility problems.
+Having the same function with different names is not very nice,
+but it is a low-effort solution.
 
 When going to ``true_property``, things become different. When we
 support properties as first class objects instead of getter
@@ -29,8 +29,8 @@ Why are features selectable per-module?
 ---------------------------------------
 
 Suppose you have some pre-existing code. Maybe you use some downloaded
-code or you generated an interface file. When you now decide to
-use a feature, you don't want all this existing stuff to become
+code or you generated an interface file. When you decide to
+use a feature, you do not want all this existing code to become
 incorrect. By using the statement
 
 .. code-block:: python
@@ -44,8 +44,8 @@ be influenced by this decision and can stay unchanged.
 Why dunder, and why not __future__?
 -----------------------------------
 
-In a few cases in Python 3, for example to allow new typing syntax in 3.9
-from more recent versions, there is the future statement
+In a few cases in Python 3, for example to allow the new typing syntax in
+Python 3.9, there is the future statement
 
 .. code-block:: python
 
@@ -54,13 +54,13 @@ from more recent versions, there is the future statement
 That is a statement that can only appear at the beginning of a module,
 and it switches how the Python parser works.
 
-Our first idea was to mimick this behavior for PySide, although we are
-a bit cheating: The feature statement is not a syntactical construct,
+Our first idea was to mimic this behavior for PySide, although we
+cheat a bit: the feature statement is not a syntactical construct,
 and we cannot easily forbid that it is in the middle of a module.
 
 We then realized that the intention of Python's ``__future__`` import and
-PySide's ``__feature__`` import are different: While Python implies by
-``__future__`` some improvement, we do not want to associate with
+PySide's ``__feature__`` import are different: While Python implies an
+improvement with ``__future__``, we do not want to imply this with
 ``__feature__``. We simply think that some users who come from Python may
 like our features, while others are used to the C++ convention and
 consider something that deviates from the Qt documentation as drawback.
@@ -80,15 +80,14 @@ By using the statement
 
     from __feature__ import snake_case
 
-all methods of all classes used in this module are changing their name.
+all methods of all classes used in this module change their name.
 
 The algorithm to change names is this:
 
-* if the name has less than 3 chars, or
-* if two upper chars are adjacent, or
-* if the name starts with ``gl`` (which marks OpenGL),
-* the name is returned unchanged. Otherwise
-* a single upper char ``C`` is replaced by ``_c``
+* The name is returned unchanged if it has fewer than 3 characters,
+  if two uppercase characters are adjacent,
+  or if the name starts with ``gl`` (which marks OpenGL).
+* Otherwise, each single uppercase character ``C`` is replaced by ``_c``.
 
 
 The true_property feature
@@ -103,8 +102,8 @@ By using the statement
 all methods of all classes used in this module which are declared in the Qt
 documentation as property become real properties in Python.
 
-This feature is incompatible with the past and cannot coexist; it is
-the reason why the feature idea was developed at all.
+This feature is incompatible with earlier code and cannot coexist with it. It is
+the reason why we developed the feature idea at all.
 
 
 Normal Properties
@@ -116,7 +115,7 @@ Normal properties have the same name as before:
 
     QtWidgets.QLabel().color()
 
-becomes as property
+becomes a property
 
 .. code-block:: python
 
@@ -128,7 +127,7 @@ When there is also a setter method,
 
     QtWidgets.QLabel().setColor(value)
 
-becomes as property
+becomes a property
 
 .. code-block:: python
 
@@ -147,7 +146,7 @@ Special properties are those with non-standard names.
 
     QtWidgets.QLabel().size()
 
-becomes as property
+becomes a property
 
 .. code-block:: python
 
@@ -159,13 +158,13 @@ But here we have no setSize function, but
 
     QtWidgets.QLabel().resize(value)
 
-which becomes as property
+which becomes a property
 
 .. code-block:: python
 
     QtWidgets.QLabel().size = value
 
-In that case, the setter does not become swallowed, because so many
+In that case, the property does not swallow the setter, because so many
 people are used to the ``resize`` function.
 
 
@@ -224,7 +223,7 @@ Name Clashes and Solution
 
 There are some rare cases where a property already exists as a function,
 either with multiple signatures or having parameters.
-This is not very nice in C++ as well, but for Python this is forbidden.
+This is not nice in C++ either, but in Python it is forbidden.
 Example:
 
 .. code-block:: python
@@ -247,7 +246,7 @@ different name for the property by appending an underscore.
     >>> QtCore.QTimer.singleShot_
     <property object at 0x118e5f8b0>
 
-We hope that these clashes can be removed in future Qt versions.
+We hope that future Qt versions remove these clashes.
 
 
 The __feature__ import

@@ -21,22 +21,23 @@ The removal of Python versions is tied to their lifetime
   values `Py_LIMITED_API`, `PY_VERSION_HEX` and simplify or
   remove conditions if possible.
 - Check the usages of `_PepRuntimeVersion()` for outdated versions
-- Run the tests and some examples. There might actually
+- Run the tests and some examples. There might be
   some version checks in Python code that trigger
   (see for example
-   `sources/shiboken6/shibokenmodule/files.dir/shibokensupport/signature/parser.py:70`).
+   `sources/shiboken6/shibokenmodule/files.dir/shibokensupport/signature/parser.py`).
 
 ## Byte code checks
 
 There are 2 places where the Python byte code is checked:
 
-1st, there is a check for constructing an enum value without parameters (legacy
-forgiveness feature `ENOPT_NO_ZERODEFAULT` at
-`sources/pyside6/tests/pysidetest/enum_test.py:212`,
-`sources/shiboken6/libshiboken/sbkfeature_base.cpp:118`).
+First, there is a check for constructing an enum value without parameters (legacy
+forgiveness feature `ENOPT_NO_ZERODEFAULT`). See the functions
+`LOAD_ATTR_OpCode()` and `PUSH_NULL_OpCode()` in
+`sources/shiboken6/libshiboken/sbkfeature_base.cpp` and the test
+`sources/pyside6/tests/pysidetest/enum_test.py`.
 
-2nd, there is a check for star imports (required for lazy initialization) at
-`sources/shiboken6/libshiboken/sbkmodule.cpp:300`.
+Second, there is a check for star imports (required for lazy initialization) in
+the function `isImportStar()` in `sources/shiboken6/libshiboken/sbkmodule.cpp`.
 
 This needs to be adapted when the byte code changes in Python
 (see code comments).
@@ -52,13 +53,13 @@ It is recommended to build a release and a debug version of it and check
 whether PySide works with it from time to time.
 
 It is possible that some breakages occur that are fixed later in the
-development process, so, one should not prematurely submit fixes to PySide.
+development process, so do not submit fixes to PySide too early.
 
-A debug version of CPython can be build from a shadow build directory
+A debug version of CPython can be built from a shadow build directory
 using:
 ```
 <src_dir>/configure --prefix=<target_dir> --enable-shared --with-ensurepip=install \
-   -with-pydebug --with-trace-refs --with-valgrind \
+   --with-pydebug --with-trace-refs --with-valgrind \
    "CFLAGS=-O0 -g -fno-inline -fno-omit-frame-pointer" CPPFLAGS=-O0 LDFLAGS=-O0
 make && make install
 ```

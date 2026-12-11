@@ -1,9 +1,10 @@
 # Signalmanager
 
-# Description
+## Description
 
-The class `Signalmanager` in *p/sources/pyside6/libpyside* takes care of routing
-Qt signals to the receivers (files *signalmanager.cpp*, *qobjectconnect.cpp*,
+The namespace `PySide::SignalManager` in *sources/pyside6/libpyside* takes care
+of routing Qt signals to the receivers (files *signalmanager.cpp*,
+*qobjectconnect.cpp*, *dynamicslot.cpp*, *pysideqslotobject_p.cpp*,
 *pysidesignal.cpp*).
 
 There are several kinds of receivers:
@@ -18,16 +19,23 @@ There are several kinds of receivers:
 
 Proper Qt connections where `QObject.disconnect()`, `QObject.sender()` and
 `QObject.connectNotify()` work are desirable also for receivers that are not
-`QObject`s. This is achieved by using a `QObject`-derived class
-`GlobalReceiverV2` for a receiver which has a dynamic slot created by
-`QMetaObjectBuilder` to route connected signals to the Python receiver (based
-on internal class `DynamicSlotDataV2`).
+`QObject`s. This is achieved by connecting to a Python callable using a
+class derived from `QtPrivate::QSlotObjectBase` (`PySideQSlotObject`), which is
+passed to `QObjectPrivate::connect(QObject*,int,QtPrivate::QSlotObjectBase*)`.
+`PySideQSlotObject` holds a `DynamicSlot` (*dynamicslot.cpp*) that calls the
+Python receiver. There are different kinds of `DynamicSlot`, depending on the
+type of the callable:
+- `CallbackDynamicSlot` for functions and other callables. It keeps a reference
+  on the callable.
+- `MethodDynamicSlot` for methods of non-`QObject`-derived classes (see below).
 
-The instances of  `GlobalReceiverV2` are stored in a hash on the receiver
-Python objects in `Signalmanager`.
-
-`QMetaObject::connect(QObject*,int,QObject*,int)` is used to make the
-connections based on meta method indexes.
+For each of these connections, `Signalmanager` keeps a hash from the
+connection parameters (sender, signal index, receiver object and method) to the
+`QMetaObject::Connection`. It is needed for the following tasks:
+- Disconnecting: the `QMetaObject::Connection` is found by the parameters.
+- Tracking the lifetime of the sender: the entries are removed on
+  `QObject::destroyed()`.
+- Tracking the lifetime of the receiver (see below).
 
 Normally, a reference should be kept on the receiver callable. However, in the
 case of a method of a non-`QObject`-derived class, the connection should be
@@ -37,6 +45,9 @@ case (`signal.connect(foo.slot)`) is a partially bound function which has the
 reference is kept on the method. A weak reference with destruction callback is
 kept for `self`.
 
+Connections to `QObject`-derived receivers with an existing slot use
+`QMetaObject::connect(QObject*,int,QObject*,int)` based on meta method indexes.
+
 ## Issues
 
 - [Receiver Leak PYSIDE-1057](https://qt-project.atlassian.net/browse/PYSIDE-1057)
@@ -44,15 +55,3 @@ kept for `self`.
 - Various issues related to threading and object deletion, solved by workarounds
   ([PYSIDE-2646](https://qt-project.atlassian.net/browse/PYSIDE-2646))
 - Complicated code, hard to maintain
-- Disconnect does not work for `QObject.connect()` with context argument; it also
-  leaks methods
-
-## Plans
-
-Change
-[QObject: Add connect() overload with context arg acab25a3ccb836818e5089b23d40196bc7414b7a](https://codereview.qt-project.org/c/pyside/pyside-setup/+/536298)
-implements a connection based on `QtPrivate::QSlotObjectBase` and
-`QObjectPrivate::connect(QObject*,int,QObject*,QtPrivate::QSlotObjectBase*)`
-(*pysideqslotobject.cpp*). This could in principle enable removing
-`GlobalReceiverV2`, but requires keeping the `QMetaObject::Connection` for
-disconnecting.

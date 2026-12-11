@@ -18,9 +18,9 @@ See [Adapt to new Qt versions](developer-adapt-qt).
 ## Code base
 
 - Since [Unity](https://qt-project.atlassian.net/browse/QTBUG-109394) builds
-  are now default, Non-Unity builds need to be checked in intervals
+  are now default, Non-Unity builds need to be checked at intervals
   (by passing `--no-unity` to *setup.py*).
-- `clang-tidy` warnings and Qt deprecations need to be checked in regular
+- `clang-tidy` warnings and Qt deprecations need to be checked at regular
   intervals.
 
 ## Updating examples
@@ -39,8 +39,9 @@ See also [Add a new example or port one](developer-add-port-example).
 
 ## Documentation
 
-Some things need to be checked in regular intervals:
+Some things need to be checked at regular intervals:
+
 - List of C++ overviews used in PySide
   (see [Maintaining additionaldocs.lst](maintaining-additionaldocs) ).
 - Documentation warnings
-- Module overviews in `sources/pyside6/doc/developer/extras`
+- Module overviews in `sources/pyside6/doc/extras`.
