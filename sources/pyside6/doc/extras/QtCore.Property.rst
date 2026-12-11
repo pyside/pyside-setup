@@ -62,6 +62,8 @@ PySide6.QtCore.Property
     The ``final``, ``virtual`` and ``override`` are relevant for use
     in QML, see `Property Shadowing and Override Semantics`_.
 
+    .. note:: The property type needs to be imported to module level scope (no module name).
+
     Properties compared with Python properties
     ------------------------------------------
 

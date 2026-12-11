@@ -25,3 +25,5 @@ PySide6.QtQml.ListProperty
       :param bool user: Not used in QML
       :param bool constant: Whether the property is constant
       :param bool final: Whether the property is final
+
+    .. note:: The element type needs to be imported to module level scope (no module name).
