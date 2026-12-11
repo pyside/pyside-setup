@@ -1,1 +1,53 @@
-[{"classes": [{"className": "EnumSample", "qualifiedClassName": "EnumSample", "object": true, "superClasses": [{"access": "public", "name": "QObject"}], "classInfos": [{"name": "QML.Element", "value": "auto"}], "enums": [{"name": "DecoratedIntEnum", "isClass": true, "isFlag": false, "type": "int", "values": ["VALUE_0", "VALUE_1"]}, {"name": "DecoratedIntFlag", "isClass": true, "isFlag": true, "type": "int", "values": ["FLAG_1", "FLAG_2"]}]}], "outputRevision": 68, "QML_IMPORT_NAME": "Enums", "QML_IMPORT_MAJOR_VERSION": 1, "QML_IMPORT_MINOR_VERSION": 0, "QT_MODULES": ["QtCore", "QtQml"]}]
+[
+    {
+        "classes": [
+            {
+                "className": "EnumSample",
+                "qualifiedClassName": "EnumSample",
+                "object": true,
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ],
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "auto"
+                    }
+                ],
+                "enums": [
+                    {
+                        "name": "DecoratedIntEnum",
+                        "isClass": true,
+                        "isFlag": false,
+                        "type": "int",
+                        "values": [
+                            "VALUE_0",
+                            "VALUE_1"
+                        ]
+                    },
+                    {
+                        "name": "DecoratedIntFlag",
+                        "isClass": true,
+                        "isFlag": true,
+                        "type": "int",
+                        "values": [
+                            "FLAG_1",
+                            "FLAG_2"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "outputRevision": 68,
+        "QML_IMPORT_NAME": "Enums",
+        "QML_IMPORT_MAJOR_VERSION": 1,
+        "QML_IMPORT_MINOR_VERSION": 0,
+        "QT_MODULES": [
+            "QtCore",
+            "QtQml"
+        ]
+    }
+]

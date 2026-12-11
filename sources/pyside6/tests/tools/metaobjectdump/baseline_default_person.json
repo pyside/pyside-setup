@@ -1,1 +1,97 @@
-[{"classes": [{"className": "Person", "qualifiedClassName": "Person", "object": true, "superClasses": [{"access": "public", "name": "QObject"}], "classInfos": [{"name": "QML.Element", "value": "anonymous"}], "properties": [{"name": "name", "type": "QString", "index": 0, "read": "name", "notify": "name_changed", "write": "name"}, {"name": "shoe_size", "type": "int", "index": 1, "read": "shoe_size", "notify": "shoe_size_changed", "write": "shoe_size"}], "signals": [{"access": "public", "name": "name_changed", "arguments": [], "returnType": "void"}, {"access": "public", "name": "shoe_size_changed", "arguments": [], "returnType": "void"}]}, {"className": "Boy", "qualifiedClassName": "Boy", "object": true, "superClasses": [{"access": "public", "name": "Person"}], "classInfos": [{"name": "QML.Element", "value": "auto"}]}, {"className": "Girl", "qualifiedClassName": "Girl", "object": true, "superClasses": [{"access": "public", "name": "Person"}], "classInfos": [{"name": "QML.Element", "value": "auto"}]}], "outputRevision": 68, "QML_IMPORT_NAME": "People", "QML_IMPORT_MAJOR_VERSION": 1, "QML_IMPORT_MINOR_VERSION": 0, "QT_MODULES": ["QtCore", "QtQml"]}]
+[
+    {
+        "classes": [
+            {
+                "className": "Person",
+                "qualifiedClassName": "Person",
+                "object": true,
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ],
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "anonymous"
+                    }
+                ],
+                "properties": [
+                    {
+                        "name": "name",
+                        "type": "QString",
+                        "index": 0,
+                        "read": "name",
+                        "notify": "name_changed",
+                        "write": "name"
+                    },
+                    {
+                        "name": "shoe_size",
+                        "type": "int",
+                        "index": 1,
+                        "read": "shoe_size",
+                        "notify": "shoe_size_changed",
+                        "write": "shoe_size"
+                    }
+                ],
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "name_changed",
+                        "arguments": [],
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "shoe_size_changed",
+                        "arguments": [],
+                        "returnType": "void"
+                    }
+                ]
+            },
+            {
+                "className": "Boy",
+                "qualifiedClassName": "Boy",
+                "object": true,
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "Person"
+                    }
+                ],
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "auto"
+                    }
+                ]
+            },
+            {
+                "className": "Girl",
+                "qualifiedClassName": "Girl",
+                "object": true,
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "Person"
+                    }
+                ],
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "auto"
+                    }
+                ]
+            }
+        ],
+        "outputRevision": 68,
+        "QML_IMPORT_NAME": "People",
+        "QML_IMPORT_MAJOR_VERSION": 1,
+        "QML_IMPORT_MINOR_VERSION": 0,
+        "QT_MODULES": [
+            "QtCore",
+            "QtQml"
+        ]
+    }
+]
