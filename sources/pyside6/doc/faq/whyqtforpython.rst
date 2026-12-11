@@ -3,23 +3,6 @@
 Why Qt for Python?
 ==================
 
-.. image:: tiobe.png
-   :width: 0
-
-.. raw:: html
-
-    <div style="float: right; padding-left: 20px; max-width: 30%;
-    background-color: #e9eff5; padding-top: 5px;">
-      <img src="../_images/tiobe.png"
-          style="width: 90%;"
-          alt="TIOBE index for Python" />
-      <p style="font-size: 80%;">
-      Screenshot from
-      <a href="https://www.tiobe.com/tiobe-index/python/">tiobe.com/tiobe-index/python</a>,
-      on 2021.09.06
-      </p>
-    </div>
-
 To answer this question we need to take a step back, and talk a bit about
 languages.
 
@@ -27,24 +10,18 @@ Python has been around for almost the same amount of years that Qt has,
 and similarly it has been growing, and transforming to become the most used,
 loved, and demanded language for many programming areas.
 
-Currently (2021), it's rare to be aware of Machine Learning and Artificial
+Today, it is rare to be aware of Machine Learning and Artificial
 Intelligence without having heard of Python. Similarly, when we hear about
 Data Science/Analysis/Engineering we know that it is most probably related
 to Python.
 
-You can validate these statements with public surveys that have been showing
-the evolution and preference of the Python language, like the StackOverflow
-Surveys of the last years:
+You can validate these statements with public surveys that show the
+evolution and preference of the Python language:
 
-+----------------------+-----------+-----------+-----------+
-|                      | 2019_     | 2020_     | 2021_     |
-+======================+===========+===========+===========+
-| Most Loved Language  | 2nd place | 3rd place | 6th place |
-+----------------------+-----------+-----------+-----------+
-| Most Wanted Language | 1st place | 1st place | 1st place |
-+----------------------+-----------+-----------+-----------+
-
-and the `TIOBE index`_ (image on the right).
+* In the `Stack Overflow Developer Survey 2025`_, 57.9% of the respondents
+  used Python, which is 7 percentage points more than in 2024.
+* In the `TIOBE index`_ for December 2026, Python is in first place with a
+  rating of 22.49%.
 
 It's natural to think that these sources might not be enough to judge the
 language in general terms, but it certainly highlights a trend among
@@ -195,9 +172,7 @@ This is why we are working every day to improve the Qt for Python offering.
 
 We believe both Qt and Python will benefit from this interaction.
 
-.. _2019: https://insights.stackoverflow.com/survey/2019
-.. _2020: https://insights.stackoverflow.com/survey/2020
-.. _2021: https://insights.stackoverflow.com/survey/2021
+.. _`Stack Overflow Developer Survey 2025`: https://survey.stackoverflow.co/2025/technology/
 .. _`TIOBE index`: https://www.tiobe.com/tiobe-index/
 .. _`blog posts`: https://www.qt.io/blog/tag/qt-for-python
 .. _`Shiboken Webinar`: https://www.youtube.com/watch?v=wOMlDutOWXI
