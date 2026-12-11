@@ -11,17 +11,17 @@ integrate a SQL database into a PySide6 application using QML for its UI.
 sqlDialog.py
 ------------
 
-We import the pertinent libraries to our program, define a global variable that hold the
+We import the pertinent libraries to our program, define a global variable that holds the
 name of our table, and define the global function ``createTable()`` that creates a new table if it
 doesn't already exist.
-The database contains a single line to mock the beginning of a conversation.
+The database contains a single row to mock the beginning of a conversation.
 
 .. literalinclude:: sqlDialog.py
    :linenos:
    :lines: 5-44
 
-The ``SqlConversationModel`` class offers the read-only data model required for the non-editable
-contacts list. It derives from the :ref:`QSqlQueryModel` class, which is the logical choice for
+The ``SqlConversationModel`` class offers the data model required for the conversation list.
+It derives from the :class:`~PySide6.QtSql.QSqlTableModel` class, which is the logical choice for
 this use case.
 Then, we proceed to create the table, set its name to the one defined previously with the
 :meth:`~.QSqlTableModel.setTable` method.
@@ -34,7 +34,7 @@ of a chat application.
 
 The ``data()`` function falls back to :class:`~PySide6.QtSql.QSqlTableModel`'s implementation
 if the role is not a custom user role.
-If you get a user role, we can subtract :meth:`~.QtCore.Qt.UserRole` from it to get the index of
+If you get a user role, we can subtract :attr:`~PySide6.QtCore.Qt.ItemDataRole.UserRole` from it to get the index of
 that field, and then use that index to find the value to be returned.
 
 .. literalinclude:: sqlDialog.py
@@ -42,7 +42,7 @@ that field, and then use that index to find the value to be returned.
    :lines: 62-69
 
 
-In ``roleNames()``, we return a Python dictionary with our custom role and role names as key-values
+In ``roleNames()``, we return a Python dictionary with our custom role and role names as key-value
 pairs, so we can use these roles in QML.
 Alternatively, it can be useful to declare an Enum to hold all of the role values.
 
@@ -52,7 +52,7 @@ Alternatively, it can be useful to declare an Enum to hold all of the role value
 
 The ``send_message()`` function uses the given recipient and message to insert a new record into
 the database.
-Using :meth:`~.QSqlTableModel.OnManualSubmit` requires you to also call ``submitAll()``,
+Using :attr:`~PySide6.QtSql.QSqlTableModel.EditStrategy.OnManualSubmit` requires you to also call ``submitAll()``,
 since all the changes will be cached in the model until you do so.
 
 .. literalinclude:: sqlDialog.py
@@ -71,13 +71,13 @@ Let's look at the ``Main.qml`` file.
 First, import the Qt Quick module.
 This gives us access to graphical primitives such as Item, Rectangle, Text, and so on.
 For a full list of types, see the `Qt Quick QML Types`_ documentation.
-We then add QtQuick.Layouts import, which we'll cover shortly.
+We then add ``QtQuick.Layouts`` import, which we'll cover shortly.
 
 Next, import the Qt Quick Controls module.
 Among other things, this provides access to ``ApplicationWindow``, which replaces the existing
 root type, Window:
 
-Let's step through the ``App/Main.qml`` file.
+Let's go through the ``App/Main.qml`` file.
 
 .. literalinclude:: App/Main.qml
    :linenos:
@@ -139,7 +139,7 @@ remaining space that is left after accommodating the Pane.
 .. _Layout.fillHeight: https://doc.qt.io/qt-6/qml-qtquick-layouts-layout.html#fillHeight-attached-prop
 .. _Qt Quick QML Types: https://doc.qt.io/qt-6/qtquick-qmlmodule.html
 
-Let's look at the ``Listview`` in detail:
+Let's look at the ``ListView`` in detail:
 
 .. literalinclude:: App/Main.qml
    :linenos:
@@ -150,12 +150,12 @@ After filling the ``width`` and ``height`` of its parent, we also set some margi
 Next, we set `displayMarginBeginning`_ and `displayMarginEnd`_.
 These properties ensure that the delegates outside the view don't disappear when you
 scroll at the edges of the view.
-To get a better understanding, consider commenting out the properties and then rerun your code.
+To get a better understanding, consider commenting out the properties and then re-run your code.
 Now watch what happens when you scroll the view.
 
 We then flip the vertical direction of the view, so that first items are at the bottom.
 
-Additionally, messages sent by the contact should be distinguished from those sent by a contact.
+Additionally, messages sent by the contact should be distinguished from those sent by the user.
 For now, when a message is sent by you, we set a ``sentByMe`` property, to alternate between
 different contacts.
 Using this property, we distinguish between different contacts in two ways:
@@ -180,8 +180,8 @@ typing.
 The text within the input area is wrapped to ensure that it does not go outside of the screen.
 
 Lastly, we have a button that allows us to call the ``send_message`` method we defined on
-``sqlDialog.py``, since we're just having a mock up example here and there is only one possible
-recipient and one possible sender for this conversation we're just using strings here.
+``sqlDialog.py``, since this is a mock-up example with only one possible recipient and one possible
+sender, so we use plain strings here.
 
 .. _displayMarginBeginning: https://doc.qt.io/qt-6/qml-qtquick-listview.html#displayMarginBeginning-prop
 .. _displayMarginEnd: https://doc.qt.io/qt-6/qml-qtquick-listview.html#displayMarginEnd-prop
@@ -196,7 +196,7 @@ main.py
 -------
 
 We use ``logging`` instead of Python's ``print()``, because it provides a better way to control the
-messages levels that our application will generate (errors, warnings, and information messages).
+message levels that our application will generate (errors, warnings, and information messages).
 
 .. literalinclude:: main.py
    :linenos:
@@ -214,7 +214,7 @@ A few interesting things happen in the ``main`` function:
 - Declaring a :ref:`QGuiApplication`.
   You should use a :ref:`QGuiApplication` instead of :ref:`QApplication` because we're not
   using the **QtWidgets** module.
-- Connecting to the database,
+- Connecting to the database.
 - Declaring a :ref:`QQmlApplicationEngine`.
   This allows you to access the QML Elements to connect Python
   and QML from the conversation model we built on ``sqlDialog.py``.

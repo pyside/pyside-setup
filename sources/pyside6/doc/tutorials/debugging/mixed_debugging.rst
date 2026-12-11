@@ -12,10 +12,10 @@ PySide6, and then starting a debugging process in either *Qt Creator* or VSCode.
 
 With VSCode, you should be able to see the combined call stacks for both C++ and
 Python together. With *Qt Creator*, unfortunately you would only be able to
-debug the native C++ code of the PySide module; that is you won't be able to set
+debug the native C++ code of the PySide module; that is you cannot set
 breakpoints inside the Python code.
 
-.. note:: This tutorial is created on Ubuntu 20.04 LTS with the debugger as GDB.
+.. note:: This tutorial uses Ubuntu with GDB as the debugger.
           As such, this tutorial is mainly focused on Linux users. Nevertheless, links to
           setup everything in other platforms are mentioned along with each
           sub-section.
@@ -25,34 +25,14 @@ Let's get started.
 Install All The Library Dependencies Based on Your Platform
 -----------------------------------------------------------
 
-.. code-block:: bash
-
-    sudo apt install libfontconfig1-dev libfreetype6-dev \
-    libx11-dev libx11-xcb-dev libxext-dev libxfixes-dev \
-    libxi-dev libxrender-dev libxcb1-dev libxcb-glx0-dev \
-    libxcb-keysyms1-dev libxcb-image0-dev libxcb-shm0-dev \
-    libxcb-icccm4-dev libxcb-sync-dev libxcb-xfixes0-dev \
-    libxcb-shape0-dev libxcb-randr0-dev libxcb-render-util0-dev \
-    libxcb-util-dev libxcb-xinerama0-dev libxcb-xkb-dev \
-    libxkbcommon-dev libxkbcommon-x11-dev libatspi2.0-dev \
-    libopengl0 -y
-
-If you have to use the Qt Multimedia module, you have to install gstreamer also.
-
-.. code-block:: bash
-
-    sudo apt-get install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
-    libgstreamer-plugins-bad1.0-dev gstreamer1.0-plugins-base \
-    gstreamer1.0-plugins-good gstreamer1.0-plugins-bad \
-    gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-doc \
-    gstreamer1.0-tools gstreamer1.0-x gstreamer1.0-alsa gstreamer1.0-gl \
-    gstreamer1.0-gtk3 gstreamer1.0-qt5 gstreamer1.0-pulseaudio
+The packages that Qt needs depend on your platform and on the display server
+(for example, Wayland or X11). For the current list of packages, see
+`Qt for Linux requirements <https://doc.qt.io/qt-6/linux-requirements.html>`_.
+For the steps to build Qt, see
+`Building Qt for Linux <https://doc.qt.io/qt-6/linux-building.html>`_.
 
 Generally, any information on missing packages can be found by inspecting the
-config.summary in you CMake build folder.
-
-.. note:: For other platforms install the same packages using the instructions
-          mentioned here `Qt Install on Linux <https://doc.qt.io/qt-6/linux-requirements.html>`_
+``config.summary`` file in your CMake build folder.
 
 Build Qt
 --------
@@ -67,7 +47,7 @@ Find the build system information `Qt 6 Build System
 
    .. code-block:: bash
 
-      git clone git://code.qt.io/qt/qt5.git
+      git clone https://code.qt.io/qt/qt5.git
       # Get submodules
       cd qt5
       perl init-repository
@@ -83,8 +63,8 @@ Find the build system information `Qt 6 Build System
       cmake --install .
 
    As you notice here, we are skipping the Qt WebEngine module because this greatly
-   decreases the build time. However, PySide6 supports Qt WebEngine
-   features. So feel free to add it, if you need it.
+   decreases the build time. However, PySide6 supports Qt WebEngine,
+   so you can add it if you need it.
 
 More instructions on building Qt 6 can be found in the following links:
 
@@ -110,7 +90,7 @@ option of ``setup.py``. For example:
 
 .. code-block:: bash
 
-    python setup.py install --qtpaths=/path/to/qpaths --debug \
+    python setup.py install --qtpaths=/path/to/qtpaths --debug \
     --ignore-git --reuse-build
 
 It is recommended to use a Python virtual environment rather than installing in the global Python.

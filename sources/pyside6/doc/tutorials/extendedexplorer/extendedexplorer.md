@@ -37,12 +37,12 @@ end-at: "},"
 ---
 ```
 
-In addition to the "Catppuccin" color scheme, four other color schemes got
+In addition to the "Catppuccin" color scheme, four other color schemes are
 implemented: Nordic, One Dark, Gruvbox, and Solarized. However, feel free to get
 creative and experiment with **your** schemes.
 
 To define a new color scheme, copy the structure from above and provide your
-color values
+color values.
 
 ## Implement the scheme manager
 
@@ -54,7 +54,7 @@ To implement the scheme manager, create a Python-QML plugin that exposes the
 `SchemeManager` object to QML. This object will have methods to load the color
 schemes from the `schemes.json` file and switch between them.
 
-Create a new Python file called `schememanager.py` in your project directory. In
+Create a new Python file called `scheme_manager.py` in your project directory. In
 this file, define the **SchemeManager** class:
 
 ```{literalinclude} scheme_manager.py
@@ -69,7 +69,7 @@ end-at: "class SchemeManager"
 
 To integrate smoothly into the already existing code, attach the SchemeManager
 to the same QML module that's already present with
-`QML_IMPORT_NAME = "FileSystemModule"`. Additionally, use the`@QmlNamedElement`
+`QML_IMPORT_NAME = "FileSystemModule"`. Additionally, use the `@QmlNamedElement`
 decorator to smoothly transition to using the custom plugin instead of the
 `Colors.qml` file. With these changes, we can avoid editing all previous
 assignments like:
@@ -124,7 +124,7 @@ that it takes a string as its input parameter. In this method, we populate a
 dictionary with the color values from the JSON file.
 
 > Note: For simplicity reasons no other error checking is performed.
-> You would probably want to validate the keys contained in the json.
+> You would probably want to validate the keys contained in the JSON file.
 
 ```{literalinclude} scheme_manager.py
 ---
@@ -188,7 +188,7 @@ To complete our implementation, the `ColorScheme.qml` file needs to be created.
 The implementation is straightforward and follows the same principles as in the
 original example. If anything is unclear, please refer to the documentation
 provided there. To display all colors and scheme names, use a `Repeater`. The
-model for the Repeater is provided by our `scheme_manager.py`file as a
+model for the Repeater is provided by our `scheme_manager.py` file as a
 `QStringList`.
 
 ```{literalinclude} FileSystemModule/qml/ColorScheme.qml

@@ -3,7 +3,7 @@
 # Finance Manager Tutorial - Part 1
 
 In this tutorial, we will create a finance manager app using QtQuick and PySide6. The app will allow
-you to add your expenses and visualize them using a pie charts based on the category of spending.
+you to add your expenses and visualize them using pie charts based on the category of spending.
 The application is designed in a way that it is compatible with Desktop and Android platforms.
 
 ![Finance Manager GIF](resources/finance_manager.gif)
@@ -15,7 +15,7 @@ To download the complete source code for this tutorial, visit
 
 ## Prerequisites
 
-Before we begin, firstly make sure you have Python 3.10+ and PySide6 installed within your Python
+Before we begin, make sure you have Python 3.10+ and PySide6 installed within your Python
 environment. You can install it using pip:
 
 ```bash
@@ -29,7 +29,7 @@ Python, allowing for a seamless combination of QML for the user interface and Py
 logic. It will have the following components:
 
 1. Expense List: This list will display all the entered expenses, showing the expense name, amount,
-   category and date. The expenses are organized by their month and year.
+   category, and date. The expenses are organized by their month and year.
 
 2. PieChart: This chart will visualize the expenses based on their categories, giving users a clear
    overview of their spending habits.
@@ -133,7 +133,7 @@ In the `Main.qml` we import the created `Finance` QML module file and the file h
 
 5. **StackLayout**:
    - A layout that stacks its children on top of each other.
-   - Contains two `Item`components for the "Expenses" and "Charts" views.
+   - Contains two `Item` components for the "Expenses" and "Charts" views.
 
 6. **FinanceView**:
    - A custom component to display the list of expenses.

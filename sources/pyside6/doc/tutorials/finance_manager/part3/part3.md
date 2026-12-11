@@ -30,7 +30,7 @@ pip install fastapi uvicorn
 
 ## Project Structure
 
-The overall project structure in this part of the tutorial is much different from the previous
+The overall project structure in this part of the tutorial is very different from the previous
 parts. We move the frontend part that uses PySide6 and QML to a separate directory called `Frontend`
 and the backend part that uses FastAPI to create a REST API to the SQLite database to a directory
 called `Backend`.
@@ -200,5 +200,5 @@ finance records, adding user authentication etc.
 
 [FastAPI]: https://fastapi.tiangolo.com/
 [Uvicorn]: https://www.uvicorn.org/
-[PyDantic]: https://pydantic-docs.helpmanual.io/
+[PyDantic]: https://docs.pydantic.dev/latest/
 [SQAlchemy]: https://www.sqlalchemy.org/

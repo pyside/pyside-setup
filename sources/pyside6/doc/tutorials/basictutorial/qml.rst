@@ -12,7 +12,7 @@ this tutorial, we will show how to make a simple "Hello World"
 application with PySide6 and QML.
 
 A PySide6/QML application consists, mainly, of two different files -
-a file with the QML description of the user interface, and a python file
+a file with the QML description of the user interface, and a Python file
 that loads the QML file.
 
 Here is a simple QML file called :code:`Main.qml`:
@@ -35,14 +35,14 @@ Here is a simple QML file called :code:`Main.qml`:
 
 We start by importing :code:`QtQuick`, which is a QML module.
 
-The rest of the QML code is pretty straightforward for those who
-have previously used HTML or XML files. Basically, we are creating
-a green rectangle with the size `200*200`, and adding a Text element
+The rest of the QML code is straightforward for those who
+have used HTML or XML files. Basically, we are creating
+a green rectangle with the size 200x200, and adding a Text element
 that reads "Hello World". The code :code:`anchors.centerIn: main` makes
 the text appear centered within the object with :code:`id: main`,
 which is the Rectangle in this case.
 
-Put the file into into a directory named :code:`App` along
+Put the file into a directory named :code:`App` along
 with a file named :code:`qmldir` to describe a basic QML module:
 
 .. code-block:: text
@@ -50,7 +50,7 @@ with a file named :code:`qmldir` to describe a basic QML module:
     module App
     Main 254.0 Main.qml
 
-Now, let's see how the code looks on the PySide6.
+Now, let's see how the code looks in PySide6.
 Let's call it :code:`main.py`:
 
 .. code-block:: python
@@ -78,7 +78,7 @@ Then, similar to what you do with any Qt widget, you call
 :code:`QQuickView.show()`.
 
 .. note:: If you are programming for desktop, you should consider
-    adding `view.setResizeMode(QQuickView.SizeRootObjectToView)`
+    adding ``view.setResizeMode(QQuickView.ResizeMode.SizeRootObjectToView)``
     before showing the view.
 
 When you execute the :code:`main.py` script, you will see the following
