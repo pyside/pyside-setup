@@ -17,6 +17,7 @@ from PySide6.QtCore import QCoreApplication  # noqa: E402
 from PySide6.QtQml import QJSEngine, QJSValue  # noqa: E402
 
 
+# Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
 @unittest.skipUnless(sysconfig.get_config_var("Py_GIL_DISABLED"), "free-threaded builds only")
 class StateLockTest(unittest.TestCase):
 

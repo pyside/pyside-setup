@@ -74,6 +74,7 @@ def graph_edges(path):
         return sorted(line for line in f if "->" in line)
 
 
+# Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
 @unittest.skipUnless(FREE_THREADED, "free-threaded builds only")
 class TypeStateFreeThreadedTest(unittest.TestCase):
 
@@ -785,6 +786,7 @@ def made_value(name):
     return tag * 10000 + i
 
 
+# Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
 class SignalsOfNewInstanceTest(unittest.TestCase):
     '''A new QObject has the signals its class has now.'''
 

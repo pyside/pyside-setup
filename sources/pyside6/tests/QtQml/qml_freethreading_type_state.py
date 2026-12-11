@@ -18,6 +18,7 @@ from PySide6.QtCore import QMetaType, QObject  # noqa: E402
 from PySide6.QtQml import qmlRegisterSingletonType  # noqa: E402
 
 
+# Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
 @unittest.skipUnless(sysconfig.get_config_var("Py_GIL_DISABLED"), "free-threaded builds only")
 class TypeStateFreeThreadedTest(unittest.TestCase):
 

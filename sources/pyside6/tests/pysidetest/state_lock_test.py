@@ -29,6 +29,7 @@ def child_tail(output, lines=20):
     return "\n".join((output or "").splitlines()[-lines:])
 
 
+# Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
 @unittest.skipUnless(sysconfig.get_config_var("Py_GIL_DISABLED"), "free-threaded builds only")
 class StateLockTest(unittest.TestCase):
     """gc on a worker clears parents while main reparents the children."""
@@ -71,6 +72,7 @@ def wait_reached(name, timeout=5.0):
     return False
 
 
+# Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
 @unittest.skipUnless(sysconfig.get_config_var("Py_GIL_DISABLED"), "free-threaded builds only")
 class ConstructorInstallTest(unittest.TestCase):
 
@@ -173,6 +175,7 @@ class ConstructorInstallTest(unittest.TestCase):
         self.child("--init-retry", "a failed __init__ kept the object")
 
 
+# Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
 @unittest.skipUnless(sysconfig.get_config_var("Py_GIL_DISABLED"), "free-threaded builds only")
 class WrapperLifetimeTest(unittest.TestCase):
 

@@ -81,6 +81,7 @@ class Task(QObject, QRunnable):
         pass
 
 
+# Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
 @unittest.skipUnless(sysconfig.get_config_var("Py_GIL_DISABLED"), "free-threaded builds only")
 class OwnerThreadDeletionTest(unittest.TestCase):
     """A Python-owned QObject is destroyed in its own thread, wherever its wrapper dies."""

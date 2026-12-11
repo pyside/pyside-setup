@@ -73,6 +73,8 @@ SAMPLE_DIR = REPO / "sources" / "shiboken6" / "tests" / "samplebinding"
 
 def run_unittest(path, *names: str) -> str:
     """A unittest file in its own process: "ok", or what failed."""
+    if not os.path.isfile(path):
+        return f"FAIL: no test file {path}"
     proc = subprocess.run([sys.executable, os.fspath(path), *names], capture_output=True,
                           text=True, env=dict(os.environ, BUILD_DIR=os.fspath(BUILD)),
                           timeout=300)
@@ -122,8 +124,8 @@ def test_container_argument() -> str:
 
 def test_container_keyword() -> str:
     """A keyword list changed during the call is not seen."""
-    return run_unittest(TESTS_DIR / "pysidetest" / "state_lock_test.py",
-                        "WrapperLifetimeTest.testContainerKeywordArgumentChanged")
+    return run_unittest(TESTS_DIR / "QtQml" / "qml_freethreading_statelock.py",
+                        "StateLockTest.test_container_keyword")
 
 
 def test_constructor_install() -> str:
@@ -401,7 +403,8 @@ def test_mi_offsets() -> str:
 
 def test_metatype_hash() -> str:
     """Metatypes read during a QML registration keep their meta objects."""
-    return run_type_state("testMetaTypeReadDuringRegistration")
+    return run_unittest(TESTS_DIR / "QtQml" / "qml_freethreading_type_state.py",
+                        "TypeStateFreeThreadedTest.testMetaTypeReadDuringRegistration")
 
 
 def test_mro_snapshot() -> str:
@@ -514,8 +517,8 @@ def test_signal_instance() -> str:
 
 
 def run_qml(method: str) -> str:
-    """One method of pysidetest/qml_freethreading_test.py."""
-    return run_unittest(TESTS_DIR / "pysidetest" / "qml_freethreading_test.py",
+    """One method of QtQml/qml_freethreading_test.py."""
+    return run_unittest(TESTS_DIR / "QtQml" / "qml_freethreading_test.py",
                         f"QmlFreeThreadedTest.{method}")
 
 
@@ -551,19 +554,19 @@ def test_qml_helper_component() -> str:
 
 def test_source_property() -> str:
     """A source property read while another thread sets it is intact."""
-    return run_unittest(TESTS_DIR / "pysidetest" / "remoteobjects_freethreading_test.py",
+    return run_unittest(TESTS_DIR / "QtRemoteObjects" / "remoteobjects_freethreading_test.py",
                         "RemoteObjectsFreeThreadedTest.testPropertyReadWhileSet")
 
 
 def test_dynamic_types() -> str:
     """Dynamic types created in several threads all succeed."""
-    return run_unittest(TESTS_DIR / "pysidetest" / "remoteobjects_freethreading_test.py",
+    return run_unittest(TESTS_DIR / "QtRemoteObjects" / "remoteobjects_freethreading_test.py",
                         "RemoteObjectsFreeThreadedTest.testTypesFromThreads")
 
 
 def test_type_qualname() -> str:
     """Making a dynamic type does not wait for a thread busy in C code."""
-    return run_unittest(TESTS_DIR / "pysidetest" / "remoteobjects_freethreading_test.py",
+    return run_unittest(TESTS_DIR / "QtRemoteObjects" / "remoteobjects_freethreading_test.py",
                         "RemoteObjectsFreeThreadedTest.testTypeCreationWithoutStopTheWorld")
 
 

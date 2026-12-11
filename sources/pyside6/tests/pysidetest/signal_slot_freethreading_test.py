@@ -85,6 +85,7 @@ class CompiledMethod:
 delivered = []
 
 
+# Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
 @unittest.skipUnless(FREE_THREADED, "free-threaded builds only")
 class SignalSlotFreeThreadedTest(unittest.TestCase):
 

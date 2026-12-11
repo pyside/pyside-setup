@@ -42,6 +42,7 @@ def child_tail(output, lines=20):
     return "\n".join((output or "").splitlines()[-lines:])
 
 
+# Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
 @unittest.skipUnless(FREE_THREADED, "free-threaded builds only")
 @unittest.skipUnless(RepFile, "needs QtRemoteObjects")
 class RemoteObjectsFreeThreadedTest(unittest.TestCase):

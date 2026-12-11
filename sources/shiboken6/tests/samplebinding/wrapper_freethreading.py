@@ -34,6 +34,7 @@ def wait_reached(name, timeout=5.0):
     return False
 
 
+# Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
 @unittest.skipUnless(FREE_THREADED, "free-threaded builds only")
 class WrapperFreeThreadedTest(unittest.TestCase):
 
