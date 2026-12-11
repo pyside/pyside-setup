@@ -9,7 +9,6 @@ import gc
 import os
 import subprocess
 import sys
-import sysconfig
 import tempfile
 import threading
 import time
@@ -24,9 +23,11 @@ init_test_paths(False)
 
 from PySide6.QtCore import QCoreApplication, QObject, QTimer, Signal  # noqa: E402
 from shiboken6 import Shiboken  # noqa: E402
+from shiboken_freethreading_helper import (is_free_threaded, has_failpoint_hooks,
+                                           child_tail, wait_reached)
 
-FREE_THREADED = bool(sysconfig.get_config_var("Py_GIL_DISABLED"))
-HAS_HOOKS = hasattr(Shiboken, "armFailpoint")
+FREE_THREADED = is_free_threaded()
+HAS_HOOKS = has_failpoint_hooks()
 
 # Two bindings of their own, first imported in two threads
 TWO_BINDINGS = """
@@ -51,22 +52,6 @@ for t in threads:
     t.join()
 print("result", "ok" if not errors else errors, flush=True)
 """
-
-
-def child_tail(output, lines=20):
-    '''The last lines of a child process, for a failure message.'''
-    if isinstance(output, bytes):
-        output = output.decode(errors="replace")
-    return "\n".join((output or "").splitlines()[-lines:])
-
-
-def wait_reached(name, timeout=5.0):
-    end = time.monotonic() + timeout
-    while time.monotonic() < end:
-        if Shiboken.failpointReached(name):
-            return True
-        time.sleep(0.001)
-    return False
 
 
 def graph_edges(path):

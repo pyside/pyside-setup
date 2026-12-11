@@ -6,7 +6,6 @@ import gc
 import os
 import subprocess
 import sys
-import sysconfig
 import threading
 import time
 import unittest
@@ -19,18 +18,13 @@ init_test_paths(False)
 from PySide6.QtCore import (QCoreApplication, QEvent, QObject, QRunnable,  # noqa: E402
                             QThread, Qt)
 from shiboken6 import Shiboken  # noqa: E402
+from shiboken_freethreading_helper import is_free_threaded, has_failpoint_hooks, child_tail
 
 MAIN = threading.get_ident()
 WRONG_THREAD = "not destroyed in the owner thread"
 NEVER_DESTROYED = "never destroyed after its owner thread finished"
-HAS_HOOKS = hasattr(Shiboken, "armFailpoint")
-
-
-def child_tail(output, lines=20):
-    '''The last lines of a child process, for a failure message.'''
-    if isinstance(output, bytes):
-        output = output.decode(errors="replace")
-    return "\n".join((output or "").splitlines()[-lines:])
+FREE_THREADED = is_free_threaded()
+HAS_HOOKS = has_failpoint_hooks()
 
 
 def watch(obj, record):
@@ -82,7 +76,7 @@ class Task(QObject, QRunnable):
 
 
 # Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
-@unittest.skipUnless(sysconfig.get_config_var("Py_GIL_DISABLED"), "free-threaded builds only")
+@unittest.skipUnless(FREE_THREADED, "free-threaded builds only")
 class OwnerThreadDeletionTest(unittest.TestCase):
     """A Python-owned QObject is destroyed in its own thread, wherever its wrapper dies."""
 

@@ -8,7 +8,6 @@ import gc
 import os
 import subprocess
 import sys
-import sysconfig
 import threading
 import time
 import unittest
@@ -20,18 +19,10 @@ init_paths()
 
 from sample import ObjectType, PrivateDtor  # noqa: E402
 from shiboken6 import Shiboken  # noqa: E402
+from shiboken_freethreading_helper import is_free_threaded, has_failpoint_hooks, wait_reached  # noqa: E402, E501
 
-FREE_THREADED = bool(sysconfig.get_config_var("Py_GIL_DISABLED"))
-HAS_HOOKS = hasattr(Shiboken, "armFailpoint")
-
-
-def wait_reached(name, timeout=5.0):
-    end = time.monotonic() + timeout
-    while time.monotonic() < end:
-        if Shiboken.failpointReached(name):
-            return True
-        time.sleep(0.001)
-    return False
+FREE_THREADED = is_free_threaded()
+HAS_HOOKS = has_failpoint_hooks()
 
 
 # Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move

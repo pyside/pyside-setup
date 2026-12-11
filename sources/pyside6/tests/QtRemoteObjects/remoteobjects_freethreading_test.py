@@ -8,7 +8,6 @@ import gc
 import os
 import subprocess
 import sys
-import sysconfig
 import threading
 import unittest
 import weakref
@@ -17,13 +16,14 @@ from pathlib import Path
 sys.path.append(os.fspath(Path(__file__).resolve().parents[1]))
 from init_paths import init_test_paths
 init_test_paths(False)
+from shiboken_freethreading_helper import is_free_threaded, child_tail
 
 try:
     from PySide6.QtRemoteObjects import RepFile
 except ImportError:
     RepFile = None
 
-FREE_THREADED = bool(sysconfig.get_config_var("Py_GIL_DISABLED"))
+FREE_THREADED = is_free_threaded()
 BROKEN = "a source property was read while another thread set it"
 
 CONTENTS = """
@@ -33,13 +33,6 @@ class Holder
     SLOT(void pushS(QString s));
 };
 """
-
-
-def child_tail(output, lines=20):
-    '''The last lines of a child process, for a failure message.'''
-    if isinstance(output, bytes):
-        output = output.decode(errors="replace")
-    return "\n".join((output or "").splitlines()[-lines:])
 
 
 # Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move

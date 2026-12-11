@@ -6,7 +6,6 @@ import gc
 import os
 import subprocess
 import sys
-import sysconfig
 import threading
 import time
 import unittest
@@ -18,19 +17,16 @@ init_test_paths(False)
 
 from PySide6.QtCore import QCoreApplication, QEvent, QObject  # noqa: E402
 from shiboken6 import Shiboken  # noqa: E402
+from shiboken_freethreading_helper import (is_free_threaded, has_failpoint_hooks,
+                                           child_tail, wait_reached)
 
+FREE_THREADED = is_free_threaded()
+HAS_HOOKS = has_failpoint_hooks()
 BROKEN = "the binding's parent/child graph broke"
 
 
-def child_tail(output, lines=20):
-    '''The last lines of a child process, for a failure message.'''
-    if isinstance(output, bytes):
-        output = output.decode(errors="replace")
-    return "\n".join((output or "").splitlines()[-lines:])
-
-
 # Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
-@unittest.skipUnless(sysconfig.get_config_var("Py_GIL_DISABLED"), "free-threaded builds only")
+@unittest.skipUnless(FREE_THREADED, "free-threaded builds only")
 class StateLockTest(unittest.TestCase):
     """gc on a worker clears parents while main reparents the children."""
 
@@ -48,9 +44,6 @@ class StateLockTest(unittest.TestCase):
             self.assertIn("wrong 0", proc.stdout, f"{BROKEN}\n{child_tail(proc.stderr)}")
 
 
-HAS_HOOKS = hasattr(Shiboken, "armFailpoint")
-
-
 def run_child(test, option, broken, env=None):
     '''Run this file with `option` in a fresh process, expect "result ok".'''
     try:
@@ -63,17 +56,8 @@ def run_child(test, option, broken, env=None):
     test.assertIn("result ok", proc.stdout, f"{broken}\n{child_tail(proc.stderr)}")
 
 
-def wait_reached(name, timeout=5.0):
-    end = time.monotonic() + timeout
-    while time.monotonic() < end:
-        if Shiboken.failpointReached(name):
-            return True
-        time.sleep(0.001)
-    return False
-
-
 # Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
-@unittest.skipUnless(sysconfig.get_config_var("Py_GIL_DISABLED"), "free-threaded builds only")
+@unittest.skipUnless(FREE_THREADED, "free-threaded builds only")
 class ConstructorInstallTest(unittest.TestCase):
 
     def tearDown(self):
@@ -176,7 +160,7 @@ class ConstructorInstallTest(unittest.TestCase):
 
 
 # Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
-@unittest.skipUnless(sysconfig.get_config_var("Py_GIL_DISABLED"), "free-threaded builds only")
+@unittest.skipUnless(FREE_THREADED, "free-threaded builds only")
 class WrapperLifetimeTest(unittest.TestCase):
 
     def tearDown(self):

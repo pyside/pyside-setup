@@ -8,7 +8,6 @@ import gc
 import os
 import subprocess
 import sys
-import sysconfig
 import tempfile
 import threading
 import time
@@ -22,9 +21,11 @@ init_test_paths(False)
 from PySide6.QtCore import QCoreApplication, QObject, QUrl  # noqa: E402
 from PySide6.QtQml import QmlElement, QQmlComponent, QQmlEngine, qmlTypeId  # noqa: E402
 from shiboken6 import Shiboken  # noqa: E402
+from shiboken_freethreading_helper import (is_free_threaded, has_failpoint_hooks,
+                                           child_tail, wait_reached)
 
-FREE_THREADED = bool(sysconfig.get_config_var("Py_GIL_DISABLED"))
-HAS_HOOKS = hasattr(Shiboken, "armFailpoint")
+FREE_THREADED = is_free_threaded()
+HAS_HOOKS = has_failpoint_hooks()
 
 QML_IMPORT_NAME = "FtQmlTest"
 QML_IMPORT_MAJOR_VERSION = 1
@@ -36,13 +37,6 @@ STRESS_QML = b"import QtQml\nQtObject { property int value: 42 }\n"
 entered = threading.Event()
 other_creates = threading.Event()
 nested = {}
-
-
-def child_tail(output, lines=20):
-    '''The last lines of a child process, for a failure message.'''
-    if isinstance(output, bytes):
-        output = output.decode(errors="replace")
-    return "\n".join((output or "").splitlines()[-lines:])
 
 
 def qml_create(engine, element):
@@ -90,15 +84,6 @@ class Outer(QObject):
         inner = qml_create(nested["engine"], "Inner { }")
         super().__init__(parent)
         self.setObjectName(f"outer+{inner.objectName() if inner else None}")
-
-
-def wait_reached(name, timeout=5.0):
-    end = time.monotonic() + timeout
-    while time.monotonic() < end:
-        if Shiboken.failpointReached(name):
-            return True
-        time.sleep(0.001)
-    return False
 
 
 # Run by name from tests/manually/freethreading/failpoints.py: update it there on rename or move
