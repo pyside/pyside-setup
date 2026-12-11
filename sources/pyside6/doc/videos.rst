@@ -46,6 +46,12 @@ Community events
 .. grid:: 1 3 3 3
     :gutter: 2
 
+    .. grid-item-card:: KDE Community
+        :img-top: https://img.youtube.com/vi/WK1wzrgI0Bo/mqdefault.jpg
+        :link: https://www.youtube.com/embed/WK1wzrgI0Bo
+
+        Pythonizing Qt
+
     .. grid-item-card:: Akademy 2021
         :img-top: https://img.youtube.com/vi/Ftm68AzYvr8/mqdefault.jpg
         :link: https://www.youtube.com/embed/Ftm68AzYvr8
@@ -87,6 +93,28 @@ Conferences
 
 .. grid:: 1 3 3 3
     :gutter: 2
+
+    .. grid-item-card:: Taurus Workshop SOLEIL 2026 (part 1)
+        :link: https://synchrotronsoleil-my.sharepoint.com/personal/arnaud_hemmerle_synchrotron-soleil_fr/_layouts/15/stream.aspx?id=%2Fpersonal%2Farnaud%5Fhemmerle%5Fsynchrotron%2Dsoleil%5Ffr%2FDocuments%2FPresentations%20Taurus%20Workshop%20SOLEIL%202026%2FQt%20for%20Python%2FQt%20for%20Python%20%2D%201%2Emp4
+
+        Qt for Python: A Practical Overview for Scientific Applications
+
+    .. grid-item-card:: Taurus Workshop SOLEIL 2026 (part 2)
+        :link: https://synchrotronsoleil-my.sharepoint.com/personal/arnaud_hemmerle_synchrotron-soleil_fr/_layouts/15/stream.aspx?id=%2Fpersonal%2Farnaud%5Fhemmerle%5Fsynchrotron%2Dsoleil%5Ffr%2FDocuments%2FPresentations%20Taurus%20Workshop%20SOLEIL%202026%2FQt%20for%20Python%2FQt%20for%20Python%20%2D%202%2Emp4
+
+        Qt for Python: A Practical Overview for Scientific Applications
+
+    .. grid-item-card:: PyCon PT 2025
+        :img-top: https://img.youtube.com/vi/cAu_SuyShvM/mqdefault.jpg
+        :link: https://www.youtube.com/embed/cAu_SuyShvM
+
+        The role of C++ in the Python ecosystem: the case of the Qt framework
+
+    .. grid-item-card:: EuroPython 2024
+        :img-top: https://img.youtube.com/vi/1xMnoLn5cWA/mqdefault.jpg
+        :link: https://www.youtube.com/embed/1xMnoLn5cWA
+
+        The role of C++ in the Python ecosystem: the case of the Qt framework
 
     .. grid-item-card:: PyConES 2023
         :img-top: https://img.youtube.com/vi/XuqdTvisqkQ/mqdefault.jpg

@@ -7,19 +7,19 @@ Here you can find the steps to install and create a simple application
 using the two technologies that Qt provides: Qt Widgets and Qt Quick.
 
 .. note:: If you are new to Qt, you can check the :ref:`faq-section` section at
-   the end of this page to understand concepts, file types, compatibles IDEs,
-   etc.  In case you own a Qt License, please refer to :ref:`commercial-page`.
+   the end of this page to understand concepts, file types, compatible IDEs,
+   etc. If you own a Qt license, please refer to :ref:`commercial-page`.
 
 Requirements
 ------------
 
-Before you can install |project|, first you must install the following software:
+Before you install |project|, you must install the following software:
 
 * `Official <https://www.python.org/downloads/>`_ Python 3.10+
-* We **highly** recommend using a virtual environment, such as
+* We **highly** recommend that you use a virtual environment, such as
   `venv <https://docs.python.org/3/library/venv.html>`_ or
-  `virtualenv <https://virtualenv.pypa.io/en/latest>`_
-  and avoid installing PySide6 via ``pip`` in your system.
+  `virtualenv <https://virtualenv.pypa.io/en/latest>`_,
+  and that you do not install PySide6 with ``pip`` in your system.
 * **No Qt installation is required**: having Qt installed in your system will not
   interfere with your PySide6 installation if you do it via ``pip install``,
   because the Python packages (wheels) already include Qt binaries. Most
@@ -32,9 +32,9 @@ Installation
 1. **Creating and activating an environment**
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-You can do this by running the following on a terminal:
+You can do this with the following commands in a terminal:
 
-* Create environment (Your Python executable might be called ``python3``)::
+* Create the environment (your Python executable might be called ``python3``)::
 
       python -m venv env
 
@@ -42,7 +42,7 @@ You can do this by running the following on a terminal:
 
       source env/bin/activate
 
-  or in Windows::
+  or on Windows::
 
       env\Scripts\activate.bat
 
@@ -60,14 +60,14 @@ From the terminal, run the following command:
 
     pip install pyside6
 
-* For a specific version, like 6.10.1::
+* For a specific version, like 6.12.1::
 
-    pip install pyside6==6.10.1
+    pip install pyside6==6.12.1
 
 * It is also possible to install a specific snapshot from our servers.
   To do so, you can use the following command::
 
-    pip install --index-url=https://download.qt.io/snapshots/ci/pyside/6.10/latest pyside6 --trusted-host download.qt.io
+    pip install --index-url=https://download.qt.io/snapshots/ci/pyside/6.12/latest pyside6 --trusted-host download.qt.io
 
 3. **Test your installation**
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -101,7 +101,7 @@ Qt provides two technologies to build User Interfaces:
 * Qt Quick, a declarative programming and design approach, which enables you to
   create fluid UIs by describing them in terms of simple elements.
 
-Both technologies offer you the possibility to use *drag and drop* tools
+Both technologies offer *drag and drop* tools
 to create your interfaces. :ref:`pyside6-designer` for Qt Widgets (included
 when you install pyside6), and Qt Design Studio for Qt Quick (`Get it here`_).
 
@@ -120,19 +120,19 @@ guide you through the development process:
 
 * **Imports**
 
-  Create a new file named :code:`hello_world.py`, and add the following imports to it.::
+  Create a new file named :code:`hello_world.py`, and add the following imports to it::
 
     import sys
     import random
     from PySide6 import QtCore, QtWidgets, QtGui
 
-  The |pymodname| Python module provides access to the Qt APIs as its submodule.
+  The |pymodname| Python module provides access to the Qt APIs as submodules.
   In this case, you are importing the :ref:`QtCore`, :ref:`QtWidgets`, and :ref:`QtGui` submodules.
 
 * **Main Class**
 
   Define a class named :code:`MyWidget`, which extends :ref:`QWidget` and
-  includes a :ref:`QPushButton` and :ref:`QLabel`.::
+  includes a :ref:`QPushButton` and :ref:`QLabel`::
 
     class MyWidget(QtWidgets.QWidget):
         def __init__(self):
@@ -160,7 +160,7 @@ guide you through the development process:
 
 * **Application execution**
 
-  Now, add a main function where you instantiate :code:`MyWidget` and :code:`show` it.::
+  Now, add a main function where you instantiate :code:`MyWidget` and :code:`show` it::
 
     if __name__ == "__main__":
         app = QtWidgets.QApplication([])
@@ -189,7 +189,7 @@ To do the same using Qt Quick:
 
 * **Imports**
 
-  Create a new file named :code:`hello_world_quick.py`, and add the following imports to it.::
+  Create a new file named :code:`hello_world_quick.py`, and add the following imports to it::
 
     import sys
     from PySide6.QtGui import QGuiApplication
@@ -235,8 +235,8 @@ To do the same using Qt Quick:
         }
     }
 
-  Put the this into a file named :code:`Main.qml` into a directory named
-  :code:`Example` along with a file named :code:`qmldir` to describe a basic
+  Put this into a file named :code:`Main.qml` in a directory named
+  :code:`Example`, together with a file named :code:`qmldir` that describes a basic
   QML module:
 
   .. code-block:: text
@@ -268,8 +268,7 @@ To do the same using Qt Quick:
 
   .. code-block:: bash
 
-    python main.py
-
+    python hello_world_quick.py
 
   Try clicking the button at the bottom to see which greeting you get.
 
@@ -279,7 +278,7 @@ To do the same using Qt Quick:
 Next steps
 ----------
 
-Now that you have use both technologies, you can head to our
+Now that you have used both technologies, you can head to our
 :ref:`pyside6_examples` and :ref:`pyside6_tutorials` sections.
 
 .. tip:: **Visual Studio Code Users**: If you use VSCode, check out the
@@ -291,8 +290,8 @@ Now that you have use both technologies, you can head to our
 Frequently Asked Questions
 --------------------------
 
-Here you can find a couple of common questions and situations that will
-clarify questions before you start programming.
+Here you can find answers to common questions that can help you
+before you start programming.
 
 .. grid:: 1 3 3 3
     :gutter: 2

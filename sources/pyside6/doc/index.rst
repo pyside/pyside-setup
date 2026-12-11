@@ -38,7 +38,7 @@ You can obtain the latest stable version by running ``pip install pyside6``.
 If you want to build it yourself, check the :ref:`Building from Source <buildingfromsource>` guide.
 
 To learn how to use it, check out :ref:`write your first application <gettingstarted>`,
-and to learn what is installed with the ``pyside6``, check the
+and to learn what ``pyside6`` installs, check the
 :ref:`package content, structure, and tools <package_details>` page.
 
 Documentation
@@ -64,7 +64,7 @@ Documentation
         :img-top: images/Commercial.svg
         :class-item: text-center
 
-        Packages, installation, and details.
+        Information for users of the commercial license.
         +++
         .. button-ref:: commercial-page
             :color: primary
@@ -142,7 +142,7 @@ Documentation
         :img-top: images/Development.svg
         :class-item: text-center
 
-        Security Considerations.
+        Security considerations.
         +++
         .. button-ref:: security/index
             :color: primary
@@ -217,7 +217,7 @@ Documentation
             Developers
 
 
-We have also a `wiki page`_ where you can find how to report bugs, contribute or contact the community.
+We also have a `wiki page`_, where you can find how to report bugs, contribute, or contact the community.
 
 .. _`wiki page`: https://wiki.qt.io/Qt_for_Python
 

@@ -45,7 +45,7 @@ Qt Modules Supported by Qt for Python
         surface graphs, as well as 2D in area, bar, donut, line, pie, scatter, and
         spline graphs.
 
-    .. grid-item-card:: :mod:`QtGraphs Widgets <PySide6.QtGraphsWidgets>`
+    .. grid-item-card:: :mod:`Qt Graphs Widgets <PySide6.QtGraphsWidgets>`
 
         Provides the widget-based graphs API.
 
@@ -80,7 +80,7 @@ Qt Modules Supported by Qt for Python
 
     .. grid-item-card:: :mod:`Qt NFC <PySide6.QtNfc>`
 
-        Provides access to Near-Field communication (NFC) hardware. On desktop
+        Provides access to Near-field communication (NFC) hardware. On desktop
         platforms NDEF access is only supported for Type 4 tags.
 
     .. grid-item-card:: :mod:`Qt OpenGL <PySide6.QtOpenGL>`
@@ -93,7 +93,7 @@ Qt Modules Supported by Qt for Python
 
     .. grid-item-card:: :mod:`Qt Positioning <PySide6.QtPositioning>`
 
-        Provides access to position, satellite info and area monitoring classes.
+        Provides access to position, satellite information, and area monitoring classes.
 
     .. grid-item-card:: :mod:`Qt PDF <PySide6.QtPdf>`
 
@@ -140,7 +140,7 @@ Qt Modules Supported by Qt for Python
 
     .. grid-item-card:: :mod:`Qt Remote Objects <PySide6.QtRemoteObjects>`
 
-        Provides an easy to use mechanism for sharing a QObject's API
+        Provides an easy-to-use mechanism for sharing a QObject's API
         (Properties/Signals/Slots) between processes or devices.
 
     .. grid-item-card:: :mod:`Qt SCXML <PySide6.QtScxml>`
@@ -164,7 +164,7 @@ Qt Modules Supported by Qt for Python
     .. grid-item-card:: :mod:`Qt Spatial Audio <PySide6.QtSpatialAudio>`
 
         Provides support for spatial audio. Create sound scenes in 3D space containing
-        different sound sources and room related properties such as reverb.
+        different sound sources and room-related properties such as reverb.
 
     .. grid-item-card:: :mod:`Qt SQL <PySide6.QtSql>`
 
@@ -188,14 +188,14 @@ Qt Modules Supported by Qt for Python
 
         Provides classes for unit testing Qt applications and libraries.
 
-    .. grid-item-card:: :mod:`QtTextToSpeech <PySide6.QtTextToSpeech>`
+    .. grid-item-card:: :mod:`Qt Text to Speech <PySide6.QtTextToSpeech>`
 
         Provides support for synthesizing speech from text and playing it as audio
         output.
 
     .. grid-item-card:: :mod:`Qt UI Tools <PySide6.QtUiTools>`
 
-        Classes for loading QWidget based forms created in *Qt Widgets Designer*
+        Classes for loading QWidget-based forms created in *Qt Widgets Designer*
         dynamically, at runtime.
 
     .. grid-item-card:: :mod:`Qt WebChannel <PySide6.QtWebChannel>`
@@ -239,7 +239,7 @@ Each obsolete module comes with documentation that helps with porting existing
 code to actively maintained alternatives.
 
 +--------------------------------------------------------+----------------------------------------+--------------------------------------------------------+
-| Obsolete module                                        |Alternative module                      | Migration guide                                        |
+| Obsolete module                                        | Alternative module                     | Migration guide                                        |
 +========================================================+========================================+========================================================+
 | Qt Charts                                              | :mod:`Qt Graphs <PySide6.QtGraphs>`    | :ref:`Qt-Graphs-Migration-from-Qt-Charts`              |
 +--------------------------------------------------------+----------------------------------------+--------------------------------------------------------+
@@ -251,7 +251,7 @@ code to actively maintained alternatives.
 +--------------------------------------------------------+                                        |                                                        |
 | :mod:`Qt 3D Extras Classes <PySide6.Qt3DExtras>`       |                                        |                                                        |
 +--------------------------------------------------------+                                        |                                                        |
-| :mod:`Qt 3D Input Classes<PySide6.Qt3DInput>`          |                                        |                                                        |
+| :mod:`Qt 3D Input Classes <PySide6.Qt3DInput>`          |                                        |                                                        |
 +--------------------------------------------------------+                                        |                                                        |
 | :mod:`Qt 3D Logic Classes <PySide6.Qt3DLogic>`         |                                        |                                                        |
 +--------------------------------------------------------+                                        |                                                        |
