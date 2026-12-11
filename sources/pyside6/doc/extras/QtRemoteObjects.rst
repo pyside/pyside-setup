@@ -80,7 +80,7 @@ Consider a service that provides access to a printer. In QtRO terms:
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::

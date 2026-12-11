@@ -8,7 +8,7 @@ The Qt XML module provides an implementation of the DOM standard for XML.
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::

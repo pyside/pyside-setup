@@ -57,7 +57,7 @@ PySide6.QtCore.Property
                  virtual: bool = False,
                  override: bool = False) -> PySide6.QtCore.Property
 
-    Normally, only ``type``, ``fget``and ``fset`` are used.
+    Normally, only ``type``, ``fget`` and ``fset`` are used.
 
     The ``final``, ``virtual`` and ``override`` are relevant for use
     in QML, see `Property Shadowing and Override Semantics`_.
@@ -83,7 +83,7 @@ PySide6.QtCore.Property
         pp = QtCore.Property(int, readPP, setPP)    # PySide version
         pp = property(readPP, setPP)                # Python version
 
-    As you know from the `Python Docs`_, ``Python`` allows to break the property
+    As you know from the `Python Docs`_, ``Python`` allows breaking the property
     creation into multiple steps, using the decorator syntax. We can do this in
     ``PySide`` as well:
 
@@ -140,4 +140,4 @@ PySide6.QtCore.Property
 
 .. _`Python Docs`:  https://docs.python.org/3/library/functions.html?highlight=property#property
 .. _`Qt Docs`:  https://doc.qt.io/qt-6/properties.html
-.. _`Property Shadowing and Override Semantics`: https://doc-snapshots.qt.io/qt6-dev/qtqml-syntax-overridesemantics.html
+.. _`Property Shadowing and Override Semantics`: https://doc.qt.io/qt-6/qtqml-syntax-overridesemantics.html

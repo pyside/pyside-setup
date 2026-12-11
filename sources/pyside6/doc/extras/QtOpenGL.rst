@@ -42,7 +42,7 @@ For more details on enabling OpenGL with Qt Quick, see
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following directive:
+To include the definitions of the module's classes, use the following directive:
 
 ::
 

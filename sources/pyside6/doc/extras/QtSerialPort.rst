@@ -10,7 +10,7 @@ The following items are not supported by this module:
     * Configuring timeouts and delays while reading or writing.
     * Pinout signal change notification.
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::

@@ -17,7 +17,7 @@ The following pages provide more information about Qt's core features:
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::

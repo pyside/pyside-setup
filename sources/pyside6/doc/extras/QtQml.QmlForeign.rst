@@ -7,7 +7,7 @@ PySide6.QtQml.QmlForeign
     This decorator can be used to change the type that is created by QML.
 
     This is useful for registering types that cannot be amended by adding the
-    :deco:`QmlElement` decorator, for example because they belong to 3rdparty libraries.
+    :deco:`QmlElement` decorator, for example because they belong to third-party libraries.
 
     .. code-block:: python
 

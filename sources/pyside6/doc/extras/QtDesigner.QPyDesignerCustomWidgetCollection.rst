@@ -25,11 +25,11 @@ PySide6.QtDesigner.QPyDesignerCustomWidgetCollection
 
     The usage is explained in :ref:`designer_custom_widgets`.
 
-    .. py:staticmethod:: QPyDesignerCustomWidgetCollection.registerCustomWidget(type[, xml=""[, tool_tip=""[, icon=""[, group=""[container=False]]]]])
+    .. py:staticmethod:: QPyDesignerCustomWidgetCollection.registerCustomWidget(type[, xml=""[, tool_tip=""[, icon=""[, group=""[, container=False]]]]])
 
         :param str xml: A snippet of XML code in ``.ui`` format that specifies how the widget is created and sets initial property values.
         :param str tool_tip: Tool tip to be shown in the widget box.
-        :param str icon: Path to an icon file be shown in the widget box.
+        :param str icon: Path to an icon file to show in the widget box.
         :param str group: Category for grouping widgets in the widget box.
         :param str module: Module name for generating the import code by `uic <https://doc.qt.io/qt-6/uic.html>`_ .
         :param bool container: Indicates whether the widget is a container like `QGroupBox`, that is, child widgets can be placed on it.

@@ -4,7 +4,7 @@ The Qt Multimedia module provides APIs for playing back and recording
 audiovisual content
 
 Qt Multimedia is an add-on module that provides a rich set of QML types and C++
-classes to handle multimedia content. It contains an easy to use API for
+classes to handle multimedia content. It contains an easy-to-use API for
 playing back audio and video files and rendering those on screen, as well as a
 comprehensive API for recording audio and video from various sources, including
 system cameras and microphones, screen or window captures, and audio or video
@@ -23,7 +23,7 @@ The functionality of this module is divided into the following submodules:
 Getting started
 ^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::
@@ -50,7 +50,7 @@ recording, and device management. The implementation of core APIs, including
 :class:`~PySide6.QtMultimedia.QAudioDevice` ,
 :class:`~PySide6.QtMultimedia.QSoundEffect` ,
 :class:`~PySide6.QtMultimedia.QAudioSink` , and
-:class:`~PySide6.QtMultimedia.QAudioSource` are integrated into
+:class:`~PySide6.QtMultimedia.QAudioSource` is integrated into
 the main Qt Multimedia library, eliminating the need for additional libraries.
 Other Qt Multimedia APIs are implemented using plugin libraries known as media
 backends. The main media backend, built on `FFmpeg`_ ,
@@ -73,7 +73,7 @@ also deploy their own build of FFmpeg, either as shared or static libraries,
 provided the FFmpeg major version matches the version used by Qt.
 
 While Qt Multimedia leverages the FFmpeg media backend on most operating
-systems, platform specific functional or visual differences may arise between
+systems, platform-specific functional or visual differences may arise between
 applications on different platforms. FFmpeg does not provide identical codec
 and format support across all platforms, and the performance of Qt Multimedia
 features may depend on hardware support that is only available on certain

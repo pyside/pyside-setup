@@ -41,7 +41,7 @@ integrate the new QPermission API into the application.
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::
@@ -75,10 +75,10 @@ macOS Specific
 The Bluetooth API on macOS requires a certain type of event dispatcher that in
 Qt causes a dependency to :class:`~PySide6.QtGui.QGuiApplication`.
 However, you can set the environment variable
-`QT_EVENT_DISPATCHER_CORE_FOUNDATION=1`` to circumvent this issue.
+``QT_EVENT_DISPATCHER_CORE_FOUNDATION=1`` to circumvent this issue.
 
 Applications that don't use Classic Bluetooth will find a subset of
-QtBluetooth is available, as CoreBluetooth (Bluetooth LE) don't require
+QtBluetooth is available, because CoreBluetooth (Bluetooth LE) does not require
 :class:`~PySide6.QtWidgets.QApplication` or :class:`~PySide6.QtGui.QGuiApplication`.
 
 Articles and Guides
@@ -99,7 +99,7 @@ The QtBluetooth module exports the following logging categories:
     +--------------------+-----------------------------------------------------------+
     |qt.bluetooth.android|Enables logging of the Android implementation              |
     +--------------------+-----------------------------------------------------------+
-    |qt.bluetooth.bluez  |Enables logging of the BLuez/Linux implementation          |
+    |qt.bluetooth.bluez  |Enables logging of the BlueZ/Linux implementation          |
     +--------------------+-----------------------------------------------------------+
     |qt.bluetooth.ios    |Enables logging of the iOS implementation                  |
     +--------------------+-----------------------------------------------------------+

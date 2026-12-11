@@ -81,6 +81,7 @@ operations on it. We can construct and set up a painter in the following way:
     ::
 
         printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+        painter = QPainter()
         printer.setOutputFileName("print.ps")
         painter.begin(printer)
         for page in range(0, numberOfPages):
@@ -120,7 +121,7 @@ that can be painted on.
 The rectangle returned by :meth:`~PySide6.QtPrintSupport.QPrinter.pageRect`
 usually lies inside the rectangle returned by
 :meth:`~PySide6.QtPrintSupport.QPrinter.paperRect` . You do not need to take the
-positions and sizes of these area into account when using a QPainter with a
+positions and sizes of these areas into account when using a QPainter with a
 :class:`~PySide6.QtPrintSupport.QPrinter` as the underlying paint device; the
 origin of the painter's coordinate system will coincide with the top-left
 corner of the page rectangle, and painting operations will be clipped to the
@@ -151,8 +152,8 @@ the page. The following code sample shows how this may look.
         pageLayout = printer.pageLayout()
         pageRect = pageLayout.paintRectPixels(printer.resolution())
         paperRect = pageLayout.fullRectPixels(printer.resolution())
-        xscale = pageRect.width() / double(myWidget.width())
-        yscale = pageRect.height() / double(myWidget.height())
+        xscale = pageRect.width() / float(myWidget.width())
+        yscale = pageRect.height() / float(myWidget.height())
         scale = min(xscale, yscale)
         painter.translate(pageRect.x() + paperRect.width() / 2,
                           pageRect.y() + paperRect.height() / 2)
@@ -205,7 +206,7 @@ appropriate places in printed documents.
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::

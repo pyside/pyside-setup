@@ -14,7 +14,7 @@ To include the definitions of the module's classes, use the following directive:
 
 ::
 
-    import PySide.QtUiTools
+    import PySide6.QtUiTools
 
 Security Considerations
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -22,6 +22,6 @@ Security Considerations
 Only load forms from trusted sources, like the
 :ref:`Qt resource system <tutorial_qrcfiles>`.
 
-Loading ''.ui'' files from untrusted sources can lead to security
+Loading ``.ui`` files from untrusted sources can lead to security
 threats in your application, such as denial of service attacks,
 UI deception, or the loading of unexpected plugins.

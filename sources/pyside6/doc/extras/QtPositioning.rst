@@ -7,10 +7,10 @@ Currently, the API is supported on Android, iOS, macOS, Linux, and Windows
 Overview
 ^^^^^^^^
 
-The Qt Positioning API lets you to determine a position by using a variety of
-possible sources, including satellite, wifi, or text files. That information
+The Qt Positioning API lets you determine a position by using a variety of
+possible sources, including satellite, wifi, or text files. This information
 can then be used to, for example, determine a position on a map. In addition,
-you can use to the API to retrieve satellite information and perform area based
+you can use the API to retrieve satellite information and perform area-based
 monitoring.
 
 Permissions
@@ -27,14 +27,14 @@ integrate the new QPermission API into the application.
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::
 
     import PySide6.QtPositioning
 
-To load the Qt Positioning module, add the following statement to your .qml files
+To load the Qt Positioning module, add the following statement to your ``.qml`` files:
 
     ::
 

@@ -144,7 +144,7 @@ This is how to set the style in your application:
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following directive:
+To include the definitions of the module's classes, use the following directive:
 
 .. code-block:: python
 

@@ -1,4 +1,4 @@
-A module which provides a set of C++ technologies for building user
+A module which provides a set of technologies for building user
 interfaces
 
 The QtWidgets module provides a set of UI elements to create classic
@@ -78,7 +78,7 @@ support for zooming and rotation.
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::

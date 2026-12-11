@@ -10,7 +10,7 @@ content.
 Getting Started
 ^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::

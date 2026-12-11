@@ -4,14 +4,14 @@ for it.
 The Qt Qml module provides a framework for developing applications and
 libraries with the :ref:`QML language <The-QML-Reference>` .
 It defines and implements the language and engine infrastructure, and
-provides an API to enable application developers to :ref:`Qt-Qml`
+provides an API to enable application developers to register
 custom QML types and modules and integrate QML code with JavaScript and
 Python. The Qt Qml module provides both a `QML API`_ and a Python API.
 
 Using the Module
 ^^^^^^^^^^^^^^^^
 
-To include the definitions of modules classes, use the following
+To include the definitions of the module's classes, use the following
 directive:
 
 ::
