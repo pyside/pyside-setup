@@ -1,0 +1,44 @@
+%% Dependencies between the PySide6 Python packages (wheels).
+%% Source of truth: WHEEL_DEPENDENCIES in create_wheels.py (the optional
+%% extras are left out on purpose).
+%% An arrow reads "depends on". Rendered to ../packages.png
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart LR
+    PySide6["<b>PySide6</b><br/>meta package (empty)"]
+
+    Examples["&nbsp;&nbsp;PySide6_Examples&nbsp;&nbsp;&nbsp;"]
+
+    subgraph Qt["Dependencies of PySide6 and PySide6_Examples"]
+        direction LR
+        Essentials["PySide6_Essentials"]
+        Addons["PySide6_Addons"]
+        WebEngine["PySide6_WebEngine"]
+        Pdf["PySide6_Pdf"]
+    end
+
+    subgraph Standalone["No dependencies (installable alone)"]
+        direction TB
+        Shiboken["<b>shiboken6</b><br/>Python helper module"]
+        Generator["<b>shiboken6_generator</b><br/>&nbsp;binding generator&nbsp;"]
+    end
+
+    PySide6 --> Qt
+    Examples --> Qt
+    WebEngine --> Addons
+    Addons --> Essentials
+    Pdf --> Essentials
+    Essentials --> Shiboken
+
+    classDef meta fill:#d5f2d9,stroke:#3fae52,color:#222;
+    classDef pyside fill:#5cd16f,stroke:#3fae52,color:#fff;
+    classDef chromium fill:#4aa3df,stroke:#2f7fb5,color:#fff;
+    classDef shiboken fill:#8a8a8a,stroke:#6a6a6a,color:#fff;
+    classDef gen fill:#ffd23f,stroke:#d9b800,color:#333;
+    class PySide6 meta;
+    class Examples pyside;
+    class Essentials,Addons pyside;
+    class WebEngine,Pdf chromium;
+    class Shiboken shiboken;
+    class Generator gen;
+    style Qt fill:#f4fbf5,stroke:#3fae52,stroke-dasharray:4 3
+    style Standalone fill:#f5f5f5,stroke:#aaa,stroke-dasharray:4 3
