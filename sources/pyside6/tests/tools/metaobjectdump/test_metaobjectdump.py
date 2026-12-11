@@ -25,7 +25,7 @@ def msg_regenerate(cmd, baseline):
 @unittest.skipIf(sys.version_info < (3, 8), "Needs a recent ast module")
 class TestMetaObjectDump(unittest.TestCase):
     """Test for the metaobjectdump tool. Compares the output of metaobjectdump.py for some
-       example files in compact format."""
+       example files."""
 
     def setUp(self):
         super().setUp()
@@ -45,7 +45,7 @@ class TestMetaObjectDump(unittest.TestCase):
         examples.append(self._examples_dir / "advanced6-Property-value-source"
                         / "happybirthdaysong.py")
 
-        metaobjectdump_cmd_root = [sys.executable, os.fspath(self._metaobjectdump_tool), "-c", "-s"]
+        metaobjectdump_cmd_root = [sys.executable, os.fspath(self._metaobjectdump_tool), "-s"]
         self._examples = []
         for example in examples:
             name = example.parent.name
@@ -78,8 +78,8 @@ class TestMetaObjectDump(unittest.TestCase):
             self.assertTrue(baseline.is_file())
             baseline_data = baseline.read_text()
 
-            popen = subprocess.Popen(cmd, stdout=subprocess.PIPE)
-            actual = popen.communicate()[0].decode("UTF-8")
+            popen = subprocess.Popen(cmd, stdout=subprocess.PIPE, universal_newlines=True)
+            actual = popen.communicate()[0]
             self.assertEqual(popen.returncode, 0)
             self.assertEqual(baseline_data, actual)
 
