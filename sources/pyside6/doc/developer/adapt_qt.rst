@@ -49,7 +49,8 @@ Bumping the version
 -------------------
 
 To instruct ``COIN`` to use the next version of Qt, adapt the files
-``coin/dependencies.yaml`` and/or ``product_dependencies.yaml`` accordingly.
+``coin/dependencies.yaml`` and/or ``product_dependencies.yaml`` accordingly
+(see ``tools/update_dep_yaml.py``).
 Next, the wheel names should be changed by adapting
 ``sources/shiboken6/.cmake.conf`` and ``sources/pyside6/.cmake.conf``.
 
