@@ -229,12 +229,29 @@ macro(create_pyside_module)
     # but as an "-idirafter" compile option on the Platform target, so that a prefixed include
     # resolves to the framework instead of to a forwarding header.
     # Extract the option path, strip the SHELL prefix, and pass it to shiboken.
+    # Newer Qt versions wrap the option in a $<COMPILE_LANGUAGE:C,CXX,...> genex and also have a
+    # second Swift-only variant, which should be skipped. Adapt the regex to matcho only the C++
+    # variant.
     get_target_property(qt_platform_compile_options Qt${QT_MAJOR_VERSION}::Platform
                         INTERFACE_COMPILE_OPTIONS)
+    set(cxx_language_genex_prefix "\\$<\\$<COMPILE_LANGUAGE:[^>]*CXX[^>]*>:")
+    set(idirafter_option "SHELL:-idirafter +")
+    set(include_path "[^>]+")
+    set(genex_suffix ">?")
+    string(CONCAT idirafter_regex
+        "^(${cxx_language_genex_prefix})?"
+        "${idirafter_option}"
+        "(${include_path})"
+        "${genex_suffix}$")
+    unset(cxx_language_genex_prefix)
+    unset(idirafter_option)
+    unset(include_path)
+    unset(genex_suffix)
+
     set(qt_dir_after_includes "")
     foreach(compile_option IN LISTS qt_platform_compile_options)
-        if(compile_option MATCHES "^SHELL:-idirafter +(.*)$")
-            list(APPEND qt_dir_after_includes "${CMAKE_MATCH_1}")
+        if(compile_option MATCHES "${idirafter_regex}")
+            list(APPEND qt_dir_after_includes "${CMAKE_MATCH_2}")
         endif()
     endforeach()
 
