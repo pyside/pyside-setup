@@ -29,6 +29,7 @@ class TestMetaObjectDump(unittest.TestCase):
 
     def setUp(self):
         super().setUp()
+        self.maxDiff = None
         self._dir = Path(__file__).parent.resolve()
         pyside_root = self._dir.parents[4]
         self._metaobjectdump_tool = pyside_root / "sources" / "pyside-tools" / "metaobjectdump.py"
@@ -81,7 +82,7 @@ class TestMetaObjectDump(unittest.TestCase):
             popen = subprocess.Popen(cmd, stdout=subprocess.PIPE, universal_newlines=True)
             actual = popen.communicate()[0]
             self.assertEqual(popen.returncode, 0)
-            self.assertEqual(baseline_data, actual)
+            self.assertEqual(baseline_data, actual, example.name + " / " + baseline.name)
 
     def testImportedQObjectBase(self):
         with tempfile.TemporaryDirectory() as temp_dir:
