@@ -415,6 +415,8 @@ static PyObject *qtmsghandler = nullptr;
 static void msgHandlerCallback(QtMsgType type, const QMessageLogContext &ctx, const QString &msg)
 {
     Shiboken::GilState state;
+    if (qtmsghandler == nullptr)
+        return; // Another thread uninstalled the message handler
     Shiboken::Errors::Stash errorStash;
     Shiboken::AutoDecRef arglist(PyTuple_New(3));
     PyTuple_SetItem(arglist, 0, %CONVERTTOPYTHON[QtMsgType](type));
