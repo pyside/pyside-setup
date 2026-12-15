@@ -56,6 +56,7 @@ set(QtDesigner_deps
 )
 
 set(QtDesigner_libraries
+    Qt::UiPlugin
     Qt::Designer
 )
 
