@@ -87,11 +87,14 @@ def run_unittest(path, *names: str) -> str:
         return "ok"
     if proc.returncode < 0:
         return f"FAIL: crashed (signal {-proc.returncode})"
-    # Each failed method by name, with the message its assertion carries.
-    failures = re.findall(r"^FAIL: (\w+)", proc.stderr, re.MULTILINE)
+    # Each failed method by name, with its assertion message or the exception it raised.
+    failures = re.findall(r"^(?:FAIL|ERROR): (\w+)", proc.stderr, re.MULTILINE)
     messages = sorted(set(re.findall(r" : (.+)$", proc.stderr, re.MULTILINE))
-                      | set(re.findall(r"^AssertionError: (.+)$", proc.stderr, re.MULTILINE)))
-    return f"FAIL: {', '.join(failures) or proc.stderr[-200:]}: {'; '.join(messages)}"
+                      | set(re.findall(r"^AssertionError: (.+)$", proc.stderr, re.MULTILINE))
+                      | set(re.findall(r"^((?!AssertionError)\w+Error: .+)$", proc.stderr,
+                                       re.MULTILINE)))
+    found = ", ".join(failures) or ("" if messages else proc.stderr[-200:])
+    return f"FAIL: {found}: {'; '.join(messages)}"
 
 
 def test_owner_thread_deletion() -> str:

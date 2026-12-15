@@ -53,7 +53,7 @@ class StateLockTest(unittest.TestCase):
                 wrong += 1
         stop.set()
         swapper.join()
-        self.assertEqual(wrong, 0)
+        self.assertEqual(wrong, 0, "a keyword list argument changed during the call")
 
 
 if __name__ == '__main__':
