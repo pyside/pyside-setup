@@ -333,8 +333,8 @@ def generate_pyproject_toml(artifacts: Path, setup: SetupData, package_path: Pat
     _dependencies = []
     for dep in WHEEL_DEPENDENCIES[_name]:
         _dep_version = get_wheel_version(dep, package_path)
-        if _name == "PySide6_Examples" and dep == "PySide6_WebEngine":
-            # Accept any WebEngine release (Chromium component, post-releases)
+        if _name == "PySide6_Examples" and dep in ("PySide6_WebEngine", "PySide6_Pdf"):
+            # Accept any release of the dependency (Chromium component, post-releases)
             # of the same major.minor.patch version, e.g. 6.12.1.*
             _patch = ".".join(_dep_version.split(".")[:3])
             _dependencies.append(f"{dep}=={_patch}.*")
