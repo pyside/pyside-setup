@@ -13,6 +13,7 @@ import subprocess
 import sys
 import sysconfig
 import threading
+import time
 from pathlib import Path
 from typing import Callable, NamedTuple
 
@@ -255,10 +256,12 @@ def main(tests: dict[str, Test]) -> int:
               f"this process has it {'on' if gil_enabled() else 'off'}")
         return 2
 
-    print(f"build : {BUILD}")
+    print(f"build   : {BUILD}")
+    print(f"version : {sys.version}")
+    print(f"platform: {sys.platform}")
     names = Shiboken.failpointNames() if HAS_HOOKS else None
-    print(f"points: {names if names is not None else '(no hooks in this build)'}")
-    print(f"GIL   : {'on' if gil_enabled() else 'off'}")
+    print(f"points  : {names if names is not None else '(no hooks in this build)'}")
+    print(f"GIL     : {'on' if gil_enabled() else 'off'}")
     print()
     if not HAS_HOOKS:
         print("skipped: no free-threading hooks in this build")
@@ -266,7 +269,8 @@ def main(tests: dict[str, Test]) -> int:
 
     wanted = sys.argv[1:] or list(tests)
     failed = skipped = 0
-    for name in wanted:
+    time_pre = time.monotonic()
+    for i, name in enumerate(wanted):
         if name not in tests:
             print(f"unknown test {name!r}; known: {' '.join(tests)}")
             return 2
@@ -277,10 +281,11 @@ def main(tests: dict[str, Test]) -> int:
             outcome = f"skipped: this build has no failpoint {missing!s}"
         except Exception as exc:              # noqa: BLE001
             outcome = f"FAIL: raised {exc!r}"
-        print(f"{name:28} {outcome}")
+        print(f"{i+1:3}/{len(wanted)} {name:28} {outcome}")
         failed += outcome.startswith("FAIL")
         skipped += outcome.startswith("skipped")
-    print()
+    dt = int(time.monotonic() - time_pre)
+    print(f"\nTime used: {dt}s\n")
     print("all clean" if not failed else f"{failed} failed")
     if failed:
         return 1
