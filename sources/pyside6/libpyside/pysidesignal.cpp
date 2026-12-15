@@ -903,11 +903,11 @@ static PyObject *signalInstanceCall(PyObject *self, PyObject *args, PyObject *kw
         return nullptr;
     }
 
-    auto *source = PySide::getWrapperForQObject(sender(PySideSignal),
-                                                PySideSignal->d->shared->sourceType);
-    if (source == nullptr)
+    Shiboken::AutoDecRef source(PySide::getWrapperForQObject(sender(PySideSignal),
+                                                             PySideSignal->d->shared->sourceType));
+    if (source.isNull())
         return PyErr_Format(PyExc_RuntimeError, msgSourceDeleted);
-    Shiboken::AutoDecRef homonymousMethod(PepExt_Type_CallDescrGet(hom, source, nullptr));
+    Shiboken::AutoDecRef homonymousMethod(PepExt_Type_CallDescrGet(hom, source.object(), nullptr));
     return PyObject_Call(homonymousMethod, args, kw);
 }
 

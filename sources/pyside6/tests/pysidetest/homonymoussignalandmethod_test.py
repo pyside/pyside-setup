@@ -100,9 +100,11 @@ class HomonymousMultipleInheritanceTest(unittest.TestCase):
 
     def testHomonymousMultipleInheritance(self):
         c = C()
+        before = sys.getrefcount(c)
         self.assertEqual(c.method(), "M::method")  # okay
         self.assertEqual(c.signal(), "M::signal")  # problem on PySide6 6.2.2
         self.assertEqual(type(c.signal), SignalInstance)
+        self.assertEqual(sys.getrefcount(c), before)
 
 
 if __name__ == '__main__':
