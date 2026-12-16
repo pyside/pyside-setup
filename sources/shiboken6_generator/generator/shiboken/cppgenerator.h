@@ -466,6 +466,10 @@ private:
 
     void writeSignatureInfo(TextStream &s, const OverloadData &overloadData,
                             bool useProperties=false) const;
+    void writeSignatureInfo(TextStream &s, const AbstractMetaFunctionCPtr &refFunc,
+                            const AbstractMetaFunctionCList &overloads,
+                            bool useProperties=false) const;
+
     QString signatureParameter(const AbstractMetaArgument &arg, bool implicitConversions) const;
     QString pythonSignature(const AbstractMetaType &type) const;
     /// Writes the implementation of all methods part of python sequence protocol
