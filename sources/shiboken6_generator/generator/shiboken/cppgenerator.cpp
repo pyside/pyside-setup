@@ -5681,13 +5681,19 @@ QString CppGenerator::signatureParameter(const AbstractMetaArgument &arg, bool i
 void CppGenerator::writeSignatureInfo(TextStream &s, const OverloadData &overloadData,
                                       bool useProperties) const
 {
-    const auto rfunc = overloadData.referenceFunction();
-    QString funcName = fullPythonFunctionName(rfunc, false);
+    writeSignatureInfo(s, overloadData.referenceFunction(), overloadData.overloads(), useProperties);
+}
 
-    auto idx = overloadData.overloads().length() - 1;
+void CppGenerator::writeSignatureInfo(TextStream &s, const AbstractMetaFunctionCPtr &refFunc,
+                                      const AbstractMetaFunctionCList &overloads,
+                                      bool useProperties) const
+{
+    QString funcName = fullPythonFunctionName(refFunc, false);
+
+    auto idx = overloads.length() - 1;
     bool multiple = idx > 0;
 
-    for (const auto &f : overloadData.overloads()) {
+    for (const auto &f : overloads) {
         QStringList args;
         // PYSIDE-1328: `self`-ness cannot be computed in Python because there are mixed cases.
         // Toplevel functions like `PySide6.QtCore.QEnum` are always self-less.
@@ -5713,7 +5719,7 @@ void CppGenerator::writeSignatureInfo(TextStream &s, const OverloadData &overloa
             }
         }
         // PYSIDE-1846: In a constructor, provide all properties as keyword-only parameters.
-        const auto &metaClass = rfunc->ownerClass();
+        const auto &metaClass = refFunc->ownerClass();
         if (useProperties && !metaClass->propertySpecs().isEmpty()) {
             args << "*:KeywordOnly=None"_L1;
             for (const auto &spec : metaClass->propertySpecs()) {
