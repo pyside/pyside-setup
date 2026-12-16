@@ -184,6 +184,10 @@ PysideReceiverMethodSlot::PysideReceiverMethodSlot(PyObject *function, PyObject 
     // ever fired, leaking one weakref per connect otherwise (PYSIDE-79).
     m_weakRef(WeakRef::create(pythonSelf, onPysideReceiverSlotDestroyed, pythonSelf, true))
 {
+    // A receiver without weak references raises TypeError here; the connection
+    // goes on without one, so the error must not stay set
+    if (m_weakRef == nullptr && PyErr_ExceptionMatches(PyExc_TypeError) != 0)
+        PyErr_Clear();
 }
 
 PysideReceiverMethodSlot::~PysideReceiverMethodSlot()
