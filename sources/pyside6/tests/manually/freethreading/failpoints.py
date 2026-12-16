@@ -623,7 +623,7 @@ TESTS = {
     "container-argument": Test(test_container_argument),
     "proof-container-argument": Test(lambda: counterproof(
         "ContainerArgumentCopy", "container-argument",
-        "a list argument changed during the call")),
+        "a list argument changed during the call", race=True)),
     "container-keyword": Test(test_container_keyword),
     "proof-container-keyword": Test(lambda: counterproof(
         "ContainerArgumentCopy", "container-keyword",
@@ -655,10 +655,10 @@ TESTS = {
     # can pass by luck: 2 of 330 runs without the bit did.
     "proof-signal-name-once": Test(lambda: counterproof(
         "SignalNameOnce", "signal-name-once", {"crash", "crashed", "!= 'late_signal_"},
-        attempts=3)),
+        attempts=3, race=True)),
     "dict-metaobject-build": Test(test_dict_metaobject_build),
     "proof-dict-metaobject-build": Test(lambda: counterproof(
-        "DictIterationSnapshot", "dict-metaobject-build", {"crash", "crashed"})),
+        "DictIterationSnapshot", "dict-metaobject-build", {"crash", "crashed"}, race=True)),
     "dict-qobject-init": Test(test_dict_qobject_init),
     # The class's list hides the copy from all but the first objects
     "proof-dict-qobject-init": Test(lambda: counterproof(
@@ -708,10 +708,11 @@ TESTS = {
         "DictIterationSnapshot", "dict-debug-format", {"crash", "crashed"})),
     "dict-module-signatures": Test(test_dict_module_signatures),
     "proof-dict-module-signatures": Test(lambda: counterproof(
-        "DictIterationSnapshot", "dict-module-signatures", {"crash", "crashed"})),
+        "DictIterationSnapshot", "dict-module-signatures", {"crash", "crashed"}, race=True)),
     "converter-registry": Test(test_converter_registry),
     "proof-converter-registry": Test(lambda: counterproof(
-        "ConverterRegistryLock", "converter-registry", "the converter registry broke")),
+        "ConverterRegistryLock", "converter-registry", "the converter registry broke",
+        race=True)),
     "conversion-list": Test(test_conversion_list),
     "proof-conversion-list": Test(lambda: counterproof(
         "ConverterRegistryLock", "conversion-list", "a conversion walk lost its list")),

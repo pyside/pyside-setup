@@ -4,10 +4,30 @@
 '''Helper classes and functions for free-threaded builds.
    Import *after* the test path setup for shiboken6 to be found.'''
 
+import sys
 import sysconfig
 import time
 
 from shiboken6 import Shiboken
+
+
+def suppress_crash_dialogs() -> None:
+    '''A crash on Windows reports to stderr instead of opening a dialog that blocks the run.
+       The error mode is inherited by child processes, the CRT report mode is not.'''
+    if sys.platform != "win32":
+        return
+    import ctypes
+    import msvcrt
+    kernel32 = ctypes.windll.kernel32
+    # SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX
+    kernel32.SetErrorMode(kernel32.GetErrorMode() | 0x8003)
+    if hasattr(msvcrt, "CrtSetReportMode"):     # debug CRT only
+        for mode in (msvcrt.CRT_WARN, msvcrt.CRT_ERROR, msvcrt.CRT_ASSERT):
+            msvcrt.CrtSetReportMode(mode, msvcrt.CRTDBG_MODE_FILE)
+            msvcrt.CrtSetReportFile(mode, msvcrt.CRTDBG_FILE_STDERR)
+
+
+suppress_crash_dialogs()
 
 
 def is_free_threaded() -> bool:

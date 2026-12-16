@@ -26,7 +26,18 @@ HANG_RC = 124
 # The longest child limit of the tests: a hanging test reports its own defect before
 # its subject is cut, and the cut stays below the matrix's per-test budget
 CHILD_LIMIT = 60
-CHILD_TIMEOUT = max(CHILD_LIMIT + 30, int(os.environ.get("FAILPOINT_TIMEOUT", "300")) // 3)
+# A debug interpreter is several times slower
+_BUDGET = 900 if hasattr(sys, "gettotalrefcount") else 300
+CHILD_TIMEOUT = max(CHILD_LIMIT + 30, int(os.environ.get("FAILPOINT_TIMEOUT", _BUDGET)) // 3)
+
+
+def kill_tree(proc: subprocess.Popen) -> None:
+    """The whole group: threads parked in a mutex keep the process alive."""
+    if sys.platform == "win32":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+    else:
+        os.killpg(proc.pid, signal.SIGKILL)
+
 
 OPTIONS = ftoptions.option_bits()
 
@@ -52,6 +63,9 @@ for _binding in ("samplebinding", "otherbinding", "minimalbinding", "smartbindin
         sys.path.append(os.fspath(_path))
 
 from shiboken6 import Shiboken  # noqa: E402
+
+sys.path.append(os.fspath(REPO / "sources" / "shiboken6" / "tests"))
+import shiboken_freethreading_helper  # noqa: E402,F401  no crash dialogs on Windows
 
 # The build, not the run: PYTHON_GIL=1 keeps the measures
 FREE_THREADED = bool(sysconfig.get_config_var("Py_GIL_DISABLED"))
@@ -139,7 +153,7 @@ def _run_without(cleared: list[str], test: str) -> tuple[int, str]:
         out, _ = proc.communicate(timeout=CHILD_TIMEOUT)
         rc = proc.returncode
     except subprocess.TimeoutExpired:
-        os.killpg(proc.pid, signal.SIGKILL)
+        kill_tree(proc)
         out, _ = proc.communicate()
         rc = HANG_RC
     return rc, out
@@ -175,7 +189,8 @@ def defect_shown(expect: str | set[str], rc: int, out: str) -> bool:
 
 
 def counterproof(option: str, test: str, expect: str | set[str],
-                 context: str = "", gil_expect: str = "", attempts: int = 1) -> str:
+                 context: str = "", gil_expect: str = "", attempts: int = 1,
+                 race: bool = False) -> str:
     """The test passes with `option` and fails on its defect without it.
 
     `expect` names the defect, or a set of the forms it takes (see
@@ -184,6 +199,8 @@ def counterproof(option: str, test: str, expect: str | set[str],
     runs, for measures that hide each other. `attempts` is how often the
     run without `option` may pass before that counts, for a defect that
     needs a race to show; only a failure on the defect proves anything.
+    `race` marks a defect without a failpoint: a pass without `option` then
+    means the race did not come, not that the proof is wrong.
     """
     if not FREE_THREADED:
         return "skipped: the option bits exist only in a free-threaded build"
@@ -208,6 +225,8 @@ def counterproof(option: str, test: str, expect: str | set[str],
         if gil_enabled():
             # The GIL serializes the threads the defect needs
             return f"skipped: the GIL hides the defect ({test} passes without {without})"
+        if race:
+            return f"skipped: not shown (race), {test} passes without {without}"
         return f"FAIL: {test} still passes without {without}"
     shown = expect if isinstance(expect, str) else " or ".join(sorted(expect))
     if not defect_shown(expect, rc, out):

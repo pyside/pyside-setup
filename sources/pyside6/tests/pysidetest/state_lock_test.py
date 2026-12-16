@@ -433,16 +433,13 @@ def _stress(rounds=200, parents=8, kids=40):
             barrier.wait()
             gc.collect()
 
-        def reparent():
-            barrier.wait()
-            for i, child in enumerate(children):
-                child.setParent(others[i % parents])
-
-        threads = [threading.Thread(target=collect), threading.Thread(target=reparent)]
-        for t in threads:
-            t.start()
-        for t in threads:
-            t.join()
+        # Qt sends ChildAdded/ChildRemoved synchronously: only the owner thread reparents
+        collector = threading.Thread(target=collect)
+        collector.start()
+        barrier.wait()
+        for i, child in enumerate(children):
+            child.setParent(others[i % parents])
+        collector.join()
         gc.enable()
         QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
         for i, child in enumerate(children):

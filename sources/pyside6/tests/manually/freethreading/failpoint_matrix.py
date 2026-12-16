@@ -133,6 +133,8 @@ def env_for(row: Row) -> dict:
         PYSIDE_DISABLE_INTERNAL_QT_CONF="1",
         QT_NO_GLIB="1",
         PYTHON_GIL="1" if row.gil else "0",
+        # The harness cuts its children within this budget
+        FAILPOINT_TIMEOUT=str(TIMEOUT),
         # Checked by the child after importing PySide, which can turn the GIL on
         FAILPOINT_EXPECT_GIL="1" if row.gil else "0",
     )
@@ -165,7 +167,10 @@ def run_one(row: Row, test: str, expect: str) -> tuple[str, str]:
         rc = proc.returncode
     except subprocess.TimeoutExpired:
         # The whole group: threads parked in a mutex keep the process alive
-        os.killpg(proc.pid, signal.SIGKILL)
+        if sys.platform == "win32":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+        else:
+            os.killpg(proc.pid, signal.SIGKILL)
         out, _ = proc.communicate()
         rc = 124
     return classify(rc), out
