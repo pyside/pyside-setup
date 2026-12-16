@@ -689,25 +689,23 @@ static void SbkDeallocWrapperCommon(PyObject *pyObj, bool canDelete)
     // If I have ownership and is valid delete C++ pointer
     auto *sotp = PepType_SOTP(pyType);
     canDelete &= sbkObj->d->hasOwnership && sbkObj->d->validCppObject;
-#ifdef Py_GIL_DISABLED
-    // Reported before the main thread can delete the entries queued below
-    if (canDelete && sotp->delete_in_main_thread && Shiboken::DeletionQueued != nullptr
-        && Shiboken::currentThreadId() != Shiboken::mainThreadId()) {
-        const auto entries = sotp->is_multicpp
-            ? Shiboken::getDestructorEntries(sbkObj)
-            : Shiboken::DestructorEntries{{sotp->cpp_dtor, Shiboken::cppPointer(sbkObj->d)}};
-        for (const auto &e : entries)
-            Shiboken::DeletionQueued(sbkObj, e);
-    }
-#endif
     if (canDelete) {
         if (sotp->delete_in_main_thread && Shiboken::currentThreadId() != Shiboken::mainThreadId()) {
             if (sotp->is_multicpp) {
                  const auto entries = Shiboken::getDestructorEntries(sbkObj);
-                 for (const auto &e : entries)
+                 for (const auto &e : entries) {
+#ifdef Py_GIL_DISABLED
+                     if (Shiboken::DeletionQueued != nullptr)
+                         Shiboken::DeletionQueued(sbkObj, e.cppInstance);
+#endif
                      bindingManager.addToDeletionInMainThread(e);
+                }
             } else {
                 Shiboken::DestructorEntry e{sotp->cpp_dtor, Shiboken::cppPointer(sbkObj->d)};
+#ifdef Py_GIL_DISABLED
+                if (Shiboken::DeletionQueued != nullptr)
+                    Shiboken::DeletionQueued(sbkObj, e.cppInstance);
+#endif
                 bindingManager.addToDeletionInMainThread(e);
             }
             Py_AddPendingCall(mainThreadDeletionHandler, nullptr);

@@ -577,11 +577,11 @@ bool isDeletionPending(const QObject *qobject)
 }
 
 // Hook of setDeletionQueued(): a QObject queued for the main thread waits there.
-static void deletionQueued(SbkObject *sbkObj, const Shiboken::DestructorEntry &entry)
+static void deletionQueued(SbkObject *sbkObj, void *cppInstance)
 {
     PyTypeObject *qObjType = PySide::qObjectType();
     if (!PyType_IsSubtype(Py_TYPE(sbkObj), qObjType)
-        || Shiboken::Object::cppPointer(sbkObj, qObjType) != entry.cppInstance) {
+        || Shiboken::Object::cppPointer(sbkObj, qObjType) != cppInstance) {
         return;
     }
     markDeletionPending(static_cast<QObject *>(

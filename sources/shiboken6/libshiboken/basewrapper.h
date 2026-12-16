@@ -206,7 +206,7 @@ void callCppDestructor(void *cptr)
 }
 
 #ifdef Py_GIL_DISABLED
-using DeletionQueuedHook = void (*)(SbkObject *sbkObj, const DestructorEntry &entry);
+using DeletionQueuedHook = void (*)(SbkObject *sbkObj, void *cppInstance);
 
 LIBSHIBOKEN_API void setDeletionQueued(DeletionQueuedHook func);
 
