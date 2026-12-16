@@ -259,6 +259,7 @@ def _class_assign():
         def run(self):
             pass
 
+    before = sys.getrefcount(Single), sys.getrefcount(Other)
     obj = Single()
     obj.__class__ = Other               # the same C++ bases: allowed
     try:
@@ -269,7 +270,9 @@ def _class_assign():
     Shiboken.delete(obj)
     del obj
     gc.collect()
-    print(f"result {'ok' if refused else 'assigned'}", flush=True)
+    # Each class gets back what the object took from it
+    balanced = (sys.getrefcount(Single), sys.getrefcount(Other)) == before
+    print(f"result {'ok' if refused and balanced else (refused, balanced)}", flush=True)
 
 
 def _invalidate_list():

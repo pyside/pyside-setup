@@ -453,16 +453,18 @@ static PyObject *SbkObjectGetDict(PyObject *pObj, void *)
     return ret;
 }
 
-#ifdef Py_GIL_DISABLED
 static PyObject *SbkObjectGetClass(PyObject *self, void *)
 {
     return Py_NewRef(reinterpret_cast<PyObject *>(Py_TYPE(self)));
 }
 
-// The C++ objects follow the C++ bases of the type: a class with other C++
-// bases would make dealloc read past them or skip some, so it is refused.
+// _setupNew() holds a reference to the type it creates the object with, which
+// dealloc releases through Py_TYPE(): that reference moves with the class.
 static int SbkObjectSetClass(PyObject *self, PyObject *value, void *)
 {
+#ifdef Py_GIL_DISABLED
+    // The C++ objects follow the C++ bases of the type: a class with other C++
+    // bases would make dealloc read past them or skip some, so it is refused.
     if (value != nullptr && PyType_Check(value) != 0
         && Shiboken::FreeThreading::optionEnabled(
                Shiboken::FreeThreading::Option::ClassAssignCheck)) {
@@ -475,17 +477,30 @@ static int SbkObjectSetClass(PyObject *self, PyObject *value, void *)
             return -1;
         }
     }
+#endif // Py_GIL_DISABLED
     Shiboken::AutoDecRef objectDict(PepType_GetDict(&PyBaseObject_Type));
     PyObject *descr = PyDict_GetItemString(objectDict, "__class__");
-    return Py_TYPE(descr)->tp_descr_set(descr, self, value);
+    auto descrSet = reinterpret_cast<descrsetfunc>(PyType_GetSlot(Py_TYPE(descr),
+                                                                  Py_tp_descr_set));
+    int result = -1;
+#ifdef Py_GIL_DISABLED
+    Py_BEGIN_CRITICAL_SECTION(self);
+#endif
+    PyTypeObject *oldType = Py_TYPE(self);
+    result = descrSet(descr, self, value);
+    if (result == 0 && Py_TYPE(self) != oldType) {
+        Py_INCREF(Py_TYPE(self));
+        Py_DECREF(oldType);
+    }
+#ifdef Py_GIL_DISABLED
+    Py_END_CRITICAL_SECTION();
+#endif
+    return result;
 }
-#endif // Py_GIL_DISABLED
 
 static PyGetSetDef SbkObject_tp_getset[] = {
     {const_cast<char *>("__dict__"), SbkObjectGetDict, nullptr, nullptr, nullptr},
-#ifdef Py_GIL_DISABLED
     {const_cast<char *>("__class__"), SbkObjectGetClass, SbkObjectSetClass, nullptr, nullptr},
-#endif
     {nullptr, nullptr, nullptr, nullptr, nullptr} // Sentinel
 };
 
