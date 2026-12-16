@@ -16,7 +16,7 @@ Linux, and ``<name>.app`` on macOS. Pass ``--mode onefile`` to get a single exec
     Existing ``pysidedeploy.spec`` files that already set ``mode = onefile`` keep working
     unchanged. See the ``mode`` parameter below and the ``--no-warn`` option.
 
-.. note:: The default version of Nuitka used with the tool is version ``4.1.1``. This can be
+.. note:: The default version of Nuitka used with the tool is version ``4.4.3``. This can be
     updated to a newer version by updating your ``pysidedeploy.spec`` file.
 
 .. _how_pysidedeploy:
