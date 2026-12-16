@@ -148,6 +148,8 @@ def get_wheel_version(wheel_name: str, package_path: Path) -> str:
     version = get_version_from_package(package, package_path)
     if wheel_name in CHROMIUM_VERSIONED_WHEELS:
         version = add_chromium_version(version, get_chromium_version())
+    elif wheel_name in ("PySide6", "PySide6_Examples") and version == "6.12.1":
+        version = f"{version}.post1"
     return version
 
 
@@ -304,7 +306,7 @@ def generate_pyproject_toml(artifacts: Path, setup: SetupData, package_path: Pat
     _dependencies = []
     for dep in WHEEL_DEPENDENCIES[_name]:
         _dep_version = get_wheel_version(dep, package_path)
-        if _name == "PySide6_Examples" and dep in ("PySide6_WebEngine", "PySide6_Pdf"):
+        if _name in ("PySide6", "PySide6_Examples") and dep in ("PySide6_WebEngine", "PySide6_Pdf"):
             # Accept any release of the dependency (Chromium component, post-releases)
             # of the same major.minor.patch version, e.g. 6.12.1.*
             _patch = ".".join(_dep_version.split(".")[:3])
