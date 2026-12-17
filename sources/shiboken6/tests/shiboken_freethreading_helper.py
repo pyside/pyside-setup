@@ -38,14 +38,14 @@ def has_failpoint_hooks() -> bool:
     return hasattr(Shiboken, "armFailpoint")
 
 
-def child_tail(output, lines=20):
+def child_tail(output: bytes | str, lines=20) -> None:
     '''The last lines of a child process, for a failure message.'''
     if isinstance(output, bytes):
         output = output.decode(errors="replace")
     return "\n".join((output or "").splitlines()[-lines:])
 
 
-def wait_reached(name: str, timeout=5.0) -> None:
+def wait_reached(name: str, timeout=5.0) -> bool:
     end = time.monotonic() + timeout
     while time.monotonic() < end:
         if Shiboken.failpointReached(name):
