@@ -38,6 +38,7 @@ The full mode can be tested locally by setting
 import argparse
 import os
 import sys
+import sysconfig
 from pathlib import Path
 from textwrap import dedent
 from timeit import default_timer as timer
@@ -56,7 +57,19 @@ COIN_TESTING = 5  # number of runs
 # roughly ten times slower and silently loses the second half of the suite
 # otherwise: the runner kills ctest, prints "aborted, partial result" and
 # still exits 0.
-TIMEOUT = int(os.environ.get("PYSIDE_TEST_TIMEOUT", 20 * 60))
+
+
+def default_timeout() -> int:
+    result = 20 * 60
+    # Debug build? (FIXME: sys.abi_info.debug >= 3.15)
+    if hasattr(sys, "gettotalrefcount"):
+        result *= 2
+    if bool(sysconfig.get_config_var("Py_GIL_DISABLED")):
+        result *= 2
+    return result
+
+
+TIMEOUT = int(os.environ.get("PYSIDE_TEST_TIMEOUT", default_timeout()))
 
 if os.environ.get("COIN_RERUN_FAILED_ONLY", "1").lower() in "0 f false n no".split():
     COIN_RERUN_FAILED_ONLY = False
