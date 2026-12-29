@@ -30,7 +30,7 @@ dependencies:
     ref: 310d688f18ceaaaafbb3b719a0b209f8e9504a86
     required: true
   ../../qt/qtqa:
-    ref: a823e923c6d3997e4682ae7b997ff192f4df93ba
+    ref: 5dcaced9b662468d47f2df1f4cbee8151038ee9d
     required: true
   ../../qt/qtquickeffectmaker:
     ref: 224107f0de76ac4a6d4eb55415a1818c8548f1d3
