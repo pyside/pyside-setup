@@ -1,61 +1,61 @@
 dependencies:
   ../../qt/qt3d:
-    ref: a4d266289211e6bb9ef5bbea0c4bb673e78a2d78
+    ref: c0bdf5670c4cfe6439f0513e3b9dd8e5b78758bc
     required: true
   ../../qt/qt5compat:
-    ref: 68b0c4ca5f355cb61cde6ec6cd2367418b28ef1e
+    ref: dbf94dbd4c6da4e047a4fd5c556f177bc87e7c74
     required: true
   ../../qt/qtcanvaspainter:
-    ref: acdd5e5ef27a6e9af5405f4e8eaf192eb77cfa7d
+    ref: b473fa3e357d69111f10aadb097408573c874ca4
     required: true
   ../../qt/qtconnectivity:
-    ref: 2777d3f53c697963c2b3f02ebec30e1bf48dbc5b
+    ref: 7af3189755604083f02c04cb7f625c9f04ed025c
     required: true
   ../../qt/qtdatavis3d:
-    ref: d5d0c1840cdbae3d8a4615703b9482fc0ddbc39d
+    ref: c2fb27127d0b60201e92d5a8e9d3d763970a1eec
     required: true
   ../../qt/qtdoc:
-    ref: f18043c01fff1475169fd0c03ed84573d3419190
+    ref: bd287b99a5a2b7f082bb3561f886e17e2a2011d7
     required: true
   ../../qt/qtgrpc:
-    ref: 3f7047d708fba6a2311f2f70ed95cb295aacf438
+    ref: eb5772c045ac47ef9029833f4f6a1588be34f442
     required: true
   ../../qt/qtlottie:
-    ref: 5252efa54f34d254a37f423eb7910217034a2cea
+    ref: 1d20f924659a627c29e232d6f34fc81940e9db25
     required: true
   ../../qt/qtnetworkauth:
-    ref: d1860a965e0138b3c533f316cb2d60d933b414d1
+    ref: 6f7c60c4cc1c34dc5b9f39b0ce5022f71650bfba
     required: true
   ../../qt/qtopenapi:
-    ref: 310d688f18ceaaaafbb3b719a0b209f8e9504a86
+    ref: f58cc0d636ed8d1237b5fc9523510457dec26d50
     required: true
   ../../qt/qtqa:
-    ref: 5dcaced9b662468d47f2df1f4cbee8151038ee9d
+    ref: 0043f5c22e51c6e56c795435d7eb08c55846dff1
     required: true
   ../../qt/qtquickeffectmaker:
-    ref: 224107f0de76ac4a6d4eb55415a1818c8548f1d3
+    ref: a0b2eeed988ddd7fb17c5eb582be343da7e2c481
     required: true
   ../../qt/qtremoteobjects:
-    ref: 25925ecf5b85bf83ecc070fb5f048a46ea912b36
+    ref: ef10113a7994b7fb52ca7159ce7cde9b558b8303
     required: true
   ../../qt/qtscxml:
-    ref: db6e6eb11401cb2b61962bec04abd094744d9165
+    ref: b528f755b86efaf060553c12aef3a78b28c10d88
     required: true
   ../../qt/qtserialbus:
-    ref: 571233d34000bec64decd677c3850759a6787ba5
+    ref: 2829fe9470733f0cf7af39bd8fe663f22cbf9db8
     required: true
   ../../qt/qtspeech:
-    ref: f3d820d2c4da4e33ec31d3931e38394cdc306f90
+    ref: 9dd623f8d8d21a713550ca75dab3e47230edec73
     required: true
   ../../qt/qttranslations:
-    ref: 1f20df21cbc8d22884a8628987d4d8dc49faac5e
+    ref: 61545860acbd59403d3c04b91042775a67424220
     required: true
   ../../qt/qtvirtualkeyboard:
-    ref: e2fe4574dd1ce8dfeb8a8d0489ee3632ff5f95a4
+    ref: aeba41f7db443f437050b68860263cddfb9f5929
     required: true
   ../../qt/qtwayland:
-    ref: 3802f3072ef07a0c70621aca911f3863e161556f
+    ref: 02ca3b8862f70764eb5f9a32dd9a670c40864d48
     required: true
   ../../qt/qtwebview:
-    ref: b36f2504ba8d7ffccb511fb0fd15ea65974841f8
+    ref: 9493053ecb14bfce580f6b319933a20ed188fd34
     required: true
